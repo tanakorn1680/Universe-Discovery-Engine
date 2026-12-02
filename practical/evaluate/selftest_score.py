@@ -111,7 +111,7 @@ def main() -> None:
     by_title = {row["title"]: row for row in ranked_eval}
     tool_row = by_title["CLI flag to automate CSV export"]
     mega_row = by_title["Runtime deadlock under load"]
-    check(tool_row["recommendation"] == "pursue", f"fresh tool should be pursue, got {tool_row}")
+    check(tool_row["recommendation"] == "watch", f"fresh contributor task without user-pain evidence should be watch, got {tool_row}")
     check(mega_row["recommendation"] != "pursue", f"large runtime issue must not be pursue, got {mega_row}")
     check(tool_row["total"] > mega_row["total"], "small fresh tool should outscore the mega-thread")
     check("activity_signal_score" in tool_row and "demand_score" not in tool_row, "activity must not be named demand")
