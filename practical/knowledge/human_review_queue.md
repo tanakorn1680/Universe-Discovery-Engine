@@ -1,8 +1,8 @@
 # Human review queue
 
-- Source cycle: 2026-12-02T08:09:11.041248+00:00
-- Candidates evaluated: 23
-- Items eligible for human review: 4
+- Source cycle: 2026-12-02T08:38:35.423614+00:00
+- Candidates evaluated: 20
+- Items eligible for human review: 1
 - Build approval granted: **no**
 - Market validation claim allowed: **no**
 
@@ -14,10 +14,7 @@ Independent confirmations, buyer identity, budget, and willingness to pay remain
 
 | Priority | Evidence | Candidate | Source |
 |---:|---:|---|---|
-| 5.15 | 3/5 | [[export] agent export rejects `--loudness -14` (Node util.parseArgs ambiguity)](https://github.com/bohanyt/bopcut/issues/1004) | github |
-| 4.40 | 2/5 | [understand_transcript sends an empty feature request to LLM Gateway](https://github.com/AssemblyAI/assemblyai-mcp/issues/221) | github |
-| 4.40 | 2/5 | [Retire the Taskfile and keep the orchestrator's scripts in one folder](https://github.com/architecture-that-works/agentic-sdlc/issues/438) | github |
-| 3.88 | 2/5 | [A rotated datapath key has no overlap, so rotating it is an outage](https://github.com/quadseven/zippie/issues/13) | github |
+| 3.88 | 2/5 | [yaml: invalid block-scalar headers and reserved indicators are accepted](https://github.com/pulseengine/rivet/issues/1258) | github |
 
 ## Required human checks
 
