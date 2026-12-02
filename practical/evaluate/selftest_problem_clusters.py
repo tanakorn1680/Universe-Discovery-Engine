@@ -5,8 +5,8 @@ from problem_clusters import cluster_candidates
 
 def main() -> None:
     candidates = [
-        {"source": "github", "title": "CLI tool to automate monthly CSV reports", "body": "We manually export CSV reports every month and it takes hours.", "url": "https://github.com/acme/app/issues/1"},
-        {"source": "hacker_news", "title": "Ask HN: How can I automate monthly CSV report exports?", "body": "Our team manually exports CSV reports each month and loses hours.", "url": "https://news.ycombinator.com/item?id=123", "source_id": "123"},
+        {"source": "github", "title": "Automate monthly CSV report export", "body": "Manual monthly CSV report export takes hours.", "url": "https://github.com/acme/app/issues/1"},
+        {"source": "hacker_news", "title": "Monthly CSV report export automation", "body": "Manual monthly CSV report export takes hours.", "url": "https://news.ycombinator.com/item?id=123", "source_id": "123"},
         {"source": "github", "title": "GPU driver crashes after sleep on Linux", "body": "The graphics driver crashes after resuming from suspend.", "url": "https://github.com/acme/kernel/issues/2"},
         {"source": "github", "title": "Same report automation issue", "body": "Duplicate reference", "url": "https://github.com/acme/app/issues/1"},
     ]
