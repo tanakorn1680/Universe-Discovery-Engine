@@ -3,7 +3,7 @@
 
 Scores Discover candidates using VISION.md:
 
-- evidence of demand (engagement, with diminishing returns)
+- public activity signal (reported separately; never treated as demand)
 - a visible gap
 - feasibility for a small system in the near term
 - a measurable effect if a small tool actually shipped
@@ -62,7 +62,7 @@ def _age_days(c: dict[str, Any], now: datetime | None = None) -> int | None:
 class Evaluation:
     title: str
     url: str
-    demand_score: float
+    activity_signal_score: float
     gap_score: float
     feasibility_score: float
     impact_score: float
@@ -79,7 +79,7 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
     reasons: list[str] = []
     age = _age_days(c, now)
 
-    demand = min(10.0, math.log1p(comments) * 1.6)
+    activity = min(10.0, math.log1p(comments) * 1.6)
     if comments >= 20:
         reasons.append(f"Engagement {comments} comments (log-scaled, not linear)")
     elif comments >= 5:
@@ -105,8 +105,8 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
     stale = age is not None and age > 365
     if stale:
         feasibility -= 2.0
-        demand = max(0.0, demand - 2.0)
-        reasons.append(f"No update for {age} days \u2014 treat demand as stale")
+        activity = max(0.0, activity - 2.0)
+        reasons.append(f"No update for {age} days \u2014 treat activity as stale")
     elif age is not None and age <= 60:
         feasibility += 0.5
         reasons.append(f"Updated within {age} days")
@@ -121,13 +121,14 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
         impact = min(impact, 5.0)
         reasons.append("High comment count without a small-tool shape; impact capped")
 
-    demand = round(max(0.0, min(10.0, demand)), 1)
+    activity = round(max(0.0, min(10.0, activity)), 1)
     gap = round(max(0.0, min(10.0, gap)), 1)
     feasibility = round(max(0.0, min(10.0, feasibility)), 1)
     impact = round(max(0.0, min(10.0, impact)), 1)
-    total = round(0.25 * demand + 0.20 * gap + 0.35 * feasibility + 0.20 * impact, 2)
+    # Public engagement is deliberately excluded from the opportunity total.
+    total = round(0.40 * gap + 0.35 * feasibility + 0.25 * impact, 2)
 
-    if total >= 6.2 and feasibility >= 7.5 and not stale and demand >= 3.0:
+    if total >= 6.2 and feasibility >= 7.5 and not stale:
         rec = "pursue"
     elif total >= 5.0:
         rec = "watch"
@@ -137,7 +138,7 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
     return Evaluation(
         title=title[:120],
         url=c.get("url") or "",
-        demand_score=demand,
+        activity_signal_score=activity,
         gap_score=gap,
         feasibility_score=feasibility,
         impact_score=impact,
