@@ -1,0 +1,1121 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T07:16:47.937186+00:00",
+  "query": "is:issue is:open label:\"help wanted\"",
+  "raw_count": 30,
+  "filtered_count": 30,
+  "quality_filtered_count": 23,
+  "github_quality_filtered_count": 23,
+  "hacker_news_count": 4,
+  "hacker_news_status": "ok",
+  "hacker_news_error": null,
+  "source_counts": {
+    "github": 23,
+    "hacker_news": 4
+  },
+  "verified_open_count": 23,
+  "github_verification_unavailable_count": 0,
+  "verification_unavailable_count": 0,
+  "problem_clusters": [
+    {
+      "cluster_id": "pc-b37d79db540a",
+      "member_count": 3,
+      "sources": [
+        "github"
+      ],
+      "unique_source_count": 1,
+      "independent_confirmation": "not_established; human review required",
+      "members": [
+        {
+          "source": "github",
+          "title": "[Feature Request]: Phar build and `mw cli update`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/19",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw site read-only on|off`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/26",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw site update`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/29",
+          "source_id": null
+        }
+      ]
+    },
+    {
+      "cluster_id": "pc-dbaaffc07a76",
+      "member_count": 12,
+      "sources": [
+        "github"
+      ],
+      "unique_source_count": 1,
+      "independent_confirmation": "not_established; human review required",
+      "members": [
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw group list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/22",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw extension list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/23",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw skin list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/24",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw config get|list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/25",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw page history` and `mw revision get|diff`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/30",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw message get|set|list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/31",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw block` / `mw unblock` / `mw block list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/32",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw user rename`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/33",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw log list`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/34",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw page delete --by=<user>`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/35",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw page undelete`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/36",
+          "source_id": null
+        },
+        {
+          "source": "github",
+          "title": "[Feature Request]: `mw page links`",
+          "url": "https://github.com/tyrann0us/mw-cli/issues/37",
+          "source_id": null
+        }
+      ]
+    }
+  ],
+  "problem_cluster_count": 2,
+  "evaluations": [
+    {
+      "title": "[Feature Request]: Phar build and `mw cli update`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/19",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 300,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-b37d79db540a"
+    },
+    {
+      "title": "engine(security): add Go native fuzzing and property tests for parser and K3 evaluator",
+      "url": "https://github.com/SynthReaper/Kenri/issues/21",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "crashes"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 868,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Feature Request]: `mw export` / `mw import`: XML dumps",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/17",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 352,
+        "author": "tyrann0us"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "packet: implement client-side document checklist and .ics deadline generator",
+      "url": "https://github.com/SynthReaper/Kenri/issues/19",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 844,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "monitor: implement allowlist loader, robots.txt cache, and SSRF-safe fetcher",
+      "url": "https://github.com/SynthReaper/Kenri/issues/18",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "block",
+            "prevent"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 941,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "api: implement filtering, pagination, and version lookup on GET /v1/schemes",
+      "url": "https://github.com/SynthReaper/Kenri/issues/17",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 873,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Feature Request]: `mw page links`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/37",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 370,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw page undelete`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/36",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 293,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw page delete --by=<user>`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/35",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 368,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw log list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/34",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 298,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw user rename`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/33",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 350,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw block` / `mw unblock` / `mw block list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/32",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "block"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 334,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw message get|set|list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/31",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 343,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw page history` and `mw revision get|diff`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/30",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 369,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw site update`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/29",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 316,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-b37d79db540a"
+    },
+    {
+      "title": "[Feature Request]: `mw db query|size|tables`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/28",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 346,
+        "author": "tyrann0us"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Feature Request]: `mw cache clear`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/27",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 333,
+        "author": "tyrann0us"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Feature Request]: `mw site read-only on|off`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/26",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 336,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-b37d79db540a"
+    },
+    {
+      "title": "[Feature Request]: `mw config get|list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/25",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 366,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw skin list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/24",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 290,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw extension list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/23",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 302,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "[Feature Request]: `mw group list`",
+      "url": "https://github.com/tyrann0us/mw-cli/issues/22",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't"
+          ],
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 384,
+        "author": "tyrann0us"
+      },
+      "cluster_id": "pc-dbaaffc07a76"
+    },
+    {
+      "title": "ci: pin all GitHub Actions to full commit SHAs and add rulepack-diff PR comment workflow",
+      "url": "https://github.com/SynthReaper/Kenri/issues/23",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 902,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: How do you maintain depth of understanding and velocity when using AI?",
+      "url": "https://news.ycombinator.com/item?id=49901420",
+      "activity_signal_score": 4.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 12 comments (excluded from opportunity score)",
+        "Updated within 24 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "always",
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: My Apple ID is locked for a week, Apple is a single point of failure",
+      "url": "https://news.ycombinator.com/item?id=49976972",
+      "activity_signal_score": 3.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 6 comments (excluded from opportunity score)",
+        "Updated within 53 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failure"
+          ],
+          "workaround": [
+            "workaround"
+          ],
+          "frequency": [
+            "daily"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: Windows Signing for FOSS Projects",
+      "url": "https://news.ycombinator.com/item?id=50223730",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 38 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failed"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "slower"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: How would you harden AI changes to a 1M-line legacy SaaS before review?",
+      "url": "https://news.ycombinator.com/item?id=49045271",
+      "activity_signal_score": 4.5,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Public activity context only: 16 comments (excluded from opportunity score)"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "incorrect"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "production"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Similarity clusters are not proof of independent corroboration.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "c5081b6d2f22bd17960d250a5e56df21d47cf93d26f8c7d1c7ca7d3645c08c4b"
+}
