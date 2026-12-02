@@ -33,7 +33,7 @@ def prepare_record(queue_payload: dict[str, Any], candidate_url: str) -> dict[st
     if item.get("build_approval") is not False or item.get("market_validated") is not False:
         raise ValueError("candidate carries an unexpected approval/validation state")
     return {
-        "schema": 1,
+        "schema": 2,
         "candidate": {
             "problem_statement": str(item.get("title") or ""),
             "source_url": candidate_url,
@@ -42,6 +42,7 @@ def prepare_record(queue_payload: dict[str, Any], candidate_url: str) -> dict[st
         "evidence": {
             "problem_reproduction": "",
             "independent_user_reports": 0,
+            "independent_report_sources": [],
             "frequency_measurement": "",
             "impact_measurement": "",
             "alternatives_reviewed": [],
