@@ -35,9 +35,10 @@ jobs:
           python-version: "3.12"
       - name: Test Practical Layer
         run: |
-          python -m py_compile practical/discover/github_issues_scan.py practical/discover/github_issue_verify.py practical/evaluate/score.py practical/run_cycle.py
+          python -m py_compile practical/discover/github_issues_scan.py practical/discover/github_issue_verify.py practical/evaluate/score.py practical/evaluate/problem_evidence.py practical/run_cycle.py
           python practical/discover/selftest_verify.py
           python practical/evaluate/selftest_score.py
+          python practical/evaluate/selftest_problem_evidence.py
           python practical/evaluate/selftest_cycle.py
       - name: Discover and evaluate public issues
         env:

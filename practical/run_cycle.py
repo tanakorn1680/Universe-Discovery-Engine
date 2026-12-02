@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "practical"))
 from discover.github_issues_scan import search_issues, select_candidates  # noqa: E402
 from discover.github_issue_verify import verify_candidates  # noqa: E402
 from evaluate.score import evaluate_batch  # noqa: E402
+from evaluate.problem_evidence import extract_problem_evidence  # noqa: E402
 
 EVENTS = ROOT / "practical" / "experiments" / "events.jsonl"
 KNOWLEDGE = ROOT / "practical" / "knowledge"
@@ -69,8 +70,8 @@ def markdown_report(payload: dict[str, Any]) -> str:
         "",
         "## Highest-scoring candidates",
         "",
-        "| Recommendation | Verified | Score | Candidate | Reasons |",
-        "|---|---:|---:|---|---|",
+        "| Recommendation | Verified | Evidence | Score | Candidate | Reasons |",
+        "|---|---:|---:|---:|---|---|",
     ]
     for item in payload["evaluations"][:15]:
         title = (item["title"] or "").replace("|", "\\|").replace("\n", " ")
@@ -79,8 +80,10 @@ def markdown_report(payload: dict[str, Any]) -> str:
         reasons = "; ".join(item["reasons"]).replace("|", "\\|")
         verification = item.get("verification") or {}
         verified = "open" if verification.get("is_open") else ("closed" if verification.get("checked") else "unknown")
+        evidence = item.get("problem_evidence") or {}
+        evidence_count = evidence.get("evidence_categories", 0)
         rows.append(
-            f"| {item['recommendation']} | {verified} | {item['total']:.2f} | {candidate} | {reasons} |"
+            f"| {item['recommendation']} | {verified} | {evidence_count}/5 | {item['total']:.2f} | {candidate} | {reasons} |"
         )
     rows += [
         "",
@@ -88,6 +91,8 @@ def markdown_report(payload: dict[str, Any]) -> str:
         "",
         "- `pursue` means eligible for human review, not automatic approval to build.",
         "- Verify the issue is still open, understand its context, and check existing solutions before selecting a prototype.",
+        "- Evidence count is textual clue coverage only, not a probability or market-demand score.",
+        "- Human review must validate affected users, frequency, cost, and existing alternatives.",
         "- Do not infer market demand from comments alone.",
         "",
         "## Assumptions and limitations",
@@ -128,8 +133,10 @@ def main() -> None:
     ]
     evaluations = evaluate_batch(candidates)
     verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
+    evidence_by_url = {item.get("url"): extract_problem_evidence(item) for item in candidates}
     for item in evaluations:
         verification = verification_by_url.get(item.get("url"), {})
+        item["problem_evidence"] = evidence_by_url.get(item.get("url"), {})
         item["verification"] = verification
         if verification.get("checked") and not verification.get("is_open"):
             item["recommendation"] = "skip"
