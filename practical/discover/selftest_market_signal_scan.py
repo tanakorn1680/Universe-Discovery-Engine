@@ -26,9 +26,17 @@ def test_deleted_and_missing_ids_rejected() -> None:
     assert MODULE.classify({"objectID": "3", "title": "Paid tool alternative", "story_text": "Looking for a replacement and pay monthly", "deleted": True}) is None
 
 
+def test_show_hn_is_competitor_signal_not_buyer_lead() -> None:
+    report = MODULE.build_report({"q": [{"objectID": "5", "title": "Show HN: New paid time tracker", "story_text": "I built a replacement for Harvest and charge a monthly subscription."}]})
+    assert report["signal_count"] == 0
+    assert report["competitor_or_product_launch_count"] == 1
+    assert report["competitor_or_product_launches"][0]["lead_type"] == "competitor_or_product_launch"
+
+
 def test_report_never_claims_payment_proof() -> None:
     report = MODULE.build_report({"q": [{"objectID": "4", "title": "What do you pay for?", "story_text": "Looking for a paid alternative to this tool."}]}, "2026-12-02T00:00:00+00:00")
     assert report["signal_count"] == 1
+    assert report["competitor_or_product_launch_count"] == 0
     assert report["willingness_to_pay_proven"] is False
     assert report["signals"][0]["human_review_required"] is True
 
@@ -36,5 +44,6 @@ def test_report_never_claims_payment_proof() -> None:
 if __name__ == "__main__":
     test_requires_multiple_signal_types()
     test_deleted_and_missing_ids_rejected()
+    test_show_hn_is_competitor_signal_not_buyer_lead()
     test_report_never_claims_payment_proof()
     print("ok: market signal scan is conservative and never treats language as payment proof")
