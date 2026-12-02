@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Run one auditable Discover -> Evaluate cycle and persist its outputs."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "practical"))
+
+from discover.github_issues_scan import search_issues, select_candidates  # noqa: E402
+from evaluate.score import evaluate_batch  # noqa: E402
+
+EVENTS = ROOT / "practical" / "experiments" / "events.jsonl"
+KNOWLEDGE = ROOT / "practical" / "knowledge"
+RUNS = ROOT / "practical" / "experiments" / "runs"
+
+
+def canonical(value: dict[str, Any]) -> bytes:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def append_event(payload: dict[str, Any]) -> str:
+    EVENTS.parent.mkdir(parents=True, exist_ok=True)
+    previous = "0" * 64
+    if EVENTS.exists():
+        with EVENTS.open("r", encoding="utf-8") as stream:
+            for line_no, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                claimed = row.pop("event_hash", None)
+                if row.get("previous_hash") != previous:
+                    raise RuntimeError(f"event chain broken at line {line_no}: previous_hash mismatch")
+                actual = hashlib.sha256(canonical(row)).hexdigest()
+                if claimed != actual:
+                    raise RuntimeError(f"event chain broken at line {line_no}: hash mismatch")
+                previous = claimed
+    event = {"schema": 1, "previous_hash": previous, **payload}
+    digest = hashlib.sha256(canonical(event)).hexdigest()
+    record = {**event, "event_hash": digest}
+    with EVENTS.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+    return digest
+
+
+def markdown_report(payload: dict[str, Any]) -> str:
+    rows = [
+        "# Practical Discovery — Latest Cycle",
+        "",
+        f"- Run: {payload['timestamp']}",
+        f"- Query: `{payload['query']}`",
+        f"- Raw issues: {payload['raw_count']}",
+        f"- Passed noise filters: {payload['filtered_count']}",
+        f"- Evaluated: {len(payload['evaluations'])}",
+        "",
+        "> Scores are heuristic triage, not proof of demand or validation. No project is built or external action taken automatically.",
+        "",
+        "## Highest-scoring candidates",
+        "",
+        "| Recommendation | Score | Feasibility | Candidate | Reasons |",
+        "|---|---:|---:|---|---|",
+    ]
+    for item in payload["evaluations"][:15]:
+        title = (item["title"] or "").replace("|", "\\|").replace("\n", " ")
+        url = item["url"]
+        candidate = f"[{title}]({url})" if url.startswith("https://") else title
+        reasons = "; ".join(item["reasons"]).replace("|", "\\|")
+        rows.append(
+            f"| {item['recommendation']} | {item['total']:.2f} | "
+            f"{item['feasibility_score']:.1f} | {candidate} | {reasons} |"
+        )
+    rows += [
+        "",
+        "## Decision policy",
+        "",
+        "- `pursue` means eligible for human review, not automatic approval to build.",
+        "- Verify the issue is still open, understand its context, and check existing solutions before selecting a prototype.",
+        "- Do not infer market demand from comments alone.",
+        "",
+        "## Assumptions and limitations",
+        "",
+        "- Public GitHub issue activity is only a weak proxy for user pain.",
+        "- Current discovery covers GitHub issues only; it is not representative of all users or markets.",
+        "- Scoring is deterministic keyword/engagement heuristics, not an ML model.",
+        "- Issue text and metadata are untrusted external input.",
+        "",
+    ]
+    return "\n".join(rows)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--query", default='is:issue is:open label:"help wanted"')
+    parser.add_argument("--limit", type=int, default=25)
+    args = parser.parse_args()
+    if not 1 <= args.limit <= 100:
+        parser.error("--limit must be between 1 and 100")
+
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    raw = search_issues(args.query, min(max(args.limit * 3, args.limit), 100), token)
+    filtered, candidates = select_candidates(raw, args.limit)
+    evaluations = evaluate_batch(candidates)
+
+    now = datetime.now(timezone.utc)
+    payload: dict[str, Any] = {
+        "schema": 1,
+        "timestamp": now.isoformat(),
+        "query": args.query,
+        "raw_count": len(raw),
+        "filtered_count": len(filtered),
+        "evaluations": evaluations,
+        "assumptions": [
+            "GitHub issue activity is a proxy signal, not proof of demand.",
+            "Scoring uses transparent heuristics and requires human review.",
+            "No code is generated, deployed, or merged by this discovery cycle.",
+        ],
+    }
+    event_hash = append_event({
+        "event_type": "discover_evaluate_cycle",
+        "timestamp": payload["timestamp"],
+        "query": args.query,
+        "raw_count": len(raw),
+        "filtered_count": len(filtered),
+        "candidate_count": len(candidates),
+        "top_candidate_urls": [x["url"] for x in evaluations[:10]],
+    })
+    payload["event_hash"] = event_hash
+
+    KNOWLEDGE.mkdir(parents=True, exist_ok=True)
+    RUNS.mkdir(parents=True, exist_ok=True)
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    (RUNS / f"cycle_{stamp}.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (KNOWLEDGE / "latest.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (KNOWLEDGE / "latest.md").write_text(markdown_report(payload), encoding="utf-8")
+
+    print(
+        f"Discover -> Evaluate complete: raw={len(raw)}, "
+        f"filtered={len(filtered)}, evaluated={len(evaluations)}"
+    )
+    print(f"Event hash: {event_hash}")
+    print(f"Report: {KNOWLEDGE / 'latest.md'}")
+
+
+if __name__ == "__main__":
+    main()
