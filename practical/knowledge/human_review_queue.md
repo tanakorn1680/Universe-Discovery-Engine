@@ -1,8 +1,8 @@
 # Human review queue
 
-- Source cycle: 2026-12-02T08:38:35.423614+00:00
-- Candidates evaluated: 20
-- Items eligible for human review: 1
+- Source cycle: 2026-12-02T08:47:44.914184+00:00
+- Candidates evaluated: 27
+- Items eligible for human review: 0
 - Build approval granted: **no**
 - Market validation claim allowed: **no**
 
@@ -14,7 +14,7 @@ Independent confirmations, buyer identity, budget, and willingness to pay remain
 
 | Priority | Evidence | Candidate | Source |
 |---:|---:|---|---|
-| 3.88 | 2/5 | [yaml: invalid block-scalar headers and reserved indicators are accepted](https://github.com/pulseengine/rivet/issues/1258) | github |
+| — | — | No candidates currently meet the review gate | — |
 
 ## Required human checks
 

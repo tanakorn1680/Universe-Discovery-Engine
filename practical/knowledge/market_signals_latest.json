@@ -1,0 +1,826 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T08:47:47.665410+00:00",
+  "source": "Hacker News public stories via Algolia Search API",
+  "queries": [
+    "what do you pay for",
+    "looking for alternative",
+    "paid tool subscription",
+    "software pricing per month",
+    "recommend a SaaS tool"
+  ],
+  "records_scanned": 150,
+  "signal_count": 54,
+  "signals": [
+    {
+      "title": "Ask HN: Which TV do you recommend for privacy?",
+      "excerpt": "I haven’t owned a TV in years and would like one that respects my privacy. Are there any TV’s which do this well? I am looking for something in the 60”to 80”range and would like a 4k display with at least 60hz display. I don’t mind paying a premium.<p>I have heard good things about Apple TV as a better alternative to most smart TV native apps. Would some TV’s pair better with this than others for privacy? I don’t want the TV doing anything other than being the display for Apple TV.<p>I am curious what success others have had.",
+      "url": "https://news.ycombinator.com/item?id=50328896",
+      "source": "hacker_news_story",
+      "source_id": "50328896",
+      "created_at": "2026-11-01T19:35:27Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Lightweight, self-hosted, web analytics app",
+      "excerpt": "Hey everyone! I just wanted to share a little project I have been working on. It&#x27;s a lightweight, minimal, self-hosted, web analytics app alternative to Google Analytics, Umami, GoatCounter etc.<p>Tldr: Created a self hosted web analytics app that is one binary (docker image available). AI was used to assist. Check it out if you care.<p>I wanted to self host a lightweight web analytics app to see if any of my pages had any visitors, but all of the self hosted apps I found were either way to heavy for what I was looking for, or simply didn’t have a UI&#x2F;UX I liked. So I just made one myself.<p>The app features a dashboard with multi-site and subdomain support, and some simple filtering on date and visitor details (all EU regulation friendly, so no PIs such as IPs etc).<p>A bit about the process:<p>As I wanted it simple and lightweight, a single executable was the goal. Deciding for the frontend was easy since it doesn’t need SEO or any server side rendering, therefore I chose React with plain CSR (thankfully the DX these days is nice with Vite). The backend was a bit more tricky, since I wanted to have it fast, but also be able to get an MVP out sooner rather than later. The",
+      "url": "https://news.ycombinator.com/item?id=50068234",
+      "source": "hacker_news_story",
+      "source_id": "50068234",
+      "created_at": "2026-10-13T07:57:24Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Mallo – An iOS AI companion that remembers you and checks in daily",
+      "excerpt": "Hi HN,<p>I built Mallo, an iOS AI companion that remembers you and proactively checks in with you every day.<p>### What it is<p>Mallo is a chat-based companion app for iOS. You talk to it like you would to a friend: about your day, your worries, your goals, or even trivial things. Under the hood, it:<p>- extracts long-term memories from your conversations (people, events, preferences, recurring topics),\n- stores them in a structured way, and\n- uses them in future chats so it can say things like “How did that interview go?” or “You mentioned you’ve been feeling burned out recently—how are you now?”<p>The second piece is proactive behavior. Instead of waiting for you to open the app, Mallo:<p>- schedules daily greetings and check-ins,\n- sends “streak rescue” nudges if you’re about to break your streak,\n- can follow up after emotionally significant days.<p>So it’s not just a generic “ask me anything” chatbot—it’s trying to be a lightweight, long-term companion.<p>### Why I built it<p>I’ve been working remotely for a long time and building products mostly by myself. I noticed a recurring pattern: I’d have days where I just wanted some light emotional support or a feeling of “someone is",
+      "url": "https://news.ycombinator.com/item?id=47309340",
+      "source": "hacker_news_story",
+      "source_id": "47309340",
+      "created_at": "2026-03-09T14:11:32Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Leads Acquisition",
+      "excerpt": "Would you pay once for lead-generation software instead of monthly API fees?<p>Most Google Maps lead tools seem to charge per request or per lead.\nThat works… until you run volume.<p>I’m testing a one-time-purchase model (no subscriptions) and wondering:\nIs recurring pricing actually preferred in B2B SaaS, or is ownership undervalued?<p>Would love honest feedback from people doing outbound or market research.<p>Also would like to know if somebody is interested in a purchase of my customer leads acquisition for about 39 usd (unlimited leads). Normal goolge places API costs 17USD&#x2F;1000 leads",
+      "url": "https://news.ycombinator.com/item?id=46577247",
+      "source": "hacker_news_story",
+      "source_id": "46577247",
+      "created_at": "2026-01-11T16:43:44Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Wacht – Complete SaaS Toolkit",
+      "excerpt": "Hi HN,<p>I&#x27;m building Wacht (<a href=\"https:&#x2F;&#x2F;wacht.dev&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;wacht.dev&#x2F;</a> | <a href=\"https:&#x2F;&#x2F;github.com&#x2F;wacht-platform&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;wacht-platform&#x2F;</a>) after years of freelancing on enterprise SaaS products and getting tired of cobbling together tools that don&#x27;t actually work together.<p>(Note: the landing page has a waitlist signup - jump straight to the demo below to actually try it)<p>The problem I had was:\nThere&#x27;s no cohesive ecosystem for building SaaS apps. I don&#x27;t want to spend half my time on integration gymnastics instead of solving actual problems. Every project becomes &quot;how do I sync data from one product to this other product and then another one”<p>What I built instead:\nA unified platform which deploys infrastructure for:\n- CIAM suite\n- API Keys &amp; Distributed Rate Limiting\n- Real-time in App Notifications\n- Webhook and analytics\n- AI Agents<p>And an SDK to consume all of this infrastructure + white label support<p>My primary motivation is I want all of this working from day one instead of forcing integration of other desperate",
+      "url": "https://news.ycombinator.com/item?id=45402372",
+      "source": "hacker_news_story",
+      "source_id": "45402372",
+      "created_at": "2025-09-28T07:17:46Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Ahrefs switched to DR4 today: 183 of 212 startup directories lost rating",
+      "excerpt": "Ahrefs made DR4, their new Domain Rating, the default today. I keep a list of 212 startup, SaaS and AI launch directories, so this morning I pulled both DR3 and DR4 for all of them from Ahrefs&#x27; free Domain Rating API.<p>183 went down, 18 went up, 11 didn&#x27;t move. Median DR went from 57 to 49, median change -6. 73 lost 10 points or more. The largest drop was 71 to 13.<p>The part I didn&#x27;t expect: the DR4 numbers people quoted in November, from the preview, are very different from what shipped. In the November numbers 57 of these directories were under DR 10. Today 7 are. Across 208 directories, today&#x27;s DR4 is a median 21 points higher than the preview. If you wrote off directories last month based on the preview, those numbers are stale.<p>DR also turned out to be a weak filter for what founders want from these sites. The directories I don&#x27;t recommend have a higher median DR4 (51) than the ones I do (47), because many of the big ones give new products a nofollow link on the free listing. Of the 212, 93 give a free listing with a followed link straight to your site. The rest are nofollow, followed only if you pay or finish top of the day, behind a redirect, or ",
+      "url": "https://news.ycombinator.com/item?id=50721327",
+      "source": "hacker_news_story",
+      "source_id": "50721327",
+      "created_at": "2026-12-01T21:34:52Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Ask HN: Why are you (still) not running models locally? (Part N)",
+      "excerpt": "my background, what i see and questions -- regarding local (or self-hosted) AI experience<p>i spent quite a lot of my time these days writing kernels and spec decoding optimizations for open models on consumer GPUs -- e.g. we reached ~500 tok&#x2F;s on the official inkling-2-mini on a 5090;<p>i think that speed is often not the problem (or at least not the dominant one -- but if yes and you go mostly for speed, im interested why beyond simple arguments ;)<p>so i&#x27;m trying to figure out the reasons for friction you devs, homelab owners, etc. have (not the &quot;local is the future&quot; narrative related ones this time)<p>my questions:<p>1. is it that the open models just arent good enough for the work you actually do? -&gt; if yes what work are you automatizing or using them for that needs e.g. Opus&#x2F;Fable&#x2F;Astra level models currently and no other models can solve efficiently or reliably<p>2. let say you have a desktop at home, a laptop and a workstation at work (or custom cloud VM with GPU), maybe an old card in your drawer, none of them a dedicated local AI machine (also in terms of performance limitations -- vram or just unbearable low throughput); or if you did eve",
+      "url": "https://news.ycombinator.com/item?id=50712094",
+      "source": "hacker_news_story",
+      "source_id": "50712094",
+      "created_at": "2026-12-01T08:10:22Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Advice buying local AI machine",
+      "excerpt": "Does anybody know of a community I can join and learn about local AI hardware?<p>I&#x27;m considering spending 10 - 15k on a box that can run local models. I&#x27;d like to know what you can get in that price range.<p>Before I get to deep, I&#x27;d also love to see video of how fast this hardware actually runs. What does a conversation with an AI on this hardware look like? Is it real-time, or minuets, or hours between responses? I&#x27;m having difficulty finding this on YouTube. Who should I follow?<p>Long boring story about why I&#x27;m considering spending this money.<p>While walking the dog this morning I was thinking about peoples fears of mass unemployment. I just don&#x27;t think employers are going to want to replace all of their staff with an AI subscription. If they do, their business is completely dependent on AI providers. Strategically it seems like a bad idea.<p>What even is your business if you have outsourced your core competencies?<p>Instead, I think businesses will want hold onto their teams, retain technical skills, and reserve the ability to run their own AI instances if they need to.<p>Businesses are going to want to grow with AI, not replace themselves with A",
+      "url": "https://news.ycombinator.com/item?id=50708743",
+      "source": "hacker_news_story",
+      "source_id": "50708743",
+      "created_at": "2026-12-01T00:09:02Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Cubebot – self-hosted AI agents with their own memory and computer",
+      "excerpt": "Hi HN. I&#x27;ve been building Cubebot for the past few months and wanted to share it here. It&#x27;s open source (Apache-2.0) and self-hosted. The idea is simple: instead of an AI chat that forgets everything when you close the tab, you get a team of agents that live on your own infrastructure, remember what they learn, and work only with the tools you grant them.<p>It looks like just another grok bot alternative, and it is indeed! But made to run on k8s and with my opinionated way of using agent platforms.<p>What each agent gets:<p>- A name and identity of its own.\n- One permanent conversation, with no throwaway sessions.\n- A single memory shared across all its chats, rooms and tasks.\n- A persistent workspace that survives restarts, upgrades and moving to another machine.\n- Its own computer, either a KVM VM or a container, with a terminal, a browser and a desktop you can watch live.<p>You work with them in a web console that also installs as an app, on desktop and mobile.<p>What it does today:<p>- Idle agents sleep, and while they sleep they &quot;dream&quot;: they tidy their memory, resolve contradictions and summarize history. You can see exactly what changed.\n- Versioned, reus",
+      "url": "https://news.ycombinator.com/item?id=50704614",
+      "source": "hacker_news_story",
+      "source_id": "50704614",
+      "created_at": "2026-11-30T19:19:16Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "GTA 6 is a tech demo and a playable ad for GTA 6 Online. Change my mind",
+      "excerpt": "No spoilers, I promise. But if you’re one of those people who considers anything a spoiler, maybe sit this one out.<p>My PlayStation says I’ve played 90 hours, and I’m at 71% completion (you see your overall percentage after you beat the game). Don’t get me wrong, the game is amazing. I haven’t been this hooked on a game in years. I love everything about it.<p>Except, of course, for the stuff I’m about to bitch about.<p>Every GTA I’ve played all the way through has ended with me getting to keep the cash I stole and whatever houses I took off somebody else. The world could feel a little empty once the story was over, sure, but I’d still spend hours in it. Sometimes I’d just drive around looking for something interesting or make up my own shit to do. That was half the fun. I’d made it, and now I got to enjoy it.<p>1 I had two million bucks and a 4&#x2F;4 relationship with Lucia. I held doors open for her, kissed her every chance I got, bought her a treat after workouts, the whole deal. Hell of a love story. But because I like shooting stuff, I somehow ended up with pretty much the WORST ending? What kind of game am I playing here? It’s called Grand Theft Auto. Since when is it trying",
+      "url": "https://news.ycombinator.com/item?id=50686116",
+      "source": "hacker_news_story",
+      "source_id": "50686116",
+      "created_at": "2026-11-29T08:45:47Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Notion Mail Alternative",
+      "excerpt": "For those looking for a Notion Mail alternative, there seems to be one that I just recently found.\nI was using Notion mail just few months before they announced their shut down. I was trying to use it for my small business because a lot of the leads came through email so there was a lot of workflows that hinged on email. When they shutdown, I thought to look for an AI assitant instead like an openclaw but something out of the box and all in one that I didnt want to spend my life setting up and tinkering with all the time. What I found was not only an AI assisted workspace but the very thing I was expecting Notion Mail to be, especially linking or Stitching as they call it so that an email can be linked to a contact, file, calendar, task, note, spreadsheet, board, form, etc... it has been a game changer in how I manage information and espcially contacts. For those of you with email workflows wanting a better email experience that Notion mail should have been, you may want to check them out.<p>https:&#x2F;&#x2F;stitch.ai",
+      "url": "https://news.ycombinator.com/item?id=50590756",
+      "source": "hacker_news_story",
+      "source_id": "50590756",
+      "created_at": "2026-11-21T16:23:41Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Klistra – Make launch videos and product demos, all in one AI studio",
+      "excerpt": "I built Klistra: describe your video idea and add your logo, photos or other assets, Klistra designs and animates a video for you, exported for every screen size, with fonts, media and logos kept exact. Deterministic renders make features exact and isolated, allowing for superior control and iteration compared to diffusion models. Here&#x27;s a short demo render where I made an ad for Klistra itself: <a href=\"https:&#x2F;&#x2F;app.klistra.ai&#x2F;s&#x2F;4EQoWCe37SkYz5nThgegzw\" rel=\"nofollow\">https:&#x2F;&#x2F;app.klistra.ai&#x2F;s&#x2F;4EQoWCe37SkYz5nThgegzw</a><p>As a solo dev with a lot of projects going on, I found myself needing to make short promos or explainer videos. Not being familiar with animation software, I had the idea to use Claude to code up those videos and export them as video files. In the process of creating these clips I stumbled into a bunch of bugs and setup needed to make it work reliably. The list of features I wanted for better control and feedback kept growing and I needed to sign up for a bunch of services to get music, voiceovers and other media into my project. I couldn&#x27;t find an existing service that had everything I wanted. Seeing these hurdles a",
+      "url": "https://news.ycombinator.com/item?id=50589936",
+      "source": "hacker_news_story",
+      "source_id": "50589936",
+      "created_at": "2026-11-21T15:06:53Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Klistra – A complete studio for spec-driven AI motion design and video",
+      "excerpt": "As a solo-dev with a lot of projects going on, I found myself needing to make short promos or explainer videos. Not being familiar with animation software, I had the idea to use Claude to code up those videos and export them as video files. Note that this was before AI-coded music videos went viral, back in the early days when the models were just getting good enough to make the result actually look good.<p>In the process of creating these clips I stumbled into a bunch of bugs and setup needed to make it work reliably. The list of features I wanted for better control and feedback kept growing and I needed to sign up for a bunch of services to get music, voiceovers and other media into my project. I couldn&#x27;t find an existing service that had everything I wanted. Seeing these hurdles and that the technology was only easily accessible to people already confident with coding agents, I started working on Klistra, and a couple of months later I&#x27;m turning it into a service so you all can use it too.<p>The goal with Klistra was to include everything I missed in the manual workflow into an easy to use service with a nice UI, so people could focus on what they wanted the video to l",
+      "url": "https://news.ycombinator.com/item?id=50548740",
+      "source": "hacker_news_story",
+      "source_id": "50548740",
+      "created_at": "2026-11-18T16:58:53Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Crosshead - Working memory and persistent identity for agents",
+      "excerpt": "Hi HN,<p>Have you ever been using Claude Code or Codex and run into a limit that ruined your flow? Claude says you’ve hit your limit but you’re knee deep in a refactor and want to keep going. Switching to Codex in that situation requires either having up-to-date handoff docs or rebuilding context from scratch. In both cases, you burn tokens just to handle moving context from one thread to another. Or maybe you have a great session, then compaction comes along and your agent forgets half of the important details.<p>I run into this a lot. Furthermore, I’m tired of one-off agents that can’t keep a stable identity across independent threads. I don’t want to be locked into Anthropic’s walled garden, or OpenAI’s ecosystem, I want to move freely as I see fit.<p>That’s why I built Crosshead. It’s more than a memory bank: it tracks the tasks, decisions and details that matter when work moves to a new thread. Your agent gets a stable cryptographic identity (a Nostr keypair) that carries across threads and tools, and handoffs are signed with it. Hooks inject context at each turn, so the agent always has the most important information available.<p>In my benchmarks of carrying task state into a",
+      "url": "https://news.ycombinator.com/item?id=50533967",
+      "source": "hacker_news_story",
+      "source_id": "50533967",
+      "created_at": "2026-11-17T16:36:50Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Selfhost pi agents API with Linux desktop sandbox",
+      "excerpt": "Hi HN,\nI am building an open source alternative to openai agents api and claude managed agents api.<p>It has linux desktop sandbox support using HCU QEMU&#x2F;KVM<p>you can self host on a vps.<p>looking for feedback",
+      "url": "https://news.ycombinator.com/item?id=50507721",
+      "source": "hacker_news_story",
+      "source_id": "50507721",
+      "created_at": "2026-11-15T15:37:50Z",
+      "signal_types": [
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Zigzag, a native Mac browser for people leaving Arc",
+      "excerpt": "Hello HN! I am Zigao, a high school student from Shanghai. I am new to HN so hello to y’all!<p>I used Arc everyday, and I never had any issues with it. So when The Browser Company announced that they will shut down Arc on Dec 22 I was devastated. I don’t want to switch back to boring tabs along the top. Everything else i’ve tried is either a Chromium fork or an AI integrated browser that I don’t want. Therefore, I’ve been building my own browser for the last three weeks. Its name is Zigzag, a free and open source Mac browser that works just like Arc, written in Swift and based on WebKit. It is lightweight and fast.<p>Zigzag has:<p>- The stuff you missed from Arc (obviously, that’s the point)...<p>- Import from Arc (or any other browser) brings everything (your spaces, pins, history, passwords, cookies, etc)<p>- Chrome extension support! Even though its based on WebKit, you can install them from the Chrome Web Store. Extensions such as 1Password, Bitwarden, dark reader, Return Youtube Dislike, Tampermonkey all work)<p>And most importantly:<p>- Privacy: no account, no telemetry, no analytics<p>- Free and open source: no one can shut it down, anyone can contribute and fork their own c",
+      "url": "https://news.ycombinator.com/item?id=50496787",
+      "source": "hacker_news_story",
+      "source_id": "50496787",
+      "created_at": "2026-11-14T13:17:10Z",
+      "signal_types": [
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Simstim – local call transcription on Mac into .md files",
+      "excerpt": "Hey there HN!<p>Simstim is a local-first and privacy-focused call transcription app for Mac. It records your mic and system audio (no bot joining calls) and transcribes everything on your machine. No account, no telemetry, audio never leaves your machine and all your data is in plain .md files (Obsidian native btw). Your AI subscription, free forever, MIT.<p>I built it because I used to use Granola, and it was super annoying that I couldn&#x27;t export my transcripts in some convenient manner. I needed an account and a subscription for doing basic things. And all my data was locked inside.<p>I started looking for alternatives, and it drove me mad - &quot;privacy-focused&quot; apps require me to create an account and log in, and &quot;local-first&quot; apps store my data in a proprietary format and ask for money for export.<p>I just wanted to read my transcripts in any normal editor or Obsidian and use my existing Claude workflow (and subscription) to process my transcripts. If I wanna share it, I can send a file or use a gist, you know.<p>That&#x27;s why I built Simstim, and it has all these features, and a bit more. But I&#x27;m trying to prevent feature bloat, so don&#x27;t expec",
+      "url": "https://news.ycombinator.com/item?id=50439671",
+      "source": "hacker_news_story",
+      "source_id": "50439671",
+      "created_at": "2026-11-10T12:56:17Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Forced to build my own Harvest alternative tracking and invoicing",
+      "excerpt": "Over the years I&#x27;ve tried dozens of time tracking and invoicing apps, and Harvest was the only one I liked. Primarily due to its relatively intuitive UI&#x2F;UX.<p>I was happy to pay them a reasonable sum for the product they provide, but after the 10x price jack, I had no choice but to seek alternatives. I tried a bunch of them again, found nothing I liked.<p>So, with 20+ years of software engineering experience under my belt, I decided to build my own.<p>Here&#x27;s the result: <a href=\"https:&#x2F;&#x2F;hourbun.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;hourbun.com&#x2F;</a><p>I first and foremost built it for my own use, then over the past week or two added features that others might need (such as approvals, quotes, expenses, etc).<p>I spent a lot of time making sure the UI&#x2F;UX is top-notch, and the performance is even better than Harvest - the app should feel very snappy (it&#x27;s hosted in the US, and I&#x27;m based in Australia, and it&#x27;s still very fast for me).<p>If you&#x27;re looking for a decent time tracking and invoicing app, give mine a try? It comes with a 14-day trial and doesn&#x27;t need card details.<p>And in case you&#x27;re wondering, no, it&#x2",
+      "url": "https://news.ycombinator.com/item?id=50425195",
+      "source": "hacker_news_story",
+      "source_id": "50425195",
+      "created_at": "2026-11-09T13:17:46Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Shutdown Watch – App shutdowns, export deadlines, and alternatives",
+      "excerpt": "My recipe app picked up users when a similar app shut down, and I kept noticing people scrambling to export their data, so I created this project to scratch my own itch.<p>The 3 main purposes this serves are:<p>1. Give the public a way to find how to export their data or find a replacement if one of the apps they use shuts down.<p>2. Give app creators a way to get their apps in front of people who are actively looking for a replacement for a similar app. Sponsored spots are labeled and never change the dates or export steps.<p>3. Provide inspiration for app creators looking for ideas for what to build next. Just because apps shut down doesn&#x27;t mean they were not good ideas; many times they shut down for other reasons, like poor execution, no marketing, over-spending, etc.<p>Every date and export step links to the company&#x27;s own notice.<p>I&#x27;m always open to ideas to make it more useful. I read all the comments and constructive criticism and input are always welcomed.",
+      "url": "https://news.ycombinator.com/item?id=50412639",
+      "source": "hacker_news_story",
+      "source_id": "50412639",
+      "created_at": "2026-11-08T12:20:08Z",
+      "signal_types": [
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Ask HN: Alternative to Tldraw Draw Fast?",
+      "excerpt": "I’ve been looking for a tool that can translate rough sketches on my iPad to higher fidelity wireframes or illustrations in near real time. has anyone found such a tool? The closest was Tldraw that shuttered their Draw Fast experiment in 2024. Thank you!",
+      "url": "https://news.ycombinator.com/item?id=50280452",
+      "source": "hacker_news_story",
+      "source_id": "50280452",
+      "created_at": "2026-10-28T20:30:18Z",
+      "signal_types": [
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Crulon – Business phone where AI does the work, humans make the calls",
+      "excerpt": "Hi HN, I’m Rayhan. Crulon is a business phone system where an AI agent answers the line and your team works alongside it. You can talk with our demo agent right in your browser, no sign-up: <a href=\"https:&#x2F;&#x2F;crulon.ai&#x2F;#talk\" rel=\"nofollow\">https:&#x2F;&#x2F;crulon.ai&#x2F;#talk</a><p>Why I built it: I’ve spent eight years as a software and network engineer, mostly building tools for internet providers, and kept watching small support teams lose customers in the seams. Calls missed after hours. Calls passed from a bot to a person who had to start over. Most voice AI products are a bot sitting on someone else’s phone line, so a handoff means forwarding to another number and losing the context. We built the phone system and the agent as one thing.<p>What that gets you:<p>The handoff happens inside the same system. When something isn’t the AI’s job, it asks the caller, then rings your team (in the browser or on a desk phone) with a note on why they’re calling.\nLive calls: anyone with permission can listen to an AI call (no one on the call can hear them) and take it over. It’s the same call, with no transfer and no hold music; the AI just leaves.\nTools: the agent can call ",
+      "url": "https://news.ycombinator.com/item?id=50261381",
+      "source": "hacker_news_story",
+      "source_id": "50261381",
+      "created_at": "2026-10-27T16:10:26Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Open-source Claude skills to replace Higgsfield",
+      "excerpt": "If you use AI to create images and videos, you most likely use Higgsfield or similar subscription tools.<p>I did too. But I had 3 main issues with it:<p>The markup is super high. So if the model provider charges x, higgsfield charges a markup of + 50% on top.<p>Credits I did not use would expire every month....EVEN THOUGH I PAID FOR IT<p>And I had to switch between Claude and Higgsfield constantly...copy pasting prompts and all<p>So I built a free open source repo of creative production skills for AI agents.<p>So basically, you just install this skill package in Claude (or any agent you use) and say &quot;Create a summer sale UGC video for my product&quot;. And it handles the rest. You obviously stay in control all along.<p>And:<p>You can use your own API keys...which adds ZERO markup on the model provider costs<p>There is no subscription. You only pay for what you use and nothing EXPIRES<p>And no more switching between tools and no more copy pasting<p>We are releasing the skills in batches. The first batch that can research the market, create ugc videos, product videos, product photoshoots, etc. is already live here: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;SupercmoHQ&#x2F;super",
+      "url": "https://news.ycombinator.com/item?id=50191723",
+      "source": "hacker_news_story",
+      "source_id": "50191723",
+      "created_at": "2026-10-22T06:03:55Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Open source software is slowly turning into open slop software",
+      "excerpt": "Code has become extremely cheap to produce, if you have a 5x claude subscription, you can produce or at least try to produce any piece of software you want. And, to be honest, I actually like that, I feel more people should build their own tools and release them as open source because everyone gets to turn their ideas into real products, for their own use if not for others.<p>But this also means it is getting easier to copy a product, put it on public GitHub and announce you&#x27;ve killed the paid version. Being open source shouldn&#x27;t give you a pass for shipping slop. If you are calling your tool a replacement for something people pay for, show how it compares.<p>In the past week, each time I opened X, I kept seeing ads about a new open source code review tool claiming to be the &quot;CodeRabbit killer&quot;. I have used CodeRabbit in the past and it definitely has its shortcomings, but if you&#x27;re claiming you&#x27;ve killed a product, there needs to be evidence.<p>I saw the advertisement so many times that I decided to evaluate how the product actually performs, it also gave me an excuse to add review capabilities into my own open source tool called shadowclone which hel",
+      "url": "https://news.ycombinator.com/item?id=50043719",
+      "source": "hacker_news_story",
+      "source_id": "50043719",
+      "created_at": "2026-10-11T14:33:00Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: ReacherX – Open-source Apollo alternative for founders and devs",
+      "excerpt": "Hi HN, I&#x27;m Salman. I started ReacherX as a side project in mid 2023 while studying at university, working part-time, and freelancing. I went full-time on it in June 2026. First time sharing something I built on Hacker News ;)<p>ReacherX is an open-source platform for finding the people you&#x27;re looking for on X&#x2F;Twitter and LinkedIn. Unlike tools like Apollo, which pull from a static prospect database, ReacherX runs live searches against current data, so results can be very recent, and it&#x27;s built for people who aren&#x27;t salespeople and don&#x27;t want to learn sales jargon or campaign&#x2F;sequence tooling.<p>Ideal use cases include finding potential customers, market research&#x2F;validation before building something, and finding ideal candidates when hiring.<p>I built it because even in 2026, finding the right people&#x2F;network isn&#x27;t easy. One question always boggled me: why can&#x27;t I just describe the people I need in plain English and see a list of people along with the actual sources&#x2F;evidence showing why they are the right match? After three years in this space, I&#x27;ve also come to think this is less of a funnel problem and more of a netwo",
+      "url": "https://news.ycombinator.com/item?id=49800641",
+      "source": "hacker_news_story",
+      "source_id": "49800641",
+      "created_at": "2026-09-22T13:04:55Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Open-source revenue recognition and analytics for Stripe and Metronome",
+      "excerpt": "Hi HN,<p>I’m Tanin. For about four years, I worked on the Revenue Recognition and Analytics teams at Stripe. Today, I&#x27;m open-sourcing Book of Revenue, a self-hosted revenue engine and drop-in alternative to Stripe Revenue Recognition (with optional support for Metronome).<p>### The Problem:<p>Most founders track MRR or cash collected in Stripe and assume that reflects revenue. But cash collected isn&#x27;t revenue, and MRR isn&#x27;t an accounting metric. Once you hit scale, raise institutional capital, or prep for an audit, ASC 606 &#x2F; IFRS 15 rules kick in:<p>- Annual upfront subscriptions must be amortized monthly as deferred revenue.<p>- Mid-cycle upgrades, prorations, usage overages, refunds, and disputes quickly turn into messy manual spreadsheets.<p>- Finance and engineering end up arguing because Stripe dashboard numbers never match QuickBooks or NetSuite during month-end close.<p>### What Book of Revenue Does:<p>- Automated Revenue Recognition: Computes GAAP&#x2F;IFRS-compliant revenue schedules from your Stripe billing and payment events out of the box.<p>- Unified Financial Truth: Aligns founder analytics with your accountant’s ledger so both sides look at the ex",
+      "url": "https://news.ycombinator.com/item?id=49758181",
+      "source": "hacker_news_story",
+      "source_id": "49758181",
+      "created_at": "2026-09-18T18:21:06Z",
+      "signal_types": [
+        "alternative_seeking",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Ask HN: Where is all of the AI coded software?",
+      "excerpt": "Like a lot of folks, I&#x27;m trying to understand the AI reality vs. the hype cycle. I have my own experiences both using it and seeing it rolled out with a “do more AI” mandate at a huge tech company. Even looking here at discussions we have the full spectrum from engineers who say they don’t code anymore, they just manage agents, to engineers who say they find it basically useless because of how stupid it is. I’ve been looking for clues (I wanted to use the word “signals&quot; there but I can’t because I don’t want you all to think Claude wrote this) in the market that we can all see, so we don’t have to accept “trust me bro, AI solved coding”.<p>Here’s my question:<p>Where is all of the AI coded software?<p>If coding is a nearly solved problem, if AI is making it so easy to make anything, why aren&#x27;t we seeing the market flood with cheap alternatives to software that we all use daily and hate?<p>Microsoft office, anything from Adobe, Jira<p>Make your own list. Every designer I’ve ever met hates Adobe and their subscription model. My company spends a hojillion dollars a year on office365 and everyone hates it. Why aren’t we seeing alternatives popping up?<p>Should we be expe",
+      "url": "https://news.ycombinator.com/item?id=49715361",
+      "source": "hacker_news_story",
+      "source_id": "49715361",
+      "created_at": "2026-09-15T16:55:08Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: CaptureAgent – find, price, draft, grade, run and fund federal work",
+      "excerpt": "I’m a 2x defense founder and aerospace engineer.<p>I initially built CaptureAgent for my own company, but now I want to share it with other founders. While running my defense startup, I lost days deciding which federal opportunities to pursue and weeks assembling teams, researching competitors, pricing work, checking compliance, negotiating with subcontractors, and writing proposals. I see startups and the small-business industrial base as one of America’s secret weapons, but small business win rate for federal funding is between 17-22% annually and competing for funding can push founders away from the companies they set out to build. To keep my company afloat, I sometimes pursued tangential tech areas instead of staying focused on our original vision. Pursuing poor-fit opportunities, or being disqualified over technicalities, consumed runway and pulled me away from engineering.<p>The software, consultants, and proposal shops I engaged or worked with were expensive and still left much of the work to me. Independent capture and proposal consultants can charge roughly $150–$300 an hour. SBIR advisory firms typically charge $3,000–$7,500 monthly plus 3-7% of an award ($7,500–$17,500 o",
+      "url": "https://news.ycombinator.com/item?id=49442327",
+      "source": "hacker_news_story",
+      "source_id": "49442327",
+      "created_at": "2026-08-25T23:50:38Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: NestForge, true-shape nesting in the browser, every layout re-verified",
+      "excerpt": "I come at this from the software side, not the workshop side. I kept seeing laser and plasma people complain about nesting tools that crash on real-world DXF exports or quietly produce layout they didn&#x27;t fully trust, so I built NestForge: a true-shape nesting studio that runs entirely client-side (Rust compiled to WASM), with one design decision I&#x27;d like feedback on<p>The core idea: the optimizer is never trusted. After nesting, a second, independently implemented validator re-checks the layout from scratch (no-overlap, sheet containment, kerf and spacing distances, grain constraints) using robust geometric predicates, Shewchuk-style orientation tests, with borderline distance comparisons re-derived in double-double arithmetic from the og inputs. The two components share no geometry code, so the validator can&#x27;t inherit the optimizer&#x27;s bugs. A layout that fails validation is discarded and never shown. Failures produce witnesses: the exact pair of parts and the measured vs. required gap.<p>Other technical bits:<p>- Arcs are first-class. DXF bulges survive import, kerf&#x2F;spacing offsetting and export. Flattening only happens inside the optimizer (sagitta-bounded",
+      "url": "https://news.ycombinator.com/item?id=48908414",
+      "source": "hacker_news_story",
+      "source_id": "48908414",
+      "created_at": "2026-07-14T15:32:53Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Duiduidui is a new Chinese dictionary and flashcard app",
+      "excerpt": "Hello everyone! I&#x27;m a solo developer, and intermediate Chinese learner, and I just launched a new Chinese app I want to share with you.<p>My own Chinese language study stack used to be Pleco (and Goog Translate) for dictionary lookups, and then Anki for flashcard reviews, with a lot of manual copy-pasting in between. Which worked... okay. But the two sides never talked to each other. Pleco doesn&#x27;t know what I&#x27;m studying, and Anki doesn&#x27;t know anything about Chinese. So it treats 好吃 and 好 as totally unrelated cards, even though getting one right obviously tells you something about the other.<p>So I built duiduidui! (对对对), which is basically those two tools fused together, with a study engine that actually models how Chinese is structured:<p>- A dictionary with 200k+ entries, always available&#x2F;searchable offline (characters, words, phrases, sample sentences, speech audio) where everything is linked. Every character links to the words it appears in, and the radicals it&#x27;s built from, so you can (for example) go down a rabbit hole exploring the water radical 氵and the characters that contain it (汤 soup, 海 ocean, 河 river, etc). It also includes lots of modern&",
+      "url": "https://news.ycombinator.com/item?id=48897393",
+      "source": "hacker_news_story",
+      "source_id": "48897393",
+      "created_at": "2026-07-13T19:15:20Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Firehooks – Get app users from TikTok without paid ads",
+      "excerpt": "I made this to help technical people get good at organic marketing because I faced this hurdle when I started building SaaS apps.<p>It has a collection of organically viral tiktok ads for AI tools&#x2F;websites.<p>You can see the breakdown for each ad like:\nHook\nScript\nContent format \nPain point\nTarget customer type<p>If you describe your own product, it’ll recommend the most relevant ads to you and also use their metadata to generate good content ideas for you.",
+      "url": "https://news.ycombinator.com/item?id=48163808",
+      "source": "hacker_news_story",
+      "source_id": "48163808",
+      "created_at": "2026-05-16T21:05:41Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Ask HN: Have you cancelled any software subscriptions because AI replaced them?",
+      "excerpt": "I went through all my subscriptions recently and haven&#x27;t cancelled a single one because of AI - neither has my girlfriend.<p>I built some small tools and browser extensions for myself that I use daily. But honestly, I wouldn&#x27;t have paid for those anyway — maybe a one-time small purchase, but never a subscription.<p>Curious if others had a different experience. Did you cancel something because chat with LLMs replaced it? Or did you build your own thing and make a paid tool redundant?",
+      "url": "https://news.ycombinator.com/item?id=47436526",
+      "source": "hacker_news_story",
+      "source_id": "47436526",
+      "created_at": "2026-03-19T08:43:50Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: I'm building an open source alternative to Topaz Photo AI",
+      "excerpt": "Before I start, I know that many people, including myself, have an aversion to &quot;AI apps&quot; nowadays, because these projects are often just thin wrappers around ChatGPT&#x27;s API to do the heavy lifting.<p>This is not one of those projects. In this case, all the AI logic in my project is implemented directly: data pre-processing, post-processing, inference, tiling, tensor operations, and everything in between are handled entirely within the project, with no external API doing the heavy lifting.<p>With that said…<p>This project aims to be an open-source alternative to Topaz Photo AI. For those unfamiliar with Topaz Labs, they develop paid, proprietary AI applications for enhancing images and videos. While there are free and open-source tools that can achieve similar results, such as ComfyUI, they are often difficult to use. Topaz products, on the other hand, place a strong emphasis on ease of use.<p>Both Topaz and ComfyUI are excellent tools. That said, I personally rely on Topaz applications most of the time because they cover 90% of my needs with minimal friction. Recently, however, Topaz Labs switched to a subscription-based licensing model, which I strongly dislike. That",
+      "url": "https://news.ycombinator.com/item?id=47298274",
+      "source": "hacker_news_story",
+      "source_id": "47298274",
+      "created_at": "2026-03-08T15:47:38Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Google Gross violations of the ToS and transformation into an \"Evil\" corporation",
+      "excerpt": "Google is deceiving users.\nNot long ago, I tried their new &quot;Antigravity&quot; project out of curiosity and experimentation with their special paid Google AI Pro subscription. Everything was fine for a couple of days, with model quota updates as expected. But just recently, my quota updates were delayed for several days! Without any explanation, yet the Google Antigravity (Plans) documentation literally states that quotas are updated every 5 hours.<p>Is this really a corporate scam and a violation of their own ToS? I&#x27;ve contacted support numerous times with this request, and each time my request was rejected with the excuse, &quot;We don&#x27;t have the tools to solve your problem.&quot;\nHowever, I think this is a blatant lie from the company.<p>Is this the new &quot;Don&#x27;t be Evil&quot;? Selling a service with a &quot;5-hour refresh&quot; guarantee while locking users out for days without any technical recourse or manual override capability? This feels less like a &quot;Preview&quot; bug and more like a corporate scam.<p>Haha - Google<p>It seems like you need to think twice before implementing any hidden restrictions. Maybe you need to notify your users instead of bei",
+      "url": "https://news.ycombinator.com/item?id=47278326",
+      "source": "hacker_news_story",
+      "source_id": "47278326",
+      "created_at": "2026-03-06T17:40:28Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Tell HN: I exported my data from ChatGPT",
+      "excerpt": "Surprisingly, it&#x27;s only ~800MB uncompressed.<p>I&#x27;ve only had a cursory look so far, and seen all the images I&#x27;ve ever generated, all audio snippets out of context and a ~100MB html chat file. The chat file includes all metadata, presumably chat and project names.<p>I did this to send a signal following the recent Dept. of War debacle. In a similar vein I also cancelled my subscription and accepted one month free, taking me into April.<p>I&#x27;ve paid since 2023 and was pretty much on auto-renew with it due to the strength of the models and the option to use codex. However, I&#x27;m happy to pay cursor for that privilege now, or make do on local models for basic questions and chains of thought.<p>The assumption of the new normal was shaken up a bit for me. I don&#x27;t necessarily trust Anthropic as a drop in replacement either. I&#x27;d rather remain agnostic and just pay as required.<p>This forced reflection has also made me question the benefits I&#x27;ve had from my subscription in recent months. I no longer ask code questions there, that all happens elsewhere. I plan projects, but have been moving that over to assistant type services now, with the benefit of rem",
+      "url": "https://news.ycombinator.com/item?id=47244025",
+      "source": "hacker_news_story",
+      "source_id": "47244025",
+      "created_at": "2026-03-04T06:49:49Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Uaryn – Smart invoicing that learns when your clients pay",
+      "excerpt": "Hey HN,<p>I built Uaryn because I was tired of chasing clients for payment. As a freelancer, I spent more time writing &quot;friendly reminder&quot; emails than doing actual work.<p>Uaryn is a simple invoicing tool with one twist: adaptive reminders that learn from your clients&#x27; payment behavior. Instead of blasting generic &quot;your invoice is overdue&quot; emails, the system adjusts timing and frequency based on how each client historically pays. Some clients pay early — they get fewer nudges. Serial late-payers get reminded more aggressively before the due date.<p>What it does:\n- Create professional invoices in under 2 minutes (3 fields minimum)\n- Built-in Stripe payments — clients pay directly from the invoice\n- Smart reminders that adapt over time (J0, J+15, J+28, J+30, J+37 schedule)\n- Recurring invoices for retainer clients\n- Analytics: average days-to-payment, on-time rate, revenue trends\n- PDF export, custom branding<p>What it doesn&#x27;t do:\n- Accounting, tax reports, expense tracking. There are great tools for that already. Uaryn does one thing: get you paid faster.<p>Tech stack (for the curious):\n- Next.js 14 + Prisma + PostgreSQL (Neon)\n- Stripe Connect for dire",
+      "url": "https://news.ycombinator.com/item?id=47102030",
+      "source": "hacker_news_story",
+      "source_id": "47102030",
+      "created_at": "2026-02-21T16:07:54Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Tell HN: Tips for (mostly) free agentic coding setup",
+      "excerpt": "Hi<p>Agentic coding is rapidly changing our ways of developing software. Not everyone can afford a subscription, though, but they shouldn&#x27;t be excluded from the process of learning these new tools.<p>Just wanted to share a few tips on running near-frontier agentic coding setup almost for free.<p>1. APIs. Most of the agentic coding tools use two types of APIs - OpenAI or Anthropic compatible. OpenAI is must more common, but Anthropic is associated with Claude Code ecosystem. There are also OSS adapters to convert between the two as needed. Essentially, you need to find providers that serve inference for free.<p>1. OpenRouter. They always have a few models that are completely free at the expense of storing and using everything you send to them. There are frequent promotional periods after new model releases. You need to top up your account by ~$10, though, to avoid rate limits as they are applied based on your balance. After that, ensure to use Model IDs with `:free` postfix and your balance will not be consumed, you can use those indefinitely.<p>2. OpenCode. This is a great agentic harness (albeit its heavily tuned for larger models), its parent company also provides inference ",
+      "url": "https://news.ycombinator.com/item?id=47046601",
+      "source": "hacker_news_story",
+      "source_id": "47046601",
+      "created_at": "2026-02-17T12:05:12Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Stripe-no-webhooks – Sync your Stripe data to your Postgres DB",
+      "excerpt": "Hey HN, stripe-no-webhooks is an open-source library that syncs your Stripe payments data to your own Postgres database:\n<a href=\"https:&#x2F;&#x2F;github.com&#x2F;pretzelai&#x2F;stripe-no-webhooks\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;pretzelai&#x2F;stripe-no-webhooks</a>.<p>Here&#x27;s a demo video: <a href=\"https:&#x2F;&#x2F;youtu.be&#x2F;cyEgW7wElcs\" rel=\"nofollow\">https:&#x2F;&#x2F;youtu.be&#x2F;cyEgW7wElcs</a><p>Why is this useful? (1) You don&#x27;t have to figure out which webhooks you need or write listeners for each one. The library handles all of that. This follows the approach of libraries like dj-stripe in the Django world (<a href=\"https:&#x2F;&#x2F;dj-stripe.dev&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;dj-stripe.dev&#x2F;</a>). (2) Stripe&#x27;s API has a 100 rpm rate limit. If you&#x27;re checking subscription status frequently or building internal tools, you&#x27;ll hit it. Querying your own Postgres doesn&#x27;t have this problem. (3) You can give an AI agent read access to the stripe.* schema to debug payment issues—failed charges, refunds, whatever—without handing over Stripe dashboard access. (4) You can join Stripe data with your own tables for cust",
+      "url": "https://news.ycombinator.com/item?id=46963177",
+      "source": "hacker_news_story",
+      "source_id": "46963177",
+      "created_at": "2026-02-10T17:14:48Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Seatplan.io – To-scale event seating planner with collision detection",
+      "excerpt": "Hi HN, I’m the creator of SeatPlan.<p>I built this because I found that most people planning events are still stuck between two extremes: using a generic tool like Canva (which lacks scale and guest-list logic) or heavy CAD software (which is overkill and hard to share).<p>I wanted to build a &#x27;spatial spreadsheet&#x27; for events. The goal was to combine a to-scale coordinate system with a guest management database.<p>Some technical details for those interested:<p>To-Scale Engine: Everything is drawn based on real-world dimensions (feet&#x2F;meters) to ensure that if it fits on the screen, it actually fits in the ballroom.<p>Collision Logic: I implemented basic collision detection so users don&#x27;t accidentally overlap tables or place furniture outside the room boundaries.<p>Collaborative State: It uses [mention tech, e.g., WebSockets or Yjs] to allow real-time guest shuffling between a planner and a client without the client needing an account.<p>PWA: It’s optimized for tablets so it can be used on-site at a venue with low connectivity.<p>The pricing is a flat monthly fee because I personally hate per-event or per-seat billing in this industry.<p>I’m looking for feedback on",
+      "url": "https://news.ycombinator.com/item?id=46914886",
+      "source": "hacker_news_story",
+      "source_id": "46914886",
+      "created_at": "2026-02-06T16:27:14Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: I built an enterprise weather intelligence platform with Lovable",
+      "excerpt": "The best startup ideas come from noticing something everyone else ignores. For me, it was watching a stadium operations manager check five different weather apps before deciding whether to cover the field.<p>He wasn&#x27;t looking for a forecast. He was looking for a decision.<p>That&#x27;s the gap. Weather data is abundant. Weather intelligence—knowing what to do about the weather—is scarce.<p>The Problem\nOperations teams in aviation, marine, construction, and events spend enormous amounts of time translating atmospheric data into actions. A pilot doesn&#x27;t need to know the dew point. She needs to know if she can take off. A concert promoter doesn&#x27;t care about millibars. He needs to know if he should move equipment.<p>The existing solutions fall into two categories: consumer apps that are too simple, and enterprise systems that cost six figures and take months to implement.<p>There&#x27;s no middle ground. No tool that says &quot;here&#x27;s what you should actually do&quot; in plain language.<p>What We Built\nLAVANDAR converts meteorological data into operational decisions. Not predictions—decisions. The difference matters.<p>When you load a location, you don&#x27;t see te",
+      "url": "https://news.ycombinator.com/item?id=46702438",
+      "source": "hacker_news_story",
+      "source_id": "46702438",
+      "created_at": "2026-01-21T07:50:47Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "How and why I built a free AI Visibility / GEO tool",
+      "excerpt": "A few months ago, I was given a rare opportunity to build a startup in an internal incubator at Amplitude (product analytics, like Google Analytics), here&#x27;s how it went.<p>The CEO said I could build anything I wanted related to AI, and I would be given funding and a team. Since I&#x27;ve done a ton of SEO, I considered building something for SEO, but I kept hearing: SEO is dying, people are using ChatGPT. Around the same time, I noticed that the latest YC batch had 2 companies that collected data from ChatGPT&#x2F;Claude&#x2F;Perplexity and helped brands show up more often and more favorably. This type of tool is known as &quot;AI visibility&quot; or &quot;GEO&quot;. In addition, Profound, one of earlier AI visibility tools, had just raised $20M.<p>I tried out a bunch of these tools and realized they were unhelpful or overly expensive. I figured I could build something better and cheaper, and combine it with Amplitude&#x27;s existing data. For example, Amplitude already has data on traffic from ChatGPT to our customers&#x27; websites and people can run A&#x2F;B tests using Amplitude to optimize their content.<p>I built the initial version in a week with a small team during an ",
+      "url": "https://news.ycombinator.com/item?id=45753156",
+      "source": "hacker_news_story",
+      "source_id": "45753156",
+      "created_at": "2025-10-29T21:16:51Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Ask HN: Do Bexio users struggle with time tracking integration?",
+      "excerpt": "I&#x27;m exploring building a tool for Swiss SMBs&#x2F;freelancers.<p>The problem I&#x27;ve identified: Many use Bexio (popular Swiss accounting \nsoftware) plus separate time tracking tools (Toggl, Clockify, etc.). \nEvery month they manually export hours and create invoices in Bexio. \nTakes 3-5 hours per month.<p>Solution idea: Simple integration that auto-generates Bexio invoices \nfrom tracked time. One click instead of hours of work.<p>Questions for the HN community:\n1. Anyone here use Bexio? Is this actually a pain point?\n2. For those who&#x27;ve built integrations: What am I underestimating?\n3. Fair pricing for Swiss market? (CHF 29&#x2F;month = ~$32)<p>Not selling anything yet - just validating if this is worth building.<p>Landing page (feedback welcome): https:&#x2F;&#x2F;deft-brioche-4a15da.netlify.app&#x2F;",
+      "url": "https://news.ycombinator.com/item?id=45608129",
+      "source": "hacker_news_story",
+      "source_id": "45608129",
+      "created_at": "2025-10-16T17:25:37Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Show HN: Databite – An open source integration library",
+      "excerpt": "Hey HN,<p>I’m building Databite, an open-source set of tools to help developers build integrations faster and with ease.<p>If you’ve ever built a SaaS product or an AI agent that needed to update a CRM record, sync data between apps, or trigger a workflow in a third-party tool, you’ve probably spent way too much time writing glue code. Databite is here to be that glue.<p>With Databite you can:\n- Access prebuilt connectors using the databite&#x2F;connectors package.\n- Create custom connectors to services of your choice like Slack, Notion, HubSpot, Google Sheets, etc. using our databite&#x2F;build package.\n- Embed one click authentication flows to your React projects using our databite&#x2F;connect package\n.\n- Schedule syncs and mange connections using our databite&#x2F;engine package.\n- Provide docs and have AI build new connectors for you using our databite&#x2F;ai package.<p>The idea is to make building integrations as easy as npm installing a library.<p>This is especially useful if you’re building AI agents that need large action libraries. Databite can serve as the “integration layer” for your agent to perform real-world tasks.<p>We’re still very early (wouldn&#x27;t recommend u",
+      "url": "https://news.ycombinator.com/item?id=45562709",
+      "source": "hacker_news_story",
+      "source_id": "45562709",
+      "created_at": "2025-10-12T22:40:31Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Multi-Agent AI for Indian Lawyers. Is this solving a real pain point?",
+      "excerpt": "Hey HN,<p>I&#x27;m a software developer in India exploring a legal tech startup idea called LawSetu. The Indian legal system is overwhelmed—50M+ pending cases, a 3M lawyer shortage, and skyrocketing AI adoption (79% of pros now use it, up from 19% last year). Law firms and solo practitioners waste hours on research, case management, and drafting, often juggling fragmented tools.<p>LawSetu is an AI platform inspired by the Chatlaw paper (arXiv:2306.16092), using a multi-agent system to help lawyers manage cases. Key features:<p>Persistent Case Chats: Each case is a dedicated &quot;chat file&quot; with its own memory—short-term convo history + long-term facts&#x2F;docs stored in PostgreSQL&#x2F;Qdrant.<p>Agent Workflow: Central orchestrator coordinates agents like LegalAssistant (builds knowledge graphs), LegalResearcher (RAG-based vector DB searches), SeniorLawyer (reasoning&#x2F;analysis), and LegalEditor (drafts reports).<p>Tech Stack: Python&#x2F;FastAPI backend, Qdrant for vector search, focused on Indian law (e.g., IPC, CrPC, case precedents).<p>MVP Focus: Starting with intake + intelligent search to prove value for mid-size firms.<p>Target users: Lawyers in India handling corp",
+      "url": "https://news.ycombinator.com/item?id=45042509",
+      "source": "hacker_news_story",
+      "source_id": "45042509",
+      "created_at": "2025-08-27T17:32:30Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Launch HN: Skope (YC S25) – Outcome-based pricing for software products",
+      "excerpt": "Hi HN, we’re Ben and Connor, the co-founders of Skope (<a href=\"https:&#x2F;&#x2F;www.useskope.com&#x2F;\">https:&#x2F;&#x2F;www.useskope.com&#x2F;</a>), a billing system that supports outcome-based pricing for software—that is, which charges your customers only when your software actually works. We’re an alternative to Stripe Billing, Orb, and Metronome that natively supports this pricing model, because we believe it’s especially needed for the AI products which are flooding the market and that will continue to be built in the future.<p>Here’s a demo video: <a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ORxhACQbu64\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ORxhACQbu64</a><p>Prior to working on Skope, we built AI agents that fundraised for nonprofits. We weren’t able to find our stride within the nonprofit world, one reason being that there was no incentive for a nonprofit (with an already small budget) to take on the risk of buying expensive software claiming to replace humans at a high upfront cost, without proving its value first.<p>Instead, they should’ve been able to pay every time our product really worked (in this case by securing a donation or b",
+      "url": "https://news.ycombinator.com/item?id=44973758",
+      "source": "hacker_news_story",
+      "source_id": "44973758",
+      "created_at": "2025-08-21T15:09:38Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Should we expect S3 to lower prices?",
+      "excerpt": "S3 last lowered its price 8 years ago. Since then, HDD cost have lowered by *at least* 60%.[1]<p>That’s an annual decrease of 13%. Imagine your S3 bill went down by that amount every year.<p>Here is a brief history of S3 storage cost, in us-east-2:<p>- 2010: $150&#x2F;TB<p>- 2011: $125&#x2F;TB<p>- 2012: $110&#x2F;TB<p>- 2014: $31&#x2F;TB<p>- 2016: $23&#x2F;TB<p>- Today: the same<p>Soon enough it’ll be a decade of fixed pricing.<p># Some Rebuttals<p>### This isn&#x27;t an Apples to Apples Comparison<p>That&#x27;s right - it&#x27;s not.<p>S3 doesn’t just buy 1 TB of hard disk and sell it to you. It stores a few copies of the data (Erasure Coding) and keeps extra, free storage capacity.<p>So you would expect to pay at least a few times the cost of an HDD, since 1 TB stored in S3 probably takes up 3+ TB of underlying disk capacity.<p>Nevertheless - three TBs costs around $33 in hardware costs and last for 10 years. One TB in S3 for 10 years is equal to $2.82k - that&#x27;s around 86x above.<p>### The Software is Worth The Cost<p>The sense I got from people arguing this to me is that the software is priceless.<p>It&#x27;s true - there is a premium to be paid on the fact that S3 is infin",
+      "url": "https://news.ycombinator.com/item?id=42858325",
+      "source": "hacker_news_story",
+      "source_id": "42858325",
+      "created_at": "2025-01-28T21:32:31Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "How to Validate a SaaS Idea Efficiently",
+      "excerpt": "Hello everyone, I am Sas. So far, I’ve launched four SaaS products this year two failed, one made money, and the other one is postponed. One of the most important things I’ve learned in my journey as a software founder is to always validate your ideas before you start building. I cannot stress how important this is, and I really, really wish I had done this with my previous startups, where I spent months building only to discover nobody actually wanted to use my app.\nIt’s genuinely depressing to give your 100% into something and get no appreciation, so here are my methods to validate your SaaS idea before you start building:\n1. Research for Market Demand\nGo on socials where your target audience is hanging out and talk to them as a genuine person not a founder, but as a friend who cares. Ask them:\nHOW they do XYZ\nWHY they do XYZ\nWhat are their motivations for doing XYZ\nWhat are their pain points? (This is crucial!)\nThe pain points they mention offhand are often what keeps them awake at night these are their most important issues. These are the problems you should be building solutions for (this is your GOLD). If they don’t mention the problem you’re willing to solve, that’s fine, ju",
+      "url": "https://news.ycombinator.com/item?id=42247538",
+      "source": "hacker_news_story",
+      "source_id": "42247538",
+      "created_at": "2024-11-26T17:11:11Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Launch HN: Midship (YC S24) – Turn PDFs, docs, and images into usable data",
+      "excerpt": "Hey HN, we are Max, Kieran, and Aahel from Midship (<a href=\"https:&#x2F;&#x2F;midship.ai\">https:&#x2F;&#x2F;midship.ai</a>). Midship makes it easy to extract data from unstructured documents like pdfs and images.<p>Here’s a video showing it in action: <a href=\"https:&#x2F;&#x2F;www.loom.com&#x2F;share&#x2F;ae43b6abfcc24e5b82c87104339f2625?sid=2f2cf0fa-d671-4590-992a-da51712c69e1\" rel=\"nofollow\">https:&#x2F;&#x2F;www.loom.com&#x2F;share&#x2F;ae43b6abfcc24e5b82c87104339f2625?...</a>, and a demo playground (no signup required!) to test it out: <a href=\"https:&#x2F;&#x2F;app.midship.ai&#x2F;demo\">https:&#x2F;&#x2F;app.midship.ai&#x2F;demo</a><p>We started 5 months ago initially trying to make an AI natural language workflow builder that would be a simpler alternative to Zapier or Make.com. However, most of our users seemed to be much more interested in the basic (and not very good) document extraction feature we had. Seeing how people were spending hours a day manually extracting data from pdfs inspired us to build what has become Midship!<p>The problem is that despite all our progress in software, huge amounts of business data still lives in PDFs and images. Sure, you can OCR them, b",
+      "url": "https://news.ycombinator.com/item?id=42066500",
+      "source": "hacker_news_story",
+      "source_id": "42066500",
+      "created_at": "2024-11-06T18:05:55Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "AI Revolution: A Founder's Contrarian Discussion about the AI Application Layer",
+      "excerpt": "The startup and venture capital ecosystem is currently navigating unfamiliar waters, with incremental improvements to existing tools and user experiences. It&#x27;s no wonder why most will shipwreck. Hindsight is 20-20, but from first principles, we can conclude that just over the horizon lies a vast, untapped ocean of opportunity. The fastest-growing startups will be those that harness the power of AI to revolutionize operational efficiency through a new kind of SaaS called &quot;service as software.&quot; The global GDP of service-based industries is roughly $20 trillion and growing due to Jevon’s paradox. We can conclude that the next wave of unicorns will have valuations an order of magnitude larger as services and labor become digitized in this AI platform shift. In the next 1-2 years, the companies that will navigate this uncharted territory most effectively will be those that fully embrace the potential of AI to streamline and automate manual and specialized tasks. These companies will eliminate the need for large, inefficient, and outdated departments, moving beyond being just another application or user-operated tool.\nThis new breed of intrepid explorers will chart a cours",
+      "url": "https://news.ycombinator.com/item?id=40412929",
+      "source": "hacker_news_story",
+      "source_id": "40412929",
+      "created_at": "2024-05-20T06:41:02Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "AI Revolution: A Founder's Contrarian Discussion about the AI Application Layer",
+      "excerpt": "The startup and venture capital ecosystem is currently navigating unfamiliar waters, with incremental improvements to existing tools and user experiences. It&#x27;s no wonder why most will shipwreck. Hindsight is 20-20, but from first principles, we can conclude that just over the horizon lies a vast, untapped ocean of opportunity. The fastest-growing startups will be those that harness the power of AI to revolutionize operational efficiency through a new kind of SaaS called &quot;service as software.&quot;\nThe global GDP of service-based industries is roughly $20 trillion and growing due to Jevon’s paradox. We can conclude that the next wave of unicorns will have valuations an order of magnitude larger as services and labor become digitized in this AI platform shift. In the next 1-2 years, the companies that will navigate this uncharted territory most effectively will be those that fully embrace the potential of AI to streamline and automate manual and specialized tasks. These companies will eliminate the need for large, inefficient, and outdated departments, moving beyond being just another application or user-operated tool.<p>This new breed of intrepid explorers will chart a cou",
+      "url": "https://news.ycombinator.com/item?id=40382832",
+      "source": "hacker_news_story",
+      "source_id": "40382832",
+      "created_at": "2024-05-16T20:39:36Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "AI Revolution: A Founder's Contrarian Discussion about the AI Application Layer",
+      "excerpt": "The startup and venture capital ecosystem is currently sailing in unfamiliar waters, with incremental improvements to existing tools and user experiences -it’s absolutely no wonder why we already know why most will shipwreck. Hindsight is 20-20 but from first principles, we can conclude that just over the horizon lies a vast, untapped ocean of opportunity, where the fastest-growing startups will be those that harness the power of AI to revolutionize -&gt;labor&lt;- operational efficiency through a new kind of Saas called &quot;service as a software.&quot; The global GDP of service-based industries is roughly 20 trillion and growing due to Jevon’s paradox and so we can conclude that the next collective round of unicorns will be an order of magnitude larger in valuation as services and labor largely become digitized in this next AI platform shift.\nIn the next 1-2 years, the companies that will navigate this uncharted territory most effectively will be those that fully embrace the potential of AI to streamline and automate manual and even specialized tasks, eliminating the need for large, inefficient, and outdated departments - and NOT be just another application or user-operated tool",
+      "url": "https://news.ycombinator.com/item?id=40361335",
+      "source": "hacker_news_story",
+      "source_id": "40361335",
+      "created_at": "2024-05-14T23:28:06Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    }
+  ],
+  "interpretation": "Exploratory market leads only; search language is not proof of purchase, buyer identity, market size, or willingness to pay.",
+  "willingness_to_pay_proven": false,
+  "human_review_required": true,
+  "fetch_status": "ok",
+  "fetch_errors": []
+}

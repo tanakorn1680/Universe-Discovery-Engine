@@ -1,16 +1,16 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T08:38:35.423614+00:00
+- Run: 2026-12-02T08:47:44.914184+00:00
 - Query: `is:issue is:open (bug OR broken OR error OR "feature request")`
 - Raw issues: 30
 - Passed initial filters: 28
-- Passed content-quality filters: 16
-- Verified open: 16
+- Passed content-quality filters: 23
+- Verified open: 23
 - GitHub verification unavailable: 0
 - Hacker News public discussions (not verified issues): 4
-- GitHub candidates after quality filters: 16
+- GitHub candidates after quality filters: 23
 - Hacker News Ask HN candidates: 4
-- Evaluated across sources: 20
+- Evaluated across sources: 27
 - Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 2/5 | 5.03 | [yaml: invalid block-scalar headers and reserved indicators are accepted](https://github.com/pulseengine/rivet/issues/1258) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | github | open | 0/5 | 5.03 | [App template still licenses new apps GPL-3.0; our own code should be MIT](https://github.com/humanitylabs-org/wizard-app-manager/issues/1245) | — | Public activity context only: 14 comments (excluded from opportunity score); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 1/5 | 5.03 | [Extension: a capture whose opportunity was deleted meanwhile says to check the server address](https://github.com/bgoleno/opportun/issues/1029) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 3/5 | 4.65 | [Task: internal_error bei unerwarteten HTTP-Fehlern genau einmal melden](https://github.com/MarloNET/Ramifold/issues/236) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[refactor] One error map from core errors to HTTP status codes](https://github.com/AaronProbha18/Plumbline/issues/89) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [ci: rebalance the linux host-unit shards; shard b runs at its 45-minute timeout](https://github.com/carrick-sh/carrick/issues/3479) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [GC Treasury — jw10678-o111 (NIRCam)](https://github.com/JWST-GC/data-qa/issues/216) | — | Public activity context only: 19 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 0/5 | 4.65 | [[Bug] 工作流工具自定义输入带 canEdit 被当作动态输入隐藏，但仍参与必填校验](https://github.com/labring/FastGPT/issues/8655) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [hatest: rigs never remove their temp directories (19 GB leaked in a week)](https://github.com/hemm-ems/hactl/issues/258) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 3/5 | 4.65 | [Manager private staging: explicit exact-main execution approval and functional login qualification](https://github.com/adinosassist-stack/botswana-compliance-platform/issues/2599) | — | Public activity context only: 164 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 0/5 | 4.65 | [商城显示问题](https://github.com/wzbzy/guoji-issues/issues/856) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 1/5 | 4.65 | [flaky: TestEachMsgGetsItsResultAtTheHost times out waiting for a callback](https://github.com/cubbit/dittofs/issues/7197) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [Engineering Completion Program: master audit, P0 security gates & release roadmap](https://github.com/agrivacombd/agriva/issues/488) | — | Public activity context only: 13 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
-| skip | github | open | 3/5 | 4.65 | [[CURRENT] v0.2.8 — нативная чистая установка Windows, интеграция #47](https://github.com/iamaman11/internet/issues/7) | — | Public activity context only: 20 comments (excluded from opportunity score); Updated within 0 days |
-| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: How do you maintain depth of understanding and velocity when using AI?](https://news.ycombinator.com/item?id=49901420) | — | Public activity context only: 12 comments (excluded from opportunity score); Updated within 24 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.78 | [android type follow-ups: long text can outlast MCP timeouts, Alt path untested below API 34, key-before-paste unchecked ](https://github.com/kaeawc/simee/issues/1420) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.78 | [M2 · education, templates, the full jurisdiction set, tax-year export, Red day, simulator](https://github.com/dennisfsilva/proof-of-calm/issues/23) | — | Public activity context only: 5 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.78 | [Tool calls fail: argument fragments are split into separate nameless calls](https://github.com/JoShMiQueL/opencode-devin/issues/51) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 0/5 | 5.78 | [bug: Monaco search tools messages are visible outside the Dev UI Text Editor](https://github.com/quarkiverse/quarkus-flow/issues/1156) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.03 | [[ti_custom] CEL input: cursor.last_timestamp is overwritten on every poll with no monotonic guard, so added_after can mo](https://github.com/elastic/integrations/issues/22763) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 0/5 | 4.65 | [Gears core platform scope v1.0](https://github.com/constructorfabric/gears-rust/issues/5448) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [P3: Editor shows "Some information is invalid" and a partial note list while a large Private collection is still syncing](https://github.com/mdbase-dev/mdbase-connect/issues/2403) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [perf(redpanda): 限制帖子统计与热度的聚合批次，写库跟不上时暂停拉取](https://github.com/l0sgAi/qubar/issues/335) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 3/5 | 4.65 | [Agent execution chain lacks evidence gates: silent failures (cp-then-echo, swallowed env errors, no proactive progress)](https://github.com/NousResearch/hermes-agent/issues/162808) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[9.0][source-build] Could not find BROTLIDEC using the following names: brotlidec](https://github.com/dotnet/runtime/issues/112423) | — | Public activity context only: 7 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 3/5 | 4.65 | [[LUM-05] feat(documents): implement private document intake and upload status](https://github.com/Triad-Weave/Lumen/issues/5) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [Track breaking changes for LightNet v5](https://github.com/LightNetDev/LightNet/issues/362) | — | Public activity context only: 16 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 4.65 | [Stop silently swallowing 8 errors in surgeon/ (part 1)](https://github.com/ChardXBT/skill-surgeon/issues/2) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [System.Data.OleDb.Tests crash with exit code -1073740771](https://github.com/dotnet/runtime/issues/112360) | — | Public activity context only: 7 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [Desktop composer test cannot find the narrow composer in merge queue](https://github.com/t3grp/agenticos/issues/322) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
 
 ## Similar-problem groups — human review required
 
