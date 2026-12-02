@@ -118,6 +118,8 @@ def main() -> None:
     low_comments = score.evaluate_candidate({"title": "CLI flag to automate CSV export", "url": "x", "comments": 0, "labels": ["help wanted"], "updated_at": fresh_tool["updated_at"]}, now=NOW)
     huge_comments = score.evaluate_candidate({"title": "CLI flag to automate CSV export", "url": "x", "comments": 100000, "labels": ["help wanted"], "updated_at": fresh_tool["updated_at"]}, now=NOW)
     check(low_comments.total == huge_comments.total, "comment volume must not change opportunity score")
+    no_contributor_label = score.evaluate_candidate({"title": "CLI flag to automate CSV export", "url": "x", "comments": 0, "labels": [], "updated_at": fresh_tool["updated_at"]}, now=NOW)
+    check(no_contributor_label.total == low_comments.total, "help wanted labels must not inflate user-problem opportunity score")
     low_rank = discover.score_issue({**fresh_tool, "comments": 0, "reactions": {"total_count": 0}}, NOW)
     high_rank = discover.score_issue({**fresh_tool, "comments": 100000, "reactions": {"total_count": 99999}}, NOW)
     check(low_rank == high_rank, "comment volume must not change discovery ranking")

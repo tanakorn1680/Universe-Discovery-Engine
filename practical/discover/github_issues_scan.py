@@ -118,7 +118,7 @@ def search_issues(query: str, limit: int = 30, token: str | None = None) -> list
     )
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "Universe-Discovery-Engine/practical",
+        "User-Agent": "Practical-Discovery-Innovation-Engine/1.0",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"

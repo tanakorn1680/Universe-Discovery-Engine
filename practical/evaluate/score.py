@@ -89,8 +89,8 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
 
     gap = 4.0
     if any(x in labels for x in ("help wanted", "good first issue")):
-        gap += 2.0
-        reasons.append("Maintainers asked for help")
+        # Contributor labels describe repository staffing, not end-user pain.
+        reasons.append("Repository seeks a contributor (context only; not user-demand evidence)")
     if any(x in low for x in ("missing", "no support", "not supported", "workaround")):
         gap += 1.5
         reasons.append("Title describes a missing capability")
