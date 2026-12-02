@@ -20,6 +20,7 @@ from discover.github_issue_verify import verify_candidates  # noqa: E402
 from discover.hackernews_scan import discover as discover_hackernews  # noqa: E402
 from evaluate.score import evaluate_batch  # noqa: E402
 from evaluate.problem_evidence import extract_problem_evidence  # noqa: E402
+from evaluate.problem_clusters import cluster_candidates  # noqa: E402
 
 EVENTS = ROOT / "practical" / "experiments" / "events.jsonl"
 KNOWLEDGE = ROOT / "practical" / "knowledge"
@@ -56,8 +57,7 @@ def append_event(payload: dict[str, Any]) -> str:
 
 def markdown_report(payload: dict[str, Any]) -> str:
     rows = [
-        "# Practical Discovery — Latest Cycle",
-        "",
+        "# Practical Discovery — Latest Cycle", "",
         f"- Run: {payload['timestamp']}",
         f"- Query: `{payload['query']}`",
         f"- Raw issues: {payload['raw_count']}",
@@ -69,14 +69,12 @@ def markdown_report(payload: dict[str, Any]) -> str:
         f"- GitHub candidates after quality filters: {payload['github_quality_filtered_count']}",
         f"- Hacker News Ask HN candidates: {payload['hacker_news_count']}",
         f"- Evaluated across sources: {len(payload['evaluations'])}",
-        f"- Hacker News fetch status: {payload['hacker_news_status']}",
-        "",
-        "> Scores are heuristic triage, not proof of demand. Comment activity is not willingness to pay. Unverified or weak-evidence issues cannot be pursued automatically.",
-        "",
-        "## Highest-scoring candidates",
-        "",
-        "| Recommendation | Source | Verified | Evidence | Score | Candidate | Reasons |",
-        "|---|---|---:|---:|---:|---|---|",
+        f"- Duplicate/near-duplicate groups for human review: {len(payload['problem_clusters'])}",
+        f"- Hacker News fetch status: {payload['hacker_news_status']}", "",
+        "> Scores are heuristic triage, not proof of demand. Comment activity is not willingness to pay. Similarity groups are review aids, not independent confirmations.", "",
+        "## Highest-scoring candidates", "",
+        "| Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |",
+        "|---|---|---:|---:|---:|---|---|---|",
     ]
     for item in payload["evaluations"][:15]:
         title = (item["title"] or "").replace("|", "\\|").replace("\n", " ")
@@ -88,29 +86,40 @@ def markdown_report(payload: dict[str, Any]) -> str:
         evidence = item.get("problem_evidence") or {}
         evidence_count = evidence.get("evidence_categories", 0)
         source = item.get("source", "github")
-        rows.append(
-            f"| {item['recommendation']} | {source} | {verified} | {evidence_count}/5 | {item['total']:.2f} | {candidate} | {reasons} |"
-        )
+        cluster = item.get("cluster_id") or "—"
+        rows.append(f"| {item['recommendation']} | {source} | {verified} | {evidence_count}/5 | {item['total']:.2f} | {candidate} | {cluster} | {reasons} |")
+    rows += ["", "## Similar-problem groups — human review required", ""]
+    if not payload["problem_clusters"]:
+        rows.append("No duplicate/near-duplicate groups detected in this cycle.")
+    for group in payload["problem_clusters"]:
+        rows += [
+            f"### {group['cluster_id']} ({group['member_count']} records; {group['unique_source_count']} source types)",
+            f"- Independent confirmation: {group['independent_confirmation']}",
+        ]
+        for member in group["members"]:
+            title = str(member.get("title") or "").replace("|", "\\|")
+            url = str(member.get("url") or "")
+            label = f"[{title}]({url})" if url.startswith("https://") else title
+            rows.append(f"- {member.get('source')}: {label}")
+        rows.append("")
     rows += [
-        "",
-        "## Decision policy",
-        "",
+        "## Decision policy", "",
         "- `pursue` means eligible for human review, not automatic approval to build.",
         "- Verify the issue is still open, understand its context, and check existing solutions before selecting a prototype.",
         "- Evidence count is textual clue coverage only, not a probability or market-demand score.",
+        "- Similarity does not establish that two records describe the same root cause; inspect every member.",
+        "- Multiple records in one cluster must not be counted as independent confirmations without manual verification.",
         "- A pursue label only opens human review; willingness to pay and business viability remain unverified.",
         "- Human review must validate affected users, frequency, cost, and existing alternatives.",
-        "- Do not infer market demand from comments alone.",
-        "",
-        "## Assumptions and limitations",
-        "",
+        "- Do not infer market demand from comments alone.", "",
+        "## Assumptions and limitations", "",
         "- Public GitHub issue activity is only a weak proxy for user pain.",
         "- Discovery covers GitHub Issues and Ask HN only; neither is representative of all users or markets.",
         "- Ask HN entries are public discussions, not independently verified problems or open tickets.",
         "- Opportunity score uses gap, feasibility, and impact; comment activity is reported separately and excluded from ranking and total.",
+        "- Similarity uses deterministic token overlap and may miss paraphrases or group unrelated items; human review is mandatory.",
         "- Scoring is deterministic heuristics, not an ML model.",
-        "- Issue text and metadata are untrusted external input.",
-        "",
+        "- Issue text and metadata are untrusted external input.", "",
     ]
     return "\n".join(rows)
 
@@ -148,6 +157,7 @@ def main() -> None:
         hacker_news_candidates = []
         hacker_news_error = str(exc)[:300]
     candidates = github_candidates + hacker_news_candidates
+    problem_clusters, cluster_by_url = cluster_candidates(candidates)
     evaluations = evaluate_batch(candidates)
     source_by_url = {item.get("url"): item.get("source", "github") for item in candidates}
     verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
@@ -158,9 +168,9 @@ def main() -> None:
         item["problem_evidence"] = evidence
         item["source"] = source_by_url.get(item.get("url"), "unknown")
         item["verification"] = verification
+        item["cluster_id"] = cluster_by_url.get(item.get("url"))
         if item["recommendation"] == "pursue" and (
-            evidence.get("evidence_categories", 0) < 3
-            or evidence.get("has_negative_context")
+            evidence.get("evidence_categories", 0) < 3 or evidence.get("has_negative_context")
         ):
             item["recommendation"] = "watch"
             item["reasons"].append("Problem evidence is insufficient or contains resolution signals; human validation required")
@@ -173,11 +183,8 @@ def main() -> None:
 
     now = datetime.now(timezone.utc)
     payload: dict[str, Any] = {
-        "schema": 1,
-        "timestamp": now.isoformat(),
-        "query": args.query,
-        "raw_count": len(raw),
-        "filtered_count": len(filtered),
+        "schema": 1, "timestamp": now.isoformat(), "query": args.query,
+        "raw_count": len(raw), "filtered_count": len(filtered),
         "quality_filtered_count": len(github_candidates),
         "github_quality_filtered_count": len(github_candidates),
         "hacker_news_count": len(hacker_news_candidates),
@@ -187,23 +194,22 @@ def main() -> None:
         "verified_open_count": sum(1 for item in github_candidates if (item.get("verification") or {}).get("is_open")),
         "github_verification_unavailable_count": sum(1 for item in github_candidates if not (item.get("verification") or {}).get("checked")),
         "verification_unavailable_count": sum(1 for item in github_candidates if not (item.get("verification") or {}).get("checked")),
+        "problem_clusters": problem_clusters,
+        "problem_cluster_count": len(problem_clusters),
         "evaluations": evaluations,
         "assumptions": [
             "GitHub issue activity is a proxy signal, not proof of demand.",
+            "Similarity clusters are not proof of independent corroboration.",
             "Scoring uses transparent heuristics and requires human review.",
             "No code is generated, deployed, or merged by this discovery cycle.",
         ],
     }
     event_hash = append_event({
-        "event_type": "discover_evaluate_cycle",
-        "timestamp": payload["timestamp"],
-        "query": args.query,
-        "raw_count": len(raw),
-        "filtered_count": len(filtered),
-        "candidate_count": len(candidates),
-        "github_candidate_count": len(github_candidates),
+        "event_type": "discover_evaluate_cycle", "timestamp": payload["timestamp"],
+        "query": args.query, "raw_count": len(raw), "filtered_count": len(filtered),
+        "candidate_count": len(candidates), "github_candidate_count": len(github_candidates),
         "hacker_news_count": len(hacker_news_candidates),
-        "quality_filtered_count": len(github_candidates),
+        "problem_cluster_count": len(problem_clusters),
         "top_candidate_urls": [x["url"] for x in evaluations[:10]],
     })
     payload["event_hash"] = event_hash
@@ -211,18 +217,10 @@ def main() -> None:
     KNOWLEDGE.mkdir(parents=True, exist_ok=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     stamp = now.strftime("%Y%m%dT%H%M%SZ")
-    (RUNS / f"cycle_{stamp}.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (KNOWLEDGE / "latest.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    (RUNS / f"cycle_{stamp}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (KNOWLEDGE / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (KNOWLEDGE / "latest.md").write_text(markdown_report(payload), encoding="utf-8")
-
-    print(
-        f"Discover -> Evaluate complete: raw={len(raw)}, "
-        f"filtered={len(filtered)}, evaluated={len(evaluations)}"
-    )
+    print(f"Discover -> Evaluate complete: raw={len(raw)}, filtered={len(filtered)}, evaluated={len(evaluations)}, duplicate_groups={len(problem_clusters)}")
     print(f"Event hash: {event_hash}")
     print(f"Report: {KNOWLEDGE / 'latest.md'}")
 
