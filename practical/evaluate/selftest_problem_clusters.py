@@ -9,6 +9,8 @@ def main() -> None:
         {"source": "hacker_news", "title": "Monthly CSV report export automation", "body": "Manual monthly CSV report export takes hours.", "url": "https://news.ycombinator.com/item?id=123", "source_id": "123"},
         {"source": "github", "title": "GPU driver crashes after sleep on Linux", "body": "The graphics driver crashes after resuming from suspend.", "url": "https://github.com/acme/kernel/issues/2"},
         {"source": "github", "title": "Same report automation issue", "body": "Duplicate reference", "url": "https://github.com/acme/app/issues/1"},
+        {"source": "github", "title": "plugin: Jenkins (jenkins)", "body": "Add monitoring plugin integration for Jenkins with configuration options.", "url": "https://github.com/acme/monitor/issues/10"},
+        {"source": "github", "title": "plugin: Grafana (grafana)", "body": "Add monitoring plugin integration for Grafana with configuration options.", "url": "https://github.com/acme/monitor/issues/11"},
     ]
     groups, mapping = cluster_candidates(candidates)
     assert len(groups) == 1, groups

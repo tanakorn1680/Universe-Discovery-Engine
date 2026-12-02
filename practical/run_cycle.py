@@ -157,6 +157,9 @@ def main() -> None:
         hacker_news_candidates = []
         hacker_news_error = str(exc)[:300]
     candidates = github_candidates + hacker_news_candidates
+    # Preserve source provenance before clustering so review groups are attributable.
+    for candidate in github_candidates:
+        candidate.setdefault("source", "github")
     problem_clusters, cluster_by_url = cluster_candidates(candidates)
     evaluations = evaluate_batch(candidates)
     source_by_url = {item.get("url"): item.get("source", "github") for item in candidates}

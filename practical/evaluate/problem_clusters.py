@@ -65,11 +65,14 @@ def cluster_candidates(candidates: list[dict[str, Any]]) -> tuple[list[dict[str,
             right_text = tokens(str(right.get("title") or "") + " " + str(right.get("body") or ""))
             title_shared, title_overlap = overlap(left_title, right_title)
             text_shared, text_overlap = overlap(left_text, right_text)
-            # Conservative candidate generation: high overlap on short titles, or
-            # substantial shared vocabulary across longer descriptions.
-            if (title_shared >= 3 and title_overlap >= 0.65) or (
-                text_shared >= 5 and text_overlap >= 0.65
-            ):
+            # Within one repository, generic/template descriptions often repeat
+            # across distinct integrations. Require title similarity there.
+            left_repo = urlsplit(left_url).path.strip("/").split("/")[:2]
+            right_repo = urlsplit(right_url).path.strip("/").split("/")[:2]
+            same_repo = "github.com" in urlsplit(left_url).netloc and left_repo == right_repo
+            title_match = title_shared >= 3 and title_overlap >= 0.65
+            text_match = text_shared >= 5 and text_overlap >= 0.65
+            if title_match or (text_match and not same_repo):
                 union(i, j)
 
     groups: dict[int, list[dict[str, Any]]] = {}
