@@ -1,24 +1,65 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T07:07:44.002541+00:00",
+  "timestamp": "2026-12-02T07:10:11.464809+00:00",
   "query": "is:issue is:open label:\"help wanted\"",
   "raw_count": 30,
   "filtered_count": 30,
-  "quality_filtered_count": 6,
-  "github_quality_filtered_count": 6,
-  "hacker_news_count": 28,
+  "quality_filtered_count": 8,
+  "github_quality_filtered_count": 8,
+  "hacker_news_count": 4,
   "hacker_news_status": "ok",
   "hacker_news_error": null,
   "source_counts": {
-    "github": 6,
-    "hacker_news": 28
+    "github": 8,
+    "hacker_news": 4
   },
-  "verified_open_count": 6,
+  "verified_open_count": 8,
   "github_verification_unavailable_count": 0,
   "verification_unavailable_count": 0,
   "problem_clusters": [],
   "problem_cluster_count": 0,
   "evaluations": [
+    {
+      "title": "test: validate documented JSON responses in both tools references",
+      "url": "https://github.com/cubrid-lab/cubrid-mcp-server/issues/601",
+      "activity_signal_score": 2.9,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 6.58,
+      "reasons": [
+        "Public activity context only: 5 comments (excluded from opportunity score)",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Problem evidence is insufficient or contains resolution signals; human validation required"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fails"
+          ],
+          "impact": [
+            "block",
+            "blocks"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1829,
+        "author": "yeongseon"
+      },
+      "cluster_id": null
+    },
     {
       "title": "kle7rx v. trip5 discussion - (partition tables, audio isolation, audio curve, VS1053 fixes, more)",
       "url": "https://github.com/trip5/ehRadio/issues/94",
@@ -28,7 +69,7 @@
       "impact_score": 6.0,
       "total": 5.83,
       "reasons": [
-        "Engagement 479 comments (log-scaled, not linear)",
+        "Public activity context only: 479 comments (excluded from opportunity score)",
         "Maintainers asked for help",
         "Updated within 0 days",
         "Labels touch reliability, speed, or security"
@@ -52,35 +93,74 @@
       "cluster_id": null
     },
     {
-      "title": "Ask HN: How do you maintain APIs",
-      "url": "https://news.ycombinator.com/item?id=50676068",
-      "activity_signal_score": 2.2,
-      "gap_score": 4.0,
-      "feasibility_score": 8.0,
-      "impact_score": 5.5,
-      "total": 5.78,
+      "title": "NetworkPolicy tests for blocking north/south traffic",
+      "url": "https://github.com/kubernetes/kubernetes/issues/114369",
+      "activity_signal_score": 5.9,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
       "reasons": [
-        "Little public engagement",
-        "Scope looks like a small tool or automation",
-        "Updated within 3 days"
+        "Public activity context only: 39 comments (excluded from opportunity score)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
       ],
       "recommendation": "watch",
       "problem_evidence": {
         "signals": {
-          "workaround": [
-            "manually"
+          "symptom": [
+            "can't"
+          ],
+          "frequency": [
+            "often"
+          ],
+          "impact": [
+            "blocked"
           ]
         },
-        "evidence_categories": 1,
+        "evidence_categories": 3,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
       },
-      "source": "hacker_news",
+      "source": "github",
       "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2159,
+        "author": "danwinship"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Let's document: loginctl",
+      "url": "https://github.com/tldr-pages/tldr/issues/25733",
+      "activity_signal_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 792,
+        "author": "Managor"
       },
       "cluster_id": null
     },
@@ -93,7 +173,7 @@
       "impact_score": 4.5,
       "total": 5.45,
       "reasons": [
-        "Little public engagement",
+        "Low public activity (context only; not evidence of demand)",
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
@@ -128,7 +208,7 @@
       "impact_score": 4.5,
       "total": 5.45,
       "reasons": [
-        "Engagement 42 comments (log-scaled, not linear)",
+        "Public activity context only: 42 comments (excluded from opportunity score)",
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
@@ -159,7 +239,7 @@
       "impact_score": 4.5,
       "total": 5.45,
       "reasons": [
-        "Little public engagement",
+        "Low public activity (context only; not evidence of demand)",
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
@@ -190,7 +270,7 @@
       "impact_score": 4.5,
       "total": 5.45,
       "reasons": [
-        "Little public engagement",
+        "Low public activity (context only; not evidence of demand)",
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
@@ -218,37 +298,6 @@
       "cluster_id": null
     },
     {
-      "title": "Unpolished Writings",
-      "url": "https://github.com/abdullahreed4/Islamic-Information-Science/issues/1",
-      "activity_signal_score": 0.0,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 989,
-        "author": "abdullahreed4"
-      },
-      "cluster_id": null
-    },
-    {
       "title": "Ask HN: How do you maintain depth of understanding and velocity when using AI?",
       "url": "https://news.ycombinator.com/item?id=49901420",
       "activity_signal_score": 4.1,
@@ -257,7 +306,7 @@
       "impact_score": 4.5,
       "total": 4.65,
       "reasons": [
-        "Some engagement (12 comments)",
+        "Public activity context only: 12 comments (excluded from opportunity score)",
         "Updated within 24 days"
       ],
       "recommendation": "skip",
@@ -282,34 +331,6 @@
       "cluster_id": null
     },
     {
-      "title": "Ask HN: Dark mode for HN please? (2026)",
-      "url": "https://news.ycombinator.com/item?id=50160116",
-      "activity_signal_score": 4.3,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (14 comments)",
-        "Updated within 36 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
       "title": "Ask HN: My Apple ID is locked for a week, Apple is a single point of failure",
       "url": "https://news.ycombinator.com/item?id=49976972",
       "activity_signal_score": 3.1,
@@ -318,7 +339,7 @@
       "impact_score": 4.5,
       "total": 4.65,
       "reasons": [
-        "Some engagement (6 comments)",
+        "Public activity context only: 6 comments (excluded from opportunity score)",
         "Updated within 53 days"
       ],
       "recommendation": "skip",
@@ -348,378 +369,6 @@
       "cluster_id": null
     },
     {
-      "title": "Ask HN: GitHub won't let me sign in and it's frustrating me",
-      "url": "https://news.ycombinator.com/item?id=50699863",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Little public engagement",
-        "Updated within 1 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "cannot",
-            "fail"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Anyone know someone at GitHub to help expedite a support request?",
-      "url": "https://news.ycombinator.com/item?id=50618910",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Little public engagement",
-        "Updated within 8 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "request": [
-            "request"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: How are tech recruiters assessed on their recruiting skills?",
-      "url": "https://news.ycombinator.com/item?id=50609394",
-      "activity_signal_score": 2.9,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (5 comments)",
-        "Updated within 4 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "frequency": [
-            "often"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Anyone else blurting?",
-      "url": "https://news.ycombinator.com/item?id=50537272",
-      "activity_signal_score": 3.8,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (10 comments)",
-        "Updated within 9 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "impact": [
-            "waste"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: OpenAI Astra post-launch slump?",
-      "url": "https://news.ycombinator.com/item?id=50493498",
-      "activity_signal_score": 3.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (6 comments)",
-        "Updated within 8 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Why a Great Product Won't Succeed Without a Community",
-      "url": "https://news.ycombinator.com/item?id=50227131",
-      "activity_signal_score": 3.3,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (7 comments)",
-        "Updated within 36 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "frequency": [
-            "always"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: How do engineers approach startups that aren't actively hiring?",
-      "url": "https://news.ycombinator.com/item?id=50625275",
-      "activity_signal_score": 2.2,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Little public engagement",
-        "Updated within 2 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Can I map all the arguments in a topic to \"approach the truth\"?",
-      "url": "https://news.ycombinator.com/item?id=50620275",
-      "activity_signal_score": 3.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (6 comments)",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "frequency": [
-            "often"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Who's hiring Google Sheets wizards in 2026?",
-      "url": "https://news.ycombinator.com/item?id=50345343",
-      "activity_signal_score": 1.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Little public engagement",
-        "Updated within 23 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Who's really winning with AI-Coding?",
-      "url": "https://news.ycombinator.com/item?id=50525329",
-      "activity_signal_score": 3.3,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Some engagement (7 comments)",
-        "Updated within 3 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "failed"
-          ],
-          "impact": [
-            "production"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Does anyone else just want to disconnect from everything?",
-      "url": "https://news.ycombinator.com/item?id=50176363",
-      "activity_signal_score": 5.2,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Engagement 24 comments (log-scaled, not linear)",
-        "Updated within 35 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Do you want a router that has DD-WRT pre-installed?",
-      "url": "https://news.ycombinator.com/item?id=50039291",
-      "activity_signal_score": 8.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Engagement 151 comments (log-scaled, not linear)",
-        "Updated within 29 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "impact": [
-            "waste"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
       "title": "Ask HN: Windows Signing for FOSS Projects",
       "url": "https://news.ycombinator.com/item?id=50223730",
       "activity_signal_score": 1.1,
@@ -728,7 +377,7 @@
       "impact_score": 4.5,
       "total": 4.65,
       "reasons": [
-        "Little public engagement",
+        "Low public activity (context only; not evidence of demand)",
         "Updated within 38 days"
       ],
       "recommendation": "skip",
@@ -758,67 +407,6 @@
       "cluster_id": null
     },
     {
-      "title": "Ask HN: How does manual QA fit into your process?",
-      "url": "https://news.ycombinator.com/item?id=49462397",
-      "activity_signal_score": 2.2,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Little public engagement"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: How to Claude Like Anthropic",
-      "url": "https://news.ycombinator.com/item?id=49396175",
-      "activity_signal_score": 1.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Little public engagement"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "fails"
-          ],
-          "frequency": [
-            "daily"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
       "title": "Ask HN: How would you harden AI changes to a 1M-line legacy SaaS before review?",
       "url": "https://news.ycombinator.com/item?id=49045271",
       "activity_signal_score": 4.5,
@@ -827,7 +415,7 @@
       "impact_score": 4.5,
       "total": 4.47,
       "reasons": [
-        "Some engagement (16 comments)"
+        "Public activity context only: 16 comments (excluded from opportunity score)"
       ],
       "recommendation": "skip",
       "problem_evidence": {
@@ -855,239 +443,6 @@
         "is_open": null
       },
       "cluster_id": null
-    },
-    {
-      "title": "Ask HN: I use coding agents daily, but how do real engineers use them?",
-      "url": "https://news.ycombinator.com/item?id=48806479",
-      "activity_signal_score": 3.5,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Some engagement (8 comments)"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "frequency": [
-            "daily",
-            "often"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Looking for a CI/CD project for my local lab",
-      "url": "https://news.ycombinator.com/item?id=48583441",
-      "activity_signal_score": 3.8,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Some engagement (10 comments)"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": true,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Will AI agents replace data scientists or make them better?",
-      "url": "https://news.ycombinator.com/item?id=47645141",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Little public engagement"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Allow agents access to cloud files with least privilege?",
-      "url": "https://news.ycombinator.com/item?id=49867620",
-      "activity_signal_score": 1.8,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Little public engagement"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: How do you decide an idea is worth building before you start coding?",
-      "url": "https://news.ycombinator.com/item?id=49635776",
-      "activity_signal_score": 1.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Little public engagement"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "frequency": [
-            "often"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Is AI the New Spreadsheet?",
-      "url": "https://news.ycombinator.com/item?id=49376007",
-      "activity_signal_score": 3.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Some engagement (6 comments)"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: Why isn't there a cursor for video games development",
-      "url": "https://news.ycombinator.com/item?id=49571091",
-      "activity_signal_score": 3.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Some engagement (6 comments)"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "impact": [
-            "slow"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ask HN: How to avoid LLMs struggling with Lisp parens?",
-      "url": "https://news.ycombinator.com/item?id=48657691",
-      "activity_signal_score": 1.8,
-      "gap_score": 4.0,
-      "feasibility_score": 5.0,
-      "impact_score": 4.5,
-      "total": 4.47,
-      "reasons": [
-        "Little public engagement"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "workaround": [
-            "manually"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "hacker_news",
-      "verification": {
-        "checked": false,
-        "status": "public_discussion_not_independently_verified",
-        "is_open": null
-      },
-      "cluster_id": null
     }
   ],
   "assumptions": [
@@ -1096,5 +451,5 @@
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "352b2800c8ffb04612e49d7164bc2ead549a7e65408b65fdef3bf44352e21ed9"
+  "event_hash": "3cdaeb46c081a2b86533416863ae193194f67c7c0d410d5aa3604e691374745d"
 }
