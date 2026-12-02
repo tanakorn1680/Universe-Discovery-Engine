@@ -96,15 +96,16 @@ def score_issue(item: dict[str, Any], now: datetime | None = None) -> float:
     reactions = (item.get("reactions") or {}).get("total_count", 0)
     labels = [l.get("name", "").lower() for l in item.get("labels", [])]
     title = (item.get("title") or "").lower()
-    score = math.log1p(comments) * 8.0 + math.log1p(reactions) * 5.0
+    # Engagement is metadata only; ranking must not mistake comments for demand.
+    score = 0.0
     if "help wanted" in labels or "good first issue" in labels:
         score += 8
     if any(word in title for word in TOOLING_WORDS):
         score += 12
-    elif comments >= 80:
-        score *= 0.35
     age = age_days(item, now)
-    if age is not None and age > 180:
+    if age is not None and age <= 60:
+        score += 4
+    elif age is not None and age > 180:
         score *= 0.6
     return round(score, 2)
 
