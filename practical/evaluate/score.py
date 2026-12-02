@@ -1,83 +1,133 @@
 #!/usr/bin/env python3
-"""Evaluate step of the Practical Layer.
+"""Evaluate step of the Practical Layer (v0.2).
 
-Takes candidate problems (from Discover) and scores them according to the principles in VISION.md:
+Scores Discover candidates using VISION.md:
 
-- Evidence of real demand
-- Gap in existing solutions
-- Feasibility with limited resources
-- Measurable impact potential
-- Preference for improving existing things over pure novelty when impact is higher
+- evidence of demand (engagement, with diminishing returns)
+- a visible gap
+- feasibility for a small system in the near term
+- a measurable effect if a small tool actually shipped
 
-This is deliberately simple and transparent. Every score has an explicit reason.
+A high comment count on a stale or huge issue cannot become "pursue".
+Every score carries an explicit reason.
 """
 
 from __future__ import annotations
+
 import json
-from dataclasses import dataclass, asdict
+import math
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 from typing import Any
+
+TOOLING_WORDS = (
+    "script",
+    "tool",
+    "cli",
+    "api",
+    "bot",
+    "automate",
+    "automation",
+    "pipeline",
+    "export",
+    "parser",
+    "linter",
+)
+LARGE_SCOPE_WORDS = (
+    "rewrite",
+    "from scratch",
+    "new language",
+    "compiler",
+    "runtime",
+    "kernel",
+    "kubernetes",
+)
+
+
+def _age_days(c: dict[str, Any], now: datetime | None = None) -> int | None:
+    if c.get("age_days") is not None:
+        return int(c["age_days"])
+    raw = c.get("updated_at") or c.get("created_at")
+    if not raw:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    now = now or datetime.now(timezone.utc)
+    return max(0, (now - stamp).days)
 
 
 @dataclass
 class Evaluation:
     title: str
     url: str
-    demand_score: float          # 0-10
-    gap_score: float             # 0-10
-    feasibility_score: float     # 0-10
-    impact_score: float          # 0-10
+    demand_score: float
+    gap_score: float
+    feasibility_score: float
+    impact_score: float
     total: float
     reasons: list[str]
-    recommendation: str          # "pursue" | "watch" | "skip"
+    recommendation: str  # "pursue" | "watch" | "skip"
 
 
-def evaluate_candidate(c: dict[str, Any]) -> Evaluation:
-    """Heuristic evaluator. Designed to be replaced by better evidence later."""
+def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evaluation:
     title = c.get("title") or ""
-    labels = [x.lower() for x in c.get("labels", [])]
-    comments = c.get("comments") or 0
-    score_from_discover = c.get("score") or 0
+    low = title.lower()
+    labels = [str(x).lower() for x in c.get("labels", [])]
+    comments = int(c.get("comments") or 0)
+    reasons: list[str] = []
+    age = _age_days(c, now)
 
-    reasons = []
-
-    # Demand
-    demand = min(10.0, comments / 30.0 + (3.0 if score_from_discover > 100 else 0))
-    if comments >= 50:
-        reasons.append(f"High engagement ({comments} comments)")
-    elif comments >= 10:
-        reasons.append(f"Moderate engagement ({comments} comments)")
+    demand = min(10.0, math.log1p(comments) * 1.6)
+    if comments >= 20:
+        reasons.append(f"Engagement {comments} comments (log-scaled, not linear)")
+    elif comments >= 5:
+        reasons.append(f"Some engagement ({comments} comments)")
     else:
-        reasons.append("Low engagement so far")
+        reasons.append("Little public engagement")
 
-    # Gap (very rough)
-    gap = 5.0
-    if any(x in labels for x in ["help wanted", "good first issue"]):
+    gap = 4.0
+    if any(x in labels for x in ("help wanted", "good first issue")):
         gap += 2.0
-        reasons.append("Explicitly seeking help")
-    if any(x in title.lower() for x in ["missing", "no support", "not supported", "workaround"]):
+        reasons.append("Maintainers asked for help")
+    if any(x in low for x in ("missing", "no support", "not supported", "workaround")):
         gap += 1.5
-        reasons.append("Title suggests missing capability")
+        reasons.append("Title describes a missing capability")
 
-    # Feasibility (prefer things that look like tooling / automation / data)
-    feasibility = 6.0
-    if any(x in title.lower() for x in ["script", "tool", "cli", "api", "bot", "automate", "pipeline"]):
-        feasibility += 2.0
-        reasons.append("Looks like a tooling / automation opportunity")
-    if any(x in title.lower() for x in ["rewrite", "from scratch", "new language"]):
+    feasibility = 5.0
+    if any(word in low for word in TOOLING_WORDS):
+        feasibility += 2.5
+        reasons.append("Scope looks like a small tool or automation")
+    if any(word in low for word in LARGE_SCOPE_WORDS):
+        feasibility -= 3.0
+        reasons.append("Scope looks like a large system change")
+    stale = age is not None and age > 365
+    if stale:
         feasibility -= 2.0
-        reasons.append("Possibly large rewrite — lower near-term feasibility")
+        demand = max(0.0, demand - 2.0)
+        reasons.append(f"No update for {age} days \u2014 treat demand as stale")
+    elif age is not None and age <= 60:
+        feasibility += 0.5
+        reasons.append(f"Updated within {age} days")
 
-    # Impact potential
-    impact = 5.0
-    if comments > 100:
-        impact += 2.0
-    if any(x in labels for x in ["bug", "performance", "security"]):
+    impact = 4.5
+    if any(x in labels for x in ("bug", "performance", "security")):
         impact += 1.5
-        reasons.append("Touches reliability / security / performance")
+        reasons.append("Labels touch reliability, speed, or security")
+    if any(word in low for word in TOOLING_WORDS):
+        impact += 1.0
+    if comments > 200 and not any(word in low for word in TOOLING_WORDS):
+        impact = min(impact, 5.0)
+        reasons.append("High comment count without a small-tool shape; impact capped")
 
-    total = round(0.30 * demand + 0.25 * gap + 0.25 * feasibility + 0.20 * impact, 2)
+    demand = round(max(0.0, min(10.0, demand)), 1)
+    gap = round(max(0.0, min(10.0, gap)), 1)
+    feasibility = round(max(0.0, min(10.0, feasibility)), 1)
+    impact = round(max(0.0, min(10.0, impact)), 1)
+    total = round(0.25 * demand + 0.20 * gap + 0.35 * feasibility + 0.20 * impact, 2)
 
-    if total >= 7.0:
+    if total >= 6.2 and feasibility >= 7.5 and not stale and demand >= 3.0:
         rec = "pursue"
     elif total >= 5.0:
         rec = "watch"
@@ -87,29 +137,29 @@ def evaluate_candidate(c: dict[str, Any]) -> Evaluation:
     return Evaluation(
         title=title[:120],
         url=c.get("url") or "",
-        demand_score=round(demand, 1),
-        gap_score=round(gap, 1),
-        feasibility_score=round(feasibility, 1),
-        impact_score=round(impact, 1),
+        demand_score=demand,
+        gap_score=gap,
+        feasibility_score=feasibility,
+        impact_score=impact,
         total=total,
         reasons=reasons,
         recommendation=rec,
     )
 
 
-def evaluate_batch(candidates: list[dict]) -> list[dict]:
-    results = [asdict(evaluate_candidate(c)) for c in candidates]
+def evaluate_batch(candidates: list[dict], now: datetime | None = None) -> list[dict]:
+    results = [asdict(evaluate_candidate(c, now)) for c in candidates]
     results.sort(key=lambda x: x["total"], reverse=True)
     return results
 
 
 if __name__ == "__main__":
     import sys
+
     if len(sys.argv) < 2:
         print("Usage: python score.py <candidates.json>")
         sys.exit(1)
-    with open(sys.argv[1]) as f:
+    with open(sys.argv[1], encoding="utf-8") as f:
         data = json.load(f)
     cands = data.get("candidates", data if isinstance(data, list) else [])
-    ranked = evaluate_batch(cands)
-    print(json.dumps(ranked, ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate_batch(cands), ensure_ascii=False, indent=2))
