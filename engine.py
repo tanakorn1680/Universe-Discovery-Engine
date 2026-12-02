@@ -1089,6 +1089,14 @@ def selftest(quick):
         for r in RULES
     )
     check("PCA reference rule decoder: all 32 rules match the formal symmetry definition", table_ok)
+    exact_rows = []
+    for rule in RULES:
+        for L, p in ((8, 0.07), (8, 0.19), (16, 0.11)):
+            a = sim_pca(L, p, 1.0, 12, 40, np.random.Generator(np.random.Philox(12345)), rule)
+            b = sim_pca_ref(L, p, 1.0, 12, 40, np.random.Generator(np.random.Philox(12345)), rule)
+            exact_rows.append(all(np.array_equal(x, y) for x, y in zip(a, b)))
+    check("PCA reference trajectory: exact fast/reference equality for all 32 rules at multiple sizes/noise levels",
+          all(exact_rows), f"({sum(exact_rows)}/{len(exact_rows)} exact comparisons)")
     r2log = Log(os.path.join(tmp, "pca_r2"))
     sp = []
     validation_rules = (7, 8, 23, 24, 0, 31)
