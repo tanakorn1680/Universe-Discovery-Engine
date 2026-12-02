@@ -5,7 +5,7 @@ This is a human-entered evidence record, not an automated market-research claim.
 ## Required evidence
 
 - Reproducible problem with steps or observed workflow
-- At least two independent user reports (not two comments in one thread)
+- At least two independent user reports (not two comments in one thread), with at least two distinct HTTPS references in `independent_report_sources`; distinct URLs are traceability only, not proof of distinct people, so a human must verify independence
 - Measured frequency and measurable cost/impact
 - Existing alternatives reviewed
 - Identified buyer role and proposed price
