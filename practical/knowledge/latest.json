@@ -1,83 +1,107 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T07:10:11.464809+00:00",
+  "timestamp": "2026-12-02T07:13:43.589434+00:00",
   "query": "is:issue is:open label:\"help wanted\"",
   "raw_count": 30,
   "filtered_count": 30,
-  "quality_filtered_count": 8,
-  "github_quality_filtered_count": 8,
+  "quality_filtered_count": 19,
+  "github_quality_filtered_count": 19,
   "hacker_news_count": 4,
   "hacker_news_status": "ok",
   "hacker_news_error": null,
   "source_counts": {
-    "github": 8,
+    "github": 19,
     "hacker_news": 4
   },
-  "verified_open_count": 8,
+  "verified_open_count": 19,
   "github_verification_unavailable_count": 0,
   "verification_unavailable_count": 0,
-  "problem_clusters": [],
-  "problem_cluster_count": 0,
+  "problem_clusters": [
+    {
+      "cluster_id": "pc-76f8f56c5894",
+      "member_count": 8,
+      "sources": [
+        "unknown"
+      ],
+      "unique_source_count": 1,
+      "independent_confirmation": "not_established; human review required",
+      "members": [
+        {
+          "source": "unknown",
+          "title": "plugin: Jenkins (jenkins)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/307",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: GitLab (gitlab)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/308",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: Apache ActiveMQ (activemq)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/309",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: Grafana (grafana)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/310",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: Zabbix server (zabbix)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/311",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: Elasticsearch (elasticsearch)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/312",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: Kibana (kibana)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/313",
+          "source_id": null
+        },
+        {
+          "source": "unknown",
+          "title": "plugin: Cacti (cacti)",
+          "url": "https://github.com/ForexRobotics/kevward/issues/314",
+          "source_id": null
+        }
+      ]
+    }
+  ],
+  "problem_cluster_count": 1,
   "evaluations": [
     {
-      "title": "test: validate documented JSON responses in both tools references",
-      "url": "https://github.com/cubrid-lab/cubrid-mcp-server/issues/601",
-      "activity_signal_score": 2.9,
-      "gap_score": 6.0,
+      "title": "Gamebots wait a long time at frontier teleporters",
+      "url": "https://github.com/chris4aker/OfflineDAoC-LivingServer/issues/418",
+      "activity_signal_score": 2.6,
+      "gap_score": 4.0,
       "feasibility_score": 8.0,
-      "impact_score": 5.5,
-      "total": 6.58,
+      "impact_score": 7.0,
+      "total": 6.15,
       "reasons": [
-        "Public activity context only: 5 comments (excluded from opportunity score)",
-        "Maintainers asked for help",
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
         "Scope looks like a small tool or automation",
-        "Updated within 0 days",
-        "Problem evidence is insufficient or contains resolution signals; human validation required"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "fails"
-          ],
-          "impact": [
-            "block",
-            "blocks"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 1829,
-        "author": "yeongseon"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "kle7rx v. trip5 discussion - (partition tables, audio isolation, audio curve, VS1053 fixes, more)",
-      "url": "https://github.com/trip5/ehRadio/issues/94",
-      "activity_signal_score": 9.9,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 6.0,
-      "total": 5.83,
-      "reasons": [
-        "Public activity context only: 479 comments (excluded from opportunity score)",
-        "Maintainers asked for help",
         "Updated within 0 days",
         "Labels touch reliability, speed, or security"
       ],
       "recommendation": "watch",
       "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
+        "signals": {
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 1,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -87,38 +111,33 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 1085,
-        "author": "kle7rx"
+        "body_chars": 921,
+        "author": "chris4aker"
       },
       "cluster_id": null
     },
     {
-      "title": "NetworkPolicy tests for blocking north/south traffic",
-      "url": "https://github.com/kubernetes/kubernetes/issues/114369",
-      "activity_signal_score": 5.9,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
+      "title": "engine(security): add Go native fuzzing and property tests for parser and K3 evaluator",
+      "url": "https://github.com/SynthReaper/Kenri/issues/21",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
       "reasons": [
-        "Public activity context only: 39 comments (excluded from opportunity score)",
-        "Maintainers asked for help",
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
         "Updated within 0 days"
       ],
       "recommendation": "watch",
       "problem_evidence": {
         "signals": {
           "symptom": [
-            "can't"
-          ],
-          "frequency": [
-            "often"
-          ],
-          "impact": [
-            "blocked"
+            "crashes"
           ]
         },
-        "evidence_categories": 3,
+        "evidence_categories": 1,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -128,22 +147,23 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 2159,
-        "author": "danwinship"
+        "body_chars": 868,
+        "author": "SynthReaper"
       },
       "cluster_id": null
     },
     {
-      "title": "Let's document: loginctl",
-      "url": "https://github.com/tldr-pages/tldr/issues/25733",
+      "title": "packet: implement client-side document checklist and .ics deadline generator",
+      "url": "https://github.com/SynthReaper/Kenri/issues/19",
       "activity_signal_score": 0.0,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
       "reasons": [
         "Low public activity (context only; not evidence of demand)",
-        "Maintainers asked for help",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
         "Updated within 0 days"
       ],
       "recommendation": "watch",
@@ -159,22 +179,60 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 792,
-        "author": "Managor"
+        "body_chars": 844,
+        "author": "SynthReaper"
       },
       "cluster_id": null
     },
     {
-      "title": "A blank span name gives an invalid span that ignores the parent",
-      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/issues/1645",
-      "activity_signal_score": 1.1,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
+      "title": "monitor: implement allowlist loader, robots.txt cache, and SSRF-safe fetcher",
+      "url": "https://github.com/SynthReaper/Kenri/issues/18",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
       "reasons": [
         "Low public activity (context only; not evidence of demand)",
-        "Maintainers asked for help",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "block",
+            "prevent"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 941,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "api: implement filtering, pagination, and version lookup on GET /v1/schemes",
+      "url": "https://github.com/SynthReaper/Kenri/issues/17",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
         "Updated within 0 days"
       ],
       "recommendation": "watch",
@@ -194,95 +252,29 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 1563,
-        "author": "fractalwrench"
+        "body_chars": 873,
+        "author": "SynthReaper"
       },
       "cluster_id": null
     },
     {
-      "title": "Curation of downstream projects, adding optional dependencies on passagemath distributions",
-      "url": "https://github.com/passagemath/passagemath/issues/248",
-      "activity_signal_score": 6.0,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
-      "reasons": [
-        "Public activity context only: 42 comments (excluded from opportunity score)",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 15634,
-        "author": "mkoeppe"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Build minified Android smoke test app in CI",
-      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/issues/1522",
+      "title": "tools(lint): detect unknown input/parameter references and overlapping effective dates",
+      "url": "https://github.com/SynthReaper/Kenri/issues/13",
       "activity_signal_score": 0.0,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
       "reasons": [
         "Low public activity (context only; not evidence of demand)",
-        "Maintainers asked for help",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Scope looks like a small tool or automation",
         "Updated within 0 days"
       ],
       "recommendation": "watch",
       "problem_evidence": {
         "signals": {},
         "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 688,
-        "author": "fractalwrench"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "test integrity: completion should depend on tests surviving",
-      "url": "https://github.com/PranavMishra28/kryn/issues/269",
-      "activity_signal_score": 1.1,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "failed",
-            "failure"
-          ]
-        },
-        "evidence_categories": 1,
         "has_negative_context": true,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -292,8 +284,459 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 2058,
-        "author": "PranavMishra28"
+        "body_chars": 885,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Debian 12/13: detect Debian and stop showing Ubuntu-only output",
+      "url": "https://github.com/ForexRobotics/kevward/issues/315",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ],
+          "frequency": [
+            "always"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2812,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "ci: smoke-test on Debian 12 and 13 containers",
+      "url": "https://github.com/ForexRobotics/kevward/issues/316",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "fail"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1689,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "plugin: Cacti (cacti)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/314",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1346,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: Kibana (kibana)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/313",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1459,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: Elasticsearch (elasticsearch)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/312",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2074,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: Zabbix server (zabbix)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/311",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1635,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: Grafana (grafana)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/310",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1756,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: Apache ActiveMQ (activemq)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/309",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1800,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: GitLab (gitlab)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/308",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1563,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "plugin: Jenkins (jenkins)",
+      "url": "https://github.com/ForexRobotics/kevward/issues/307",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1537,
+        "author": "ForexRobotics"
+      },
+      "cluster_id": "pc-76f8f56c5894"
+    },
+    {
+      "title": "Test checklist: first run on real Windows hardware",
+      "url": "https://github.com/Tsumikaze/shear/issues/1",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fails"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2176,
+        "author": "Tsumikaze"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "ci: pin all GitHub Actions to full commit SHAs and add rulepack-diff PR comment workflow",
+      "url": "https://github.com/SynthReaper/Kenri/issues/23",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 902,
+        "author": "SynthReaper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "engine(wasm): wire Kenri Go WASM engine into apps/web with lazy loading and size gate",
+      "url": "https://github.com/SynthReaper/Kenri/issues/22",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Repository seeks a contributor (context only; not user-demand evidence)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 946,
+        "author": "SynthReaper"
       },
       "cluster_id": null
     },
@@ -451,5 +894,5 @@
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "3cdaeb46c081a2b86533416863ae193194f67c7c0d410d5aa3604e691374745d"
+  "event_hash": "5db8c9a761662d856ee6edca7c02c305e586291a02e76ccd407c1f09724aef36"
 }
