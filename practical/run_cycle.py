@@ -74,8 +74,8 @@ def markdown_report(payload: dict[str, Any]) -> str:
         "",
         "## Highest-scoring candidates",
         "",
-        "| Recommendation | Verified | Evidence | Score | Candidate | Reasons |",
-        "|---|---:|---:|---:|---|---|",
+        "| Recommendation | Source | Verified | Evidence | Score | Candidate | Reasons |",
+        "|---|---|---:|---:|---:|---|---|",
     ]
     for item in payload["evaluations"][:15]:
         title = (item["title"] or "").replace("|", "\\|").replace("\n", " ")
@@ -86,8 +86,9 @@ def markdown_report(payload: dict[str, Any]) -> str:
         verified = "open" if verification.get("is_open") else ("closed" if verification.get("checked") else "unknown")
         evidence = item.get("problem_evidence") or {}
         evidence_count = evidence.get("evidence_categories", 0)
+        source = item.get("source", "github")
         rows.append(
-            f"| {item['recommendation']} | {verified} | {evidence_count}/5 | {item['total']:.2f} | {candidate} | {reasons} |"
+            f"| {item['recommendation']} | {source} | {verified} | {evidence_count}/5 | {item['total']:.2f} | {candidate} | {reasons} |"
         )
     rows += [
         "",
@@ -145,12 +146,14 @@ def main() -> None:
         hacker_news_error = str(exc)[:300]
     candidates = github_candidates + hacker_news_candidates
     evaluations = evaluate_batch(candidates)
+    source_by_url = {item.get("url"): item.get("source", "github") for item in candidates}
     verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
     evidence_by_url = {item.get("url"): extract_problem_evidence(item) for item in candidates}
     for item in evaluations:
         verification = verification_by_url.get(item.get("url"), {})
         evidence = evidence_by_url.get(item.get("url"), {})
         item["problem_evidence"] = evidence
+        item["source"] = source_by_url.get(item.get("url"), "unknown")
         item["verification"] = verification
         if item["recommendation"] == "pursue" and (
             evidence.get("evidence_categories", 0) < 3
