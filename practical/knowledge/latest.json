@@ -1,32 +1,73 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T06:43:20.122799+00:00",
+  "timestamp": "2026-12-02T06:59:26.878447+00:00",
   "query": "is:issue is:open label:\"help wanted\"",
   "raw_count": 30,
   "filtered_count": 30,
-  "quality_filtered_count": 3,
-  "github_quality_filtered_count": 3,
+  "quality_filtered_count": 6,
+  "github_quality_filtered_count": 6,
   "hacker_news_count": 17,
   "hacker_news_status": "ok",
   "hacker_news_error": null,
   "source_counts": {
-    "github": 3,
+    "github": 6,
     "hacker_news": 17
   },
-  "verified_open_count": 3,
+  "verified_open_count": 6,
   "github_verification_unavailable_count": 0,
   "verification_unavailable_count": 0,
+  "problem_clusters": [],
+  "problem_cluster_count": 0,
   "evaluations": [
     {
-      "title": "EPSS is not looked up for advisories whose own id is a CVE",
-      "url": "https://github.com/OWASP/cve-lite-cli/issues/1906",
-      "activity_signal_score": 3.3,
+      "title": "[JMX] ThreadMXBeanClient.findBlockedThreads uses dumpAllThreads(true, true), creating severe JMX serialization overhead ",
+      "url": "https://github.com/oscarbol09/jvm-mcp/issues/344",
+      "activity_signal_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 6.58,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Problem evidence is insufficient or contains resolution signals; human validation required"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "blocked",
+            "prevent",
+            "production"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2386,
+        "author": "oscarbol09"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Bug]: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）",
+      "url": "https://github.com/AsterCommunity/AsterDrive/issues/718",
+      "activity_signal_score": 2.6,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
       "impact_score": 6.0,
       "total": 5.83,
       "reasons": [
-        "Some engagement (7 comments)",
+        "Little public engagement",
         "Maintainers asked for help",
         "Updated within 0 days",
         "Labels touch reliability, speed, or security"
@@ -44,13 +85,14 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 957,
-        "author": "sonukapoor"
-      }
+        "body_chars": 1948,
+        "author": "AptS-1547"
+      },
+      "cluster_id": null
     },
     {
-      "title": "How-to: run a research queue in a loop, bounded and stoppable, with a stub-agent CI smoke (tutorial slice 7, #1661)",
-      "url": "https://github.com/pyrite-wiki/pyrite/issues/1668",
+      "title": "fix(storage): blob lifecycle gaps 5 and 6 from #787 (staged dedup candidates, hash-keyed derived caches)",
+      "url": "https://github.com/AsterCommunity/AsterDrive/issues/798",
       "activity_signal_score": 1.1,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -64,15 +106,11 @@
       "recommendation": "watch",
       "problem_evidence": {
         "signals": {
-          "impact": [
-            "block",
-            "blocked"
-          ],
-          "request": [
-            "request"
+          "symptom": [
+            "can't"
           ]
         },
-        "evidence_categories": 2,
+        "evidence_categories": 1,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -82,13 +120,14 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 4585,
-        "author": "markramm"
-      }
+        "body_chars": 905,
+        "author": "AptS-1547"
+      },
+      "cluster_id": null
     },
     {
-      "title": "Pyrite in 20 minutes keeps Act one and links to the flagship tutorial (epic #1661, Decision 5)",
-      "url": "https://github.com/pyrite-wiki/pyrite/issues/2015",
+      "title": "A refused target does not say what is wrong with it",
+      "url": "https://github.com/erkamyaman/angular-anything/issues/48",
       "activity_signal_score": 0.0,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -101,8 +140,12 @@
       ],
       "recommendation": "watch",
       "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
+        "signals": {
+          "symptom": [
+            "broken"
+          ]
+        },
+        "evidence_categories": 1,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -112,9 +155,84 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 2936,
-        "author": "markramm"
-      }
+        "body_chars": 2205,
+        "author": "erkamyaman"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "replay and gate do not say which recording file is not valid JSON",
+      "url": "https://github.com/erkamyaman/angular-anything/issues/47",
+      "activity_signal_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "broken",
+            "cannot",
+            "error",
+            "fail"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2750,
+        "author": "erkamyaman"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "A goto path with a tab or a line break in it leaves the page under test",
+      "url": "https://github.com/erkamyaman/angular-anything/issues/46",
+      "activity_signal_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2264,
+        "author": "erkamyaman"
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: How do you move on from an open-source project you've invested years in",
@@ -141,7 +259,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Best place to find useful AI knowledge?",
@@ -168,7 +287,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Is anyone using Gemini Live (3.8) in scaled production",
@@ -203,7 +323,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Do coding harnesses not have prompt queue management features?",
@@ -235,7 +356,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: People who use Codex ultrafast, what workflows do you use it for?",
@@ -262,7 +384,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: What do you all think of Rex (Superlogical)?",
@@ -289,7 +412,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Everything will get breached. How do you limit the blast radius?",
@@ -316,7 +440,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Why are you (still) not running models locally? (Part N)",
@@ -347,7 +472,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: State of the Captcha",
@@ -374,7 +500,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: How do you identify video samples that were mistakenly deleted?",
@@ -401,7 +528,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Should we shut down current AI strategy? Vent Your Heart Out",
@@ -428,7 +556,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: How do you maintain depth of understanding and velocity when using AI?",
@@ -460,7 +589,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: How does manual QA fit into your process?",
@@ -486,7 +616,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: How to Claude Like Anthropic",
@@ -519,7 +650,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: How would you harden AI changes to a 1M-line legacy SaaS before review?",
@@ -556,7 +688,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: I use coding agents daily, but how do real engineers use them?",
@@ -587,7 +720,8 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     },
     {
       "title": "Ask HN: Looking for a CI/CD project for my local lab",
@@ -613,13 +747,15 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
-      }
+      },
+      "cluster_id": null
     }
   ],
   "assumptions": [
     "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Similarity clusters are not proof of independent corroboration.",
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "a9968b38c90d6ca2faf51b6a6b553f9fa5da6136dd166b97907cd15080362707"
+  "event_hash": "8e2344a937f7f377d3d2784035a9bde43ff65e3b2c2b8545788c51f5188f47b6"
 }
