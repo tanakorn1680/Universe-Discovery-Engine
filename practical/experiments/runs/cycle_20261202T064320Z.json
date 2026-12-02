@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T06:43:20.122799+00:00",
+  "query": "is:issue is:open label:\"help wanted\"",
+  "raw_count": 30,
+  "filtered_count": 30,
+  "quality_filtered_count": 3,
+  "github_quality_filtered_count": 3,
+  "hacker_news_count": 17,
+  "hacker_news_status": "ok",
+  "hacker_news_error": null,
+  "source_counts": {
+    "github": 3,
+    "hacker_news": 17
+  },
+  "verified_open_count": 3,
+  "github_verification_unavailable_count": 0,
+  "verification_unavailable_count": 0,
+  "evaluations": [
+    {
+      "title": "EPSS is not looked up for advisories whose own id is a CVE",
+      "url": "https://github.com/OWASP/cve-lite-cli/issues/1906",
+      "activity_signal_score": 3.3,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.83,
+      "reasons": [
+        "Some engagement (7 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 957,
+        "author": "sonukapoor"
+      }
+    },
+    {
+      "title": "How-to: run a research queue in a loop, bounded and stoppable, with a stub-agent CI smoke (tutorial slice 7, #1661)",
+      "url": "https://github.com/pyrite-wiki/pyrite/issues/1668",
+      "activity_signal_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "block",
+            "blocked"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 4585,
+        "author": "markramm"
+      }
+    },
+    {
+      "title": "Pyrite in 20 minutes keeps Act one and links to the flagship tutorial (epic #1661, Decision 5)",
+      "url": "https://github.com/pyrite-wiki/pyrite/issues/2015",
+      "activity_signal_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2936,
+        "author": "markramm"
+      }
+    },
+    {
+      "title": "Ask HN: How do you move on from an open-source project you've invested years in",
+      "url": "https://news.ycombinator.com/item?id=50714247",
+      "activity_signal_score": 2.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Best place to find useful AI knowledge?",
+      "url": "https://news.ycombinator.com/item?id=50691799",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 2 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Is anyone using Gemini Live (3.8) in scaled production",
+      "url": "https://news.ycombinator.com/item?id=50677377",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "daily",
+            "often"
+          ],
+          "impact": [
+            "production"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Do coding harnesses not have prompt queue management features?",
+      "url": "https://news.ycombinator.com/item?id=50662997",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 3 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "daily",
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: People who use Codex ultrafast, what workflows do you use it for?",
+      "url": "https://news.ycombinator.com/item?id=50659983",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 5 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: What do you all think of Rex (Superlogical)?",
+      "url": "https://news.ycombinator.com/item?id=50657965",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 4 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Everything will get breached. How do you limit the blast radius?",
+      "url": "https://news.ycombinator.com/item?id=50626772",
+      "activity_signal_score": 4.5,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Some engagement (16 comments)",
+        "Updated within 1 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Why are you (still) not running models locally? (Part N)",
+      "url": "https://news.ycombinator.com/item?id=50712094",
+      "activity_signal_score": 3.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Some engagement (6 comments)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: State of the Captcha",
+      "url": "https://news.ycombinator.com/item?id=50601879",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 3 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: How do you identify video samples that were mistakenly deleted?",
+      "url": "https://news.ycombinator.com/item?id=50572231",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Little public engagement",
+        "Updated within 11 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Should we shut down current AI strategy? Vent Your Heart Out",
+      "url": "https://news.ycombinator.com/item?id=50542654",
+      "activity_signal_score": 3.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Some engagement (6 comments)",
+        "Updated within 12 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: How do you maintain depth of understanding and velocity when using AI?",
+      "url": "https://news.ycombinator.com/item?id=49901420",
+      "activity_signal_score": 4.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Some engagement (12 comments)",
+        "Updated within 24 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "always",
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: How does manual QA fit into your process?",
+      "url": "https://news.ycombinator.com/item?id=49462397",
+      "activity_signal_score": 2.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Little public engagement"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: How to Claude Like Anthropic",
+      "url": "https://news.ycombinator.com/item?id=49396175",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Little public engagement"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fails"
+          ],
+          "frequency": [
+            "daily"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: How would you harden AI changes to a 1M-line legacy SaaS before review?",
+      "url": "https://news.ycombinator.com/item?id=49045271",
+      "activity_signal_score": 4.5,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Some engagement (16 comments)"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "incorrect"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "production"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: I use coding agents daily, but how do real engineers use them?",
+      "url": "https://news.ycombinator.com/item?id=48806479",
+      "activity_signal_score": 3.5,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Some engagement (8 comments)"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "daily",
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    },
+    {
+      "title": "Ask HN: Looking for a CI/CD project for my local lab",
+      "url": "https://news.ycombinator.com/item?id=48583441",
+      "activity_signal_score": 3.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Some engagement (10 comments)"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      }
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "a9968b38c90d6ca2faf51b6a6b553f9fa5da6136dd166b97907cd15080362707"
+}
