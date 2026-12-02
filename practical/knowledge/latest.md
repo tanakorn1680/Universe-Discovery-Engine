@@ -1,32 +1,28 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T05:21:40.195097+00:00
+- Run: 2026-12-02T06:35:02.576126+00:00
 - Query: `is:issue is:open label:"help wanted"`
 - Raw issues: 30
-- Passed noise filters: 30
-- Evaluated: 25
+- Passed initial filters: 30
+- Passed content-quality filters: 8
+- Verified open: 8
+- Verification unavailable: 0
+- Evaluated: 8
 
-> Scores are heuristic triage, not proof of demand or validation. No project is built or external action taken automatically.
+> Scores are heuristic triage, not proof of demand. Unverified issues cannot be pursued automatically.
 
 ## Highest-scoring candidates
 
-| Recommendation | Score | Feasibility | Candidate | Reasons |
+| Recommendation | Verified | Score | Candidate | Reasons |
 |---|---:|---:|---|---|
-| watch | 5.38 | 5.5 | [[Bug] --check-licenses labels a nested npm dependency as direct when the root declares another version](https://github.com/OWASP/cve-lite-cli/issues/1878) | Some engagement (13 comments); Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| watch | 5.28 | 5.5 | [Receiving APRS](https://github.com/jgromes/RadioLib/issues/569) | Engagement 22 comments (log-scaled, not linear); Maintainers asked for help; Updated within 0 days |
-| watch | 5.15 | 5.5 | [🐝 Hive Advisory Report](https://github.com/hivecommons/hive/issues/2364) | Some engagement (16 comments); Maintainers asked for help; Updated within 0 days |
-| skip | 4.88 | 5.5 | [1735094535](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22691) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.80 | 5.5 | [[Feature] Translations (start with Latin American Spanish)](https://github.com/brealorg/subshell/issues/299) | Some engagement (6 comments); Maintainers asked for help; Updated within 0 days |
-| skip | 4.78 | 5.5 | [1464489799](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22690) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.58 | 5.5 | [logs: the builder sandbox cannot run make gate — read-only /tmp, denied module CDN and denied AF_UNIX recur on every lan](https://github.com/akleizor/ccmorph/issues/1176) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.33 | 5.5 | [2057389853](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22697) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.33 | 5.5 | [1673880809](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22696) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.33 | 5.5 | [1621131030](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22693) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.30 | 5.5 | [LaTeX: Сети и ускорение](https://github.com/romanychev-l/supercomputing-course/issues/3) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.30 | 5.5 | [918315833](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22689) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.03 | 5.5 | [Daily issue 20261202-1042 #60](https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5197) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.03 | 5.5 | [Daily issue 20261202-1042 #56](https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5193) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.03 | 5.5 | [Daily issue 20261202-1042 #51](https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5188) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| watch | open | 6.17 | [[$250] Travel card -"Let's make sure it's you" page is displayed after tapping back arrow](https://github.com/Expensify/App/issues/106793) | Engagement 100 comments (log-scaled, not linear); Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | open | 5.68 | [Ingest stores the fake LLM's echo as chunk descriptions when `llm.provider` is `fake`, and no op clears them](https://github.com/ClickHouse/loom/issues/1557) | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | open | 5.38 | [Add MCP stdio process proxy CLI command (tokentape mcp-wrap)](https://github.com/musbabaff/tokentape/issues/2) | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days |
+| watch | open | 5.15 | [Windows: UDP links fail with WinError 10054 (ConnectionResetError)](https://github.com/kestrel-research/flypi/issues/21) | Some engagement (7 comments); Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | open | 5.10 | [Gate quality: four merge-gate gaps with no tracker (final-offer question, Depends-on hold, CodeRabbit kind checks, a flo](https://github.com/WingedGuardian/GENesis-AGI/issues/4796) | Some engagement (14 comments); Maintainers asked for help; Updated within 0 days |
+| watch | open | 5.10 | [Proposal: Contribute and maintain a Go implementation of the Dragonfly client](https://github.com/dragonflyoss/dragonfly/issues/5164) | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days |
+| skip | open | 4.97 | [A code namespace that was never calibrated abstains on most correct hits, because it inherits the memory calibration](https://github.com/ClickHouse/loom/issues/1558) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | open | 4.75 | [Allow setting lookback in UTC](https://github.com/jaegertracing/jaeger-ui/issues/550) | Some engagement (5 comments); Maintainers asked for help; Updated within 0 days |
 
 ## Decision policy
 

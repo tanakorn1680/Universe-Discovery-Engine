@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T06:35:02.576126+00:00",
+  "query": "is:issue is:open label:\"help wanted\"",
+  "raw_count": 30,
+  "filtered_count": 30,
+  "quality_filtered_count": 8,
+  "verified_open_count": 8,
+  "verification_unavailable_count": 0,
+  "evaluations": [
+    {
+      "title": "[$250] Travel card -\"Let's make sure it's you\" page is displayed after tapping back arrow",
+      "url": "https://github.com/Expensify/App/issues/106793",
+      "demand_score": 7.4,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 6.17,
+      "reasons": [
+        "Engagement 100 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2144,
+        "author": "izarutskaya"
+      }
+    },
+    {
+      "title": "Ingest stores the fake LLM's echo as chunk descriptions when `llm.provider` is `fake`, and no op clears them",
+      "url": "https://github.com/ClickHouse/loom/issues/1557",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 7.0,
+      "total": 5.68,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 5966,
+        "author": "KaloyanNaumov"
+      }
+    },
+    {
+      "title": "Add MCP stdio process proxy CLI command (tokentape mcp-wrap)",
+      "url": "https://github.com/musbabaff/tokentape/issues/2",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.38,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 358,
+        "author": "musbabaff"
+      }
+    },
+    {
+      "title": "Windows: UDP links fail with WinError 10054 (ConnectionResetError)",
+      "url": "https://github.com/kestrel-research/flypi/issues/21",
+      "demand_score": 3.3,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.15,
+      "reasons": [
+        "Some engagement (7 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2765,
+        "author": "vishwagw"
+      }
+    },
+    {
+      "title": "Gate quality: four merge-gate gaps with no tracker (final-offer question, Depends-on hold, CodeRabbit kind checks, a flo",
+      "url": "https://github.com/WingedGuardian/GENesis-AGI/issues/4796",
+      "demand_score": 4.3,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.1,
+      "reasons": [
+        "Some engagement (14 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2046,
+        "author": "WingedGuardian"
+      }
+    },
+    {
+      "title": "Proposal: Contribute and maintain a Go implementation of the Dragonfly client",
+      "url": "https://github.com/dragonflyoss/dragonfly/issues/5164",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.1,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1517,
+        "author": "CooooolFrog"
+      }
+    },
+    {
+      "title": "A code namespace that was never calibrated abstains on most correct hits, because it inherits the memory calibration",
+      "url": "https://github.com/ClickHouse/loom/issues/1558",
+      "demand_score": 2.6,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.97,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 7122,
+        "author": "KaloyanNaumov"
+      }
+    },
+    {
+      "title": "Allow setting lookback in UTC",
+      "url": "https://github.com/jaegertracing/jaeger-ui/issues/550",
+      "demand_score": 2.9,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.75,
+      "reasons": [
+        "Some engagement (5 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 820,
+        "author": "bobrik"
+      }
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "22d3dc299c283bc63d653620c815c2544bb49681d8dfeb43ca39ca5db31623d1"
+}
