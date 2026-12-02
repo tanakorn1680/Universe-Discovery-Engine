@@ -1,32 +1,58 @@
 #!/usr/bin/env python3
-"""Simple first practical discovery experiment.
+"""Practical Layer — Discover step (v0.1)
 
-Scans public GitHub repositories for open issues that look like real pain points
-(help wanted, good first issue, high-comment bugs, etc.).
+Scans public GitHub for open issues that look like real, solvable pain points.
+Filters out obvious spam/demo repositories and low-signal noise.
 
-This is a minimal prototype of the Discover step in the Practical Layer.
-It does NOT auto-build anything — it only surfaces candidates for human/Evaluate review.
-
-Usage (requires GITHUB_TOKEN or public rate limit):
-    python practical/discover/github_issues_scan.py --query "label:help-wanted state:open" --limit 20
+Output is intentionally conservative: better to miss some opportunities than
+to waste effort on low-quality candidates.
 """
 
+from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
-import urllib.request
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
+from typing import Any
+
+# Repositories / patterns that frequently produce noise in public searches
+BLOCKED_REPO_PATTERNS = [
+    r"test", r"demo", r"example", r"sample", r"playground",
+    r"bug-bounty", r"ctf", r"hackathon",
+]
+
+BLOCKED_TITLE_PATTERNS = [
+    r"dependency dashboard", r"renovate", r"bump ", r"update dependencies",
+]
 
 
-def search_issues(query: str, limit: int = 20, token: str | None = None):
-    """Use GitHub Search API (public, rate-limited)."""
+def is_noisy(item: dict[str, Any]) -> bool:
+    repo_url = item.get("repository_url") or ""
+    repo = repo_url.rstrip("/").split("/")[-1].lower()
+    title = (item.get("title") or "").lower()
+
+    for pat in BLOCKED_REPO_PATTERNS:
+        if re.search(pat, repo):
+            return True
+    for pat in BLOCKED_TITLE_PATTERNS:
+        if re.search(pat, title):
+            return True
+    # Extremely high comment counts on obscure repos are often artificial
+    if item.get("comments", 0) > 800 and "github.com/" not in (item.get("html_url") or ""):
+        return True
+    return False
+
+
+def search_issues(query: str, limit: int = 30, token: str | None = None) -> list[dict]:
     q = urllib.parse.quote(query)
     url = f"https://api.github.com/search/issues?q={q}&sort=comments&order=desc&per_page={min(limit, 30)}"
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "Universe-Discovery-Engine-practical",
+        "User-Agent": "Universe-Discovery-Engine/practical",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -37,49 +63,50 @@ def search_issues(query: str, limit: int = 20, token: str | None = None):
 
 
 def score_issue(item: dict) -> float:
-    """Very simple scoring: comments + reactions + recency bias."""
     comments = item.get("comments", 0)
-    reactions = item.get("reactions", {}).get("total_count", 0)
-    # crude recency: newer is slightly better
-    updated = item.get("updated_at", "")
-    score = comments * 1.5 + reactions * 2.0
-    if updated.startswith("2026") or updated.startswith("2025"):
-        score += 5
+    reactions = (item.get("reactions") or {}).get("total_count", 0)
+    labels = [l.get("name", "").lower() for l in item.get("labels", [])]
+    score = comments * 1.2 + reactions * 2.5
+    if "help wanted" in labels or "good first issue" in labels:
+        score += 15
+    if "bug" in labels:
+        score += 8
     return score
 
 
-def main():
-    ap = argparse.ArgumentParser()
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Discover real GitHub pain points")
     ap.add_argument("--query", default='label:"help wanted" state:open',
                     help="GitHub search query")
-    ap.add_argument("--limit", type=int, default=15)
+    ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN"))
+    ap.add_argument("--out", default=None, help="Output JSON path")
     args = ap.parse_args()
 
-    print(f"Searching: {args.query}")
+    print(f"Query: {args.query}")
     try:
-        items = search_issues(args.query, args.limit, args.token)
+        raw = search_issues(args.query, args.limit * 2, args.token)  # oversample then filter
     except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
-        print("Tip: set GITHUB_TOKEN for higher rate limit", file=sys.stderr)
+        print(f"Error contacting GitHub API: {e}", file=sys.stderr)
+        print("Tip: set GITHUB_TOKEN for higher rate limits", file=sys.stderr)
         sys.exit(1)
 
-    ranked = sorted(items, key=score_issue, reverse=True)
+    filtered = [it for it in raw if not is_noisy(it)]
+    ranked = sorted(filtered, key=score_issue, reverse=True)[: args.limit]
 
-    print(f"\nFound {len(ranked)} candidates (sorted by simple score)\n")
-    print("| Score | Repo | Title | Comments | URL |")
-    print("|-------|------|-------|----------|-----|")
-    for it in ranked[:args.limit]:
-        repo = it.get("repository_url", "").split("/")[-1] if it.get("repository_url") else "?"
-        title = (it.get("title") or "")[:60].replace("|", "/")
-        score = score_issue(it)
-        print(f"| {score:5.1f} | {repo} | {title} | {it.get('comments', 0)} | {it.get('html_url', '')} |")
+    print(f"Raw results: {len(raw)} | After noise filter: {len(filtered)} | Top kept: {len(ranked)}\n")
+    print(f"{'Score':>7}  {'Comments':>8}  Repo / Title")
+    print("-" * 72)
+    for it in ranked:
+        repo = (it.get("repository_url") or "").split("/")[-1]
+        title = (it.get("title") or "")[:55]
+        print(f"{score_issue(it):7.1f}  {it.get('comments', 0):8d}  {repo}: {title}")
 
-    # Write a simple event-style log for later knowledge base
-    out = {
+    payload = {
         "ts": datetime.now(timezone.utc).isoformat(),
         "query": args.query,
-        "n": len(ranked),
+        "n_raw": len(raw),
+        "n_filtered": len(filtered),
         "candidates": [
             {
                 "title": it.get("title"),
@@ -87,15 +114,17 @@ def main():
                 "comments": it.get("comments"),
                 "score": score_issue(it),
                 "labels": [l["name"] for l in it.get("labels", [])],
+                "repo": (it.get("repository_url") or "").split("/")[-1],
             }
-            for it in ranked[:args.limit]
+            for it in ranked
         ],
     }
-    os.makedirs("practical/experiments", exist_ok=True)
-    path = f"practical/experiments/github_scan_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.json"
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-    print(f"\nSaved: {path}")
+
+    out_path = args.out or f"practical/experiments/github_scan_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.json"
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"\nSaved → {out_path}")
 
 
 if __name__ == "__main__":

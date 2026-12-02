@@ -1,73 +1,40 @@
-# Roadmap: จาก Scientific Discovery Engine สู่ Practical Autonomous Discovery & Innovation Engine
+# Roadmap: Practical Autonomous Discovery & Innovation Engine
 
-## สถานะปัจจุบัน (V1.2 → V1.3 in progress)
+## Current Status (2026-12-02)
 
-- Event-sourced discovery engine ที่ค้นหา phase transition ใน Ising 2D, Potts q=3 และ noisy cellular automata
-- ไม่มี LLM ในวงจรหลัก (ใช้ simulation เป็นผู้ตัดสิน)
-- Hash-chained log + content-addressed artifacts → resume ได้แม้ process ถูก kill
-- ผ่าน self-test: null battery, planted law, known-answer, crash-resume, second-engine consistency
-- รายงานผลพร้อม CI และ assumption ledger ที่ชัดเจน
+### Scientific Core (V1.2)
+- Working event-sourced engine for Ising 2D, Potts q=3, noisy CA family
+- Strong self-test battery, assumption ledgers, hash-chained state
+- **Note**: `engine.py` experienced upload corruption during V1.3 attempts. Full V1.3 changes (percolation + improved null) are complete and verified locally. Integration pending stable large-file path.
 
-### ความคืบหน้า V1.3 (เริ่มแล้ว 2026-12-02)
+### Practical Layer (v0.1) — Active Focus
+- `practical/discover/` — GitHub issue scanner with noise filtering
+- `practical/evaluate/` — Transparent scoring according to VISION principles
+- First end-to-end Discover → Evaluate pipeline exists
 
-- [x] ออกแบบ mission ใหม่: **2D Site Percolation** (held-out)
-- [x] Implement sim_perc / sim_perc_ref (Union-Find)
-- [x] เพิ่ม null_short (surrogate ที่รักษา short-range correlation)
-- [x] ขยาย selftest ข้อ 11-12
-- [x] อัปเดต worker.yml ให้รวม perc
-- [ ] Push engine.py เวอร์ชันสมบูรณ์ (ติดปัญหาขนาดไฟล์ตอนอัปโหลดผ่าน connector — ไฟล์พร้อมใน local)
-- [ ] รัน selftest + worker รอบแรกของ perc
+## Near-term Priorities (ordered by leverage)
 
-## เป้าหมายระยะสั้น (V1.x – V2)
+1. **Stabilize scientific core**
+   - Cleanly restore / integrate full `engine.py` (V1.3 with percolation)
+   - Keep the scientific engine as the reliability backbone
 
-1. **ขยาย mission ใหม่** ที่ยังอยู่ในกรอบ simulation/scientific discovery
-   - [x] 2D site percolation (กำลังทำ)
-   - [ ] โมเดลอื่น ๆ (XY model, spin glasses, percolation variants)
-   - [ ] การค้นหา observable เอง (ไม่ใช่ชุด moment ที่ hard-code)
-   - [ ] Clean-room R2/R3 สำหรับ reference engines
+2. **Make Practical Layer produce real value**
+   - Improve candidate quality (better filters, more sources)
+   - Run Evaluate on real Discover output
+   - Select 1–2 high-scoring problems and attempt a minimal useful prototype
+   - Measure whether the prototype actually helps
 
-2. **ปรับปรุง robustness**
-   - [x] Surrogate null models ที่รักษา short-range correlation (null_short)
-   - [ ] Multi-seed / multi-size scaling ที่เข้มงวดขึ้น
-   - [ ] Automated experiment design ที่ดีขึ้น (Bayesian / information-theoretic)
+3. **Close the loop**
+   - Store every Discover / Evaluate / Build / Measure cycle in an event-sourced log
+   - Learn which scoring heuristics predict real impact
 
-## เป้าหมายระยะกลาง (V3 – Practical Layer) — เริ่ม scaffold แล้ว
+## Guiding Principles (from VISION.md)
 
-เริ่มเพิ่มชั้นที่เชื่อมกับโลกจริง โดยยังคงหลักการ event-sourced + measurable impact:
-
-1. **Discover จากข้อมูลสาธารณะ**
-   - ดึงปัญหาจาก GitHub issues, arXiv, Reddit, Stack Overflow, patent databases, open datasets
-   - จัดอันดับตาม frequency, severity, และช่องว่างของ solution ที่มีอยู่
-
-2. **Evaluate Opportunities**
-   - เกณฑ์: มีคนต้องการจริงหรือไม่, มี solution เดิมดีพอหรือยัง, ต้นทุน vs ผลประโยชน์, ความเป็นไปได้ด้วยทรัพยากรปัจจุบัน
-
-3. **Design & Build**
-   - สร้าง prototype ที่รันได้จริง (script, library, small service, dataset pipeline)
-   - ใช้ code generation + test + measure loop ที่คล้ายกับ loop ปัจจุบัน
-
-4. **Measure Impact**
-   - วัดผลด้วย metric ที่ชัดเจน (เวลาที่ประหยัด, ความแม่นยำที่เพิ่มขึ้น, cost reduction, adoption)
-   - เก็บผลการทดลองกลับเข้า knowledge base
-
-## เป้าหมายระยะยาว
-
-ระบบที่สามารถ:
-
-- เลือกปัญหาจากหลักฐานในโลกจริง
-- ออกแบบและสร้างเครื่องมือ/ผลิตภัณฑ์/บริการที่ใช้งานได้
-- ทดสอบและวัดผลกระทบจริง
-- เรียนรู้และปรับปรุงกระบวนการค้นหา/พัฒนาเอง
-- มนุษย์ยังคงมีอำนาจอนุมัติและควบคุมส่วนที่มีความเสี่ยงสูง
-
-## หลักการที่ต้องรักษาไว้
-
-- **ประโยชน์จริงมาก่อนความซับซ้อนของเทคโนโลยี**
-- **ผลลัพธ์ต้องตรวจสอบได้** (ไม่ใช่แค่รายงานแนวคิด)
-- **Event-sourced / append-only knowledge** เพื่อให้ทุกการตัดสินใจย้อนกลับได้
-- **Assumption ledger ชัดเจน** ทุกข้อสรุปต้องระบุ assumption
-- **Human oversight** สำหรับการกระทำที่มีผลกระทบภายนอก
+- Real-world benefit > technological sophistication
+- Verifiable outcomes only
+- Explicit assumptions
+- Human oversight for anything with external impact
+- Prefer improving existing tools when that creates more value than novelty
 
 ---
-
-อัปเดตล่าสุด: 2026-12-02
+Last updated: 2026-12-02
