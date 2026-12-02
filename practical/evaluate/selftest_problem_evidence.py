@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Offline tests for transparent problem evidence extraction."""
+from problem_evidence import extract_problem_evidence
+
+
+def main() -> None:
+    evidence = extract_problem_evidence({
+        "title": "App crashes every time",
+        "body": "Users often lose time and must use a manual workaround."
+    })
+    assert evidence["evidence_categories"] >= 4
+    assert evidence["needs_human_validation"] is True
+    empty = extract_problem_evidence({"title": "Hello", "body": ""})
+    assert empty["evidence_categories"] == 0
+    assert empty["needs_human_validation"] is True
+    print("ok: problem evidence extraction and empty-input behavior")
+
+
+if __name__ == "__main__":
+    main()
