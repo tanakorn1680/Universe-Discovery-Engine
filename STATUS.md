@@ -1,40 +1,14 @@
-# Status — 2026-12-02 10:11+07
+# Status — 2026-12-02 10:47+07
 
-## Current State
+## Current state
 
-- Connector "A" is working again.
-- `engine.py` on `main` is still broken (only a few bytes).
-- Full working engine exists on branch **`restore-engine-v12`** (~50 KB, syntax OK).
+- `engine.py` on `main` is restored from branch `restore-engine-v12` (full file, syntax checked in Actions).
+- Restore run: https://github.com/tanakorn1680/Universe-Discovery-Engine/actions/runs/46805034896 (success)
+- Earlier manual run failed only at `git push` (HTTP 403). The workflow had no `permissions: contents: write`. That is fixed.
+- Worker no longer calls mission `perc` until that mission exists in `engine.py` again. Missions that run: `ising`, `potts3`, `pca`.
 
-## Highest Priority (do this first)
+## Next
 
-Restore the scientific core with one command:
-
-```bash
-git fetch origin
-git checkout restore-engine-v12 -- engine.py
-git add engine.py
-git commit -m "Restore full working engine.py from restore-engine-v12"
-git push
-```
-
-After this, `python engine.py selftest --quick` should pass again.
-
-## What is already good on main
-
-- VISION.md + ROADMAP.md
-- Practical Layer skeleton (`practical/`)
-  - Discover (GitHub issues scanner)
-  - Evaluate (scoring)
-  - First experiment logs
-- STATUS / CHANGELOG tracking
-
-## Priority after restore
-
-1. Confirm `engine.py` works (`selftest --quick`)
-2. Re-apply percolation mission + null_short cleanly on the restored base
-3. Continue Practical Layer → pick one small high-feasibility candidate and prototype
-
-## Principle
-
-Core stability first. Features second.
+1. Leave the core alone unless a selftest fails.
+2. Re-add percolation only as a small, tested patch on this restored file.
+3. Continue the Practical Layer without touching `engine.py` in huge writes.
