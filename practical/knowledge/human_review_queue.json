@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "source_run_timestamp": "2026-12-02T08:04:33.804903+00:00",
+  "candidate_count": 26,
+  "review_queue_count": 3,
+  "excluded_counts": {
+    "skipped": 23,
+    "not_verified_open": 0,
+    "weak_problem_evidence": 0,
+    "malformed": 0
+  },
+  "review_queue": [
+    {
+      "title": "[Bug] pyneat aborts with \"terminate called without an active exception\" when Python exits while a thread is inside a pyn",
+      "url": "https://github.com/sima-neat/core/issues/1652",
+      "source": "github",
+      "recommendation": "watch",
+      "evidence_categories": 4,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "gap_score": 4.0,
+      "original_triage_score": 5.03,
+      "review_priority_score": 4.78,
+      "review_status": "human_review_required",
+      "required_next_steps": [
+        "Read the full source discussion and reproduce the problem independently.",
+        "Identify affected user types and obtain independent confirmations outside this issue.",
+        "Measure frequency and user impact; record the method and raw observations.",
+        "Review existing products, built-in features, and workarounds.",
+        "Define a small prototype experiment and measurable pass/fail threshold.",
+        "Validate buyer, budget, price, and willingness to pay before any commercial claim."
+      ],
+      "build_approval": false,
+      "market_validated": false
+    },
+    {
+      "title": "XDRIVE: when the client disappears mid-download, the server uploads the rest of the response and keeps the session for m",
+      "url": "https://github.com/XTLS/Xray-core/issues/7208",
+      "source": "github",
+      "recommendation": "watch",
+      "evidence_categories": 2,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "gap_score": 4.0,
+      "original_triage_score": 5.78,
+      "review_priority_score": 4.4,
+      "review_status": "human_review_required",
+      "required_next_steps": [
+        "Read the full source discussion and reproduce the problem independently.",
+        "Identify affected user types and obtain independent confirmations outside this issue.",
+        "Measure frequency and user impact; record the method and raw observations.",
+        "Review existing products, built-in features, and workarounds.",
+        "Define a small prototype experiment and measurable pass/fail threshold.",
+        "Validate buyer, budget, price, and willingness to pay before any commercial claim."
+      ],
+      "build_approval": false,
+      "market_validated": false
+    },
+    {
+      "title": "[Bug]: 组网访问时支持 endpoint refresh 的客户端串流 10 秒超时（Initial Ping Timeout），不支持该协议的客户端正常",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/issues/1587",
+      "source": "github",
+      "recommendation": "watch",
+      "evidence_categories": 2,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "gap_score": 4.0,
+      "original_triage_score": 5.03,
+      "review_priority_score": 3.88,
+      "review_status": "human_review_required",
+      "required_next_steps": [
+        "Read the full source discussion and reproduce the problem independently.",
+        "Identify affected user types and obtain independent confirmations outside this issue.",
+        "Measure frequency and user impact; record the method and raw observations.",
+        "Review existing products, built-in features, and workarounds.",
+        "Define a small prototype experiment and measurable pass/fail threshold.",
+        "Validate buyer, budget, price, and willingness to pay before any commercial claim."
+      ],
+      "build_approval": false,
+      "market_validated": false
+    }
+  ],
+  "human_approval_required": true,
+  "build_approval_granted": false,
+  "market_validation_claim_allowed": false,
+  "score_note": "Review priority is a deterministic sorting aid based on textual evidence coverage and heuristic dimensions. It is not demand, confidence, revenue, or product-readiness evidence."
+}

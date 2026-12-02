@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T08:00:20.358149+00:00",
+  "timestamp": "2026-12-02T08:04:33.804903+00:00",
   "query": "is:issue is:open (bug OR broken OR error OR \"feature request\")",
   "raw_count": 30,
-  "filtered_count": 30,
+  "filtered_count": 28,
   "quality_filtered_count": 22,
   "github_quality_filtered_count": 22,
   "hacker_news_count": 4,
@@ -20,8 +20,8 @@
   "problem_cluster_count": 0,
   "evaluations": [
     {
-      "title": "IDE: the page polls /api/live every 15 s after the server answers LIVE_NOT_CONFIGURED",
-      "url": "https://github.com/qOeOp/trade/issues/4119",
+      "title": "JavaScriptModules.php builds invalid import map keys on Windows (\"An identifier consists of three parts\")",
+      "url": "https://github.com/FriendsOfTYPO3/visual_editor/issues/173",
       "activity_signal_score": 0.0,
       "gap_score": 4.0,
       "feasibility_score": 8.0,
@@ -54,8 +54,44 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 1727,
-        "author": "qOeOp"
+        "body_chars": 2427,
+        "author": "nitsan-technologies"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "QoCDC v4.1.4: rule report findings that their description does not cover",
+      "url": "https://github.com/entsoe/QoCDC-AP/issues/28",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1156,
+        "author": "HarisVranaj"
       },
       "cluster_id": null
     },
@@ -98,46 +134,8 @@
       "cluster_id": null
     },
     {
-      "title": "ci: a stalled test-binary download ran a chaos cell into its 90-minute job timeout (main 9efe168)",
-      "url": "https://github.com/kirmorozov/lazyview/issues/448",
-      "activity_signal_score": 1.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 6.0,
-      "total": 5.03,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days",
-        "Labels touch reliability, speed, or security",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "failed",
-            "fails",
-            "failure"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 848,
-        "author": "kirmorozov"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "bug: Media Previous and Media Next keys double skip tracks",
-      "url": "https://github.com/crest-browser/Crest/issues/1463",
+      "title": "[Bug] pyneat aborts with \"terminate called without an active exception\" when Python exits while a thread is inside a pyn",
+      "url": "https://github.com/sima-neat/core/issues/1652",
       "activity_signal_score": 0.0,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
@@ -146,233 +144,27 @@
       "reasons": [
         "Low public activity (context only; not evidence of demand)",
         "Updated within 0 days",
-        "Labels touch reliability, speed, or security",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+        "Labels touch reliability, speed, or security"
       ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 549,
-        "author": "razospb"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "bug: Crest receives hardware media keys but does not play/pause the video",
-      "url": "https://github.com/crest-browser/Crest/issues/1509",
-      "activity_signal_score": 1.1,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 6.0,
-      "total": 5.03,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days",
-        "Labels touch reliability, speed, or security",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "request": [
-            "please add",
-            "request"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 1585,
-        "author": "loreneri84"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Audit B247: NumPy indexing pass: advanced + basic mixed indexing, boolean masks with broadcasting, ellipsis/newaxis, ass",
-      "url": "https://github.com/sagemathinc/sagebrush/issues/3017",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days",
-        "Text contains possible resolution or duplicate context; exclude pending manual review"
-      ],
-      "recommendation": "skip",
+      "recommendation": "watch",
       "problem_evidence": {
         "signals": {
           "symptom": [
+            "crash",
             "error"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": true,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 3978,
-        "author": "wstein-agents"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "merge-pr.sh --release-hold merges a long-held PR on checks that predate main's movement: two consumer mains went red on ",
-      "url": "https://github.com/2AMLogic/loom/issues/16144",
-      "activity_signal_score": 4.5,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Public activity context only: 16 comments (excluded from opportunity score)",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "error",
-            "fail",
-            "failure"
+          ],
+          "workaround": [
+            "workaround"
+          ],
+          "frequency": [
+            "every time"
           ],
           "impact": [
             "block",
-            "blocked"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 7562,
-        "author": "rjwalters"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Ideas for overhauling the settings (per #144)",
-      "url": "https://github.com/magnetite-browser/magnetite/issues/211",
-      "activity_signal_score": 4.9,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Public activity context only: 21 comments (excluded from opportunity score)",
-        "Updated within 0 days",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 7032,
-        "author": "jourdanritchey"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "test: add fuzz targets for the argv builder, allowlist matcher and DLP rules (Scorecard Fuzzing 0/10)",
-      "url": "https://github.com/glaborie/citadel/issues/414",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days",
-        "Text contains possible resolution or duplicate context; exclude pending manual review"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "cannot",
-            "crashes"
-          ],
-          "frequency": [
-            "always"
-          ],
-          "impact": [
             "blocks"
           ]
         },
-        "evidence_categories": 3,
-        "has_negative_context": true,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 1881,
-        "author": "glaborie"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Restore encounter links and review decisions when an allocation or ED visit import is reprocessed",
-      "url": "https://github.com/nplhse/collaborative-ivena-statistics/issues/2108",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "impact": [
-            "blocked"
-          ]
-        },
-        "evidence_categories": 1,
+        "evidence_categories": 4,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -382,136 +174,29 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 6574,
-        "author": "nplhse"
+        "body_chars": 2922,
+        "author": "nicholasxu-wq"
       },
       "cluster_id": null
     },
     {
-      "title": "[UI/UX + Refactor] Failed loads spin forever or show no error – extract one data-loading hook",
-      "url": "https://github.com/keithfykai/blockshare/issues/9",
-      "activity_signal_score": 0.0,
+      "title": "[Bug]: 组网访问时支持 endpoint refresh 的客户端串流 10 秒超时（Initial Ping Timeout），不支持该协议的客户端正常",
+      "url": "https://github.com/AlkaidLab/foundation-sunshine/issues/1587",
+      "activity_signal_score": 1.8,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
+      "impact_score": 6.0,
+      "total": 5.03,
       "reasons": [
         "Low public activity (context only; not evidence of demand)",
         "Updated within 0 days",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+        "Labels touch reliability, speed, or security"
       ],
-      "recommendation": "skip",
+      "recommendation": "watch",
       "problem_evidence": {
         "signals": {
           "symptom": [
             "error",
-            "failed",
-            "failure"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 1488,
-        "author": "Jeraldchen"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Audit B246: NumPy ufunc pass: out=, where=, casting=, dtype=, reduce with initial/where, accumulate, reduceat, outer, at",
-      "url": "https://github.com/sagemathinc/sagebrush/issues/3016",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days",
-        "Text contains possible resolution or duplicate context; exclude pending manual review"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "error"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": true,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 7936,
-        "author": "wstein-agents"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "[ExpressRoute] Model remote VNet and non-VWAN route-learning controls on standalone and VWAN gateways",
-      "url": "https://github.com/erjosito/vwan-visual-topology/issues/527",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "frequency": [
-            "always"
-          ],
-          "impact": [
-            "block"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 5981,
-        "author": "erjosito"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "[Bug] Deleting an account leaves pending requests open – they can still be approved",
-      "url": "https://github.com/keithfykai/blockshare/issues/6",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
             "fail"
           ],
           "request": [
@@ -528,14 +213,14 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 935,
-        "author": "Jeraldchen"
+        "body_chars": 8874,
+        "author": "iciness"
       },
       "cluster_id": null
     },
     {
-      "title": "Frontend themes: allow a custom font for the table info pane (and wheel labels)",
-      "url": "https://github.com/vpinball/vpinball/issues/4608",
+      "title": "ClassCastException in OperandStack for an array access with a conditional like `(true ^ (b & false)) ? 1 : 0`",
+      "url": "https://github.com/eclipse-jdt/eclipse.jdt.core/issues/5833",
       "activity_signal_score": 0.0,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
@@ -549,17 +234,16 @@
       "problem_evidence": {
         "signals": {
           "symptom": [
-            "can't",
-            "failed"
+            "cannot",
+            "crash",
+            "crashes",
+            "error"
           ],
           "frequency": [
             "always"
-          ],
-          "request": [
-            "feature request"
           ]
         },
-        "evidence_categories": 3,
+        "evidence_categories": 2,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -569,14 +253,14 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 1103,
-        "author": "Goldilox2023"
+        "body_chars": 3866,
+        "author": "Kroppeb"
       },
       "cluster_id": null
     },
     {
-      "title": "[Bug] A lender can approve a request whose dates are already in the past",
-      "url": "https://github.com/keithfykai/blockshare/issues/7",
+      "title": "A8: Test server: reset only in vite mode, busy_timeout written twice",
+      "url": "https://github.com/BrunoAndreDias/workout-tracking/issues/145",
       "activity_signal_score": 0.0,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
@@ -590,8 +274,8 @@
       "recommendation": "skip",
       "problem_evidence": {
         "signals": {
-          "request": [
-            "request"
+          "symptom": [
+            "error"
           ]
         },
         "evidence_categories": 1,
@@ -604,14 +288,315 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 879,
-        "author": "Jeraldchen"
+        "body_chars": 1432,
+        "author": "BrunoAndreDias"
       },
       "cluster_id": null
     },
     {
-      "title": "Event rows of ended runs past the retention window are deleted, except results, asks and audit records",
-      "url": "https://github.com/coleam00/Archon/issues/6529",
+      "title": "[External Plugin]: motion-website",
+      "url": "https://github.com/github/awesome-copilot/issues/6748",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "broken"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2245,
+        "author": "aymuhq"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Spec/extensions]: zero-amount payments unusable — standardize the charge-and-rebate trial pattern",
+      "url": "https://github.com/x402-foundation/x402/issues/4254",
+      "activity_signal_score": 4.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 12 comments (excluded from opportunity score)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "fail",
+            "failure"
+          ],
+          "impact": [
+            "production",
+            "unusable"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1969,
+        "author": "bshelby88"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "fix(repos): onboard row 13 ignores the deployed Service list",
+      "url": "https://github.com/dan-petty/devops-cli/issues/7874",
+      "activity_signal_score": 2.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot"
+          ],
+          "impact": [
+            "block"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 10358,
+        "author": "dan-petty"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Image import goes through the command queue",
+      "url": "https://github.com/hadziqmtqn/devella/issues/37",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "broken"
+          ],
+          "impact": [
+            "block",
+            "slow"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 485,
+        "author": "hadziqmtqn"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Feature]: Design question: caller-supplied idempotency key — closing the duplicate-payment window for identical concurr",
+      "url": "https://github.com/x402-foundation/x402/issues/4198",
+      "activity_signal_score": 6.9,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 75 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "failure"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 3067,
+        "author": "igor-vii"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "商城提示",
+      "url": "https://github.com/wzbzy/guoji-issues/issues/882",
+      "activity_signal_score": 4.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 12 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 234,
+        "author": "YZKJ123"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[bug] setup.sh --dir: an existing clone without a local main (or a partial clone) fails at step 3",
+      "url": "https://github.com/whitecircle/halo/issues/313",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "failed",
+            "fails",
+            "unexpected"
+          ],
+          "workaround": [
+            "workaround"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2711,
+        "author": "akshit9162"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "E01-02 Connector service polls the repository change feed",
+      "url": "https://github.com/alex4u2nv/alfresco-glean/issues/25",
+      "activity_signal_score": 4.6,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 17 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fails"
+          ],
+          "impact": [
+            "slow"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 8106,
+        "author": "alex4u2nv"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "D4: Pages opened outside openPage / loadApp",
+      "url": "https://github.com/BrunoAndreDias/workout-tracking/issues/142",
       "activity_signal_score": 0.0,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
@@ -628,7 +613,48 @@
             "error"
           ],
           "frequency": [
-            "daily"
+            "always"
+          ],
+          "impact": [
+            "blocked",
+            "blocks"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1419,
+        "author": "BrunoAndreDias"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Bug]: Library very slow to load (or doesn't load) when connected remotely on iPhone; hero shows \"Request\" for a show I'",
+      "url": "https://github.com/brandomoore/Plozz/issues/369",
+      "activity_signal_score": 2.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "slow"
+          ],
+          "request": [
+            "request"
           ]
         },
         "evidence_categories": 2,
@@ -641,14 +667,136 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 2753,
-        "author": "Wirasm"
+        "body_chars": 928,
+        "author": "mossline"
       },
       "cluster_id": null
     },
     {
-      "title": "Messages: recent errors open from the header, reasons in French, letter date « 1er »",
-      "url": "https://github.com/edaubert42/applai/issues/416",
+      "title": "Let the plan read the repository and give its answer in checked fields",
+      "url": "https://github.com/architecture-that-works/agentic-sdlc/issues/439",
+      "activity_signal_score": 4.3,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 14 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "broken",
+            "cannot",
+            "error",
+            "fail",
+            "failed",
+            "fails",
+            "failure"
+          ],
+          "frequency": [
+            "often"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 29971,
+        "author": "ysuurme"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "E03-01 Register and update the default Alfresco datasource",
+      "url": "https://github.com/alex4u2nv/alfresco-glean/issues/39",
+      "activity_signal_score": 2.9,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 5 comments (excluded from opportunity score)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "error",
+            "fails"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 4594,
+        "author": "alex4u2nv"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "User-mode host: start proceeds when the earlier host's groups can't be proven empty (backlog from sagebrush-agent #222)",
+      "url": "https://github.com/sagemathinc/sagebrush/issues/3465",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't",
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 777,
+        "author": "wstein-agents"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Bug]: Watchlist fails with \"session expired / unauthorized\" for a Plex Home managed user",
+      "url": "https://github.com/brandomoore/Plozz/issues/352",
       "activity_signal_score": 2.2,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
@@ -662,8 +810,8 @@
       "recommendation": "skip",
       "problem_evidence": {
         "signals": {
-          "impact": [
-            "blocked"
+          "symptom": [
+            "fails"
           ]
         },
         "evidence_categories": 1,
@@ -676,34 +824,38 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 1070,
-        "author": "edaubert42"
+        "body_chars": 893,
+        "author": "mossline"
       },
       "cluster_id": null
     },
     {
-      "title": "[Bug] When a borrower cancels an approved loan, the dates stay blocked for everyone else",
-      "url": "https://github.com/keithfykai/blockshare/issues/5",
-      "activity_signal_score": 0.0,
+      "title": "Batch operation with an empty $in filter list matches every process instance (batch delete removes all completed instanc",
+      "url": "https://github.com/camunda/camunda/issues/70111",
+      "activity_signal_score": 3.7,
       "gap_score": 4.0,
       "feasibility_score": 5.5,
       "impact_score": 4.5,
       "total": 4.65,
       "reasons": [
-        "Low public activity (context only; not evidence of demand)",
+        "Public activity context only: 9 comments (excluded from opportunity score)",
         "Updated within 0 days"
       ],
       "recommendation": "skip",
       "problem_evidence": {
         "signals": {
-          "impact": [
-            "blocked"
+          "symptom": [
+            "error",
+            "failed"
+          ],
+          "workaround": [
+            "workaround"
           ],
           "request": [
             "request"
           ]
         },
-        "evidence_categories": 2,
+        "evidence_categories": 3,
         "has_negative_context": false,
         "needs_human_validation": true,
         "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
@@ -713,86 +865,8 @@
         "checked": true,
         "status": "verified",
         "is_open": true,
-        "body_chars": 1306,
-        "author": "Jeraldchen"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "Unit Test Mode: Unit Check — per-Test-Item feedback + Passing Run scoring",
-      "url": "https://github.com/khthana/grader/issues/168",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "can't",
-            "crash",
-            "error",
-            "fail",
-            "failed",
-            "fails",
-            "failure"
-          ],
-          "impact": [
-            "production"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 13360,
-        "author": "khthana"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "The wizard escapes quotes in what it writes into attributes",
-      "url": "https://github.com/vtggit/AIDW/issues/872",
-      "activity_signal_score": 3.3,
-      "gap_score": 4.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.65,
-      "reasons": [
-        "Public activity context only: 7 comments (excluded from opportunity score)",
-        "Updated within 0 days",
-        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "error"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 7556,
-        "author": "vtggit"
+        "body_chars": 6402,
+        "author": "Szik"
       },
       "cluster_id": null
     },
@@ -943,48 +1017,6 @@
         "is_open": null
       },
       "cluster_id": null
-    },
-    {
-      "title": "Audit B245: Python shlex, fnmatch, glob-free pathlib.PurePath operations, os.path in the runtime vs CPython 3.14.10",
-      "url": "https://github.com/sagemathinc/sagebrush/issues/3015",
-      "activity_signal_score": 0.0,
-      "gap_score": 4.0,
-      "feasibility_score": 2.5,
-      "impact_score": 4.5,
-      "total": 3.6,
-      "reasons": [
-        "Low public activity (context only; not evidence of demand)",
-        "Scope looks like a large system change",
-        "Updated within 0 days",
-        "Text contains possible resolution or duplicate context; exclude pending manual review"
-      ],
-      "recommendation": "skip",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "cannot",
-            "error",
-            "fail",
-            "failure"
-          ],
-          "impact": [
-            "blocked"
-          ]
-        },
-        "evidence_categories": 2,
-        "has_negative_context": true,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 5645,
-        "author": "wstein-agents"
-      },
-      "cluster_id": null
     }
   ],
   "assumptions": [
@@ -993,5 +1025,5 @@
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "a7e8ecc6fd45cbd8d5a19e958848fd4e211621181fbf48f49385d35796e353fe"
+  "event_hash": "2af900a1707923c5329cae8dff40e1a7f23a5108a881a8beab9d745d68ecd41a"
 }
