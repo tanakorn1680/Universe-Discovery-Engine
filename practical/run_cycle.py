@@ -55,6 +55,23 @@ def append_event(payload: dict[str, Any]) -> str:
     return digest
 
 
+def apply_evidence_policy(item: dict[str, Any], evidence: dict[str, Any]) -> dict[str, Any]:
+    """Fail closed when textual evidence is too weak or suggests resolution."""
+    result = dict(item)
+    result["reasons"] = list(item.get("reasons") or [])
+    count = int(evidence.get("evidence_categories", 0))
+    if evidence.get("has_negative_context"):
+        result["recommendation"] = "skip"
+        result["reasons"].append("Text contains possible resolution or duplicate context; exclude pending manual review")
+    elif count < 2:
+        result["recommendation"] = "skip"
+        result["reasons"].append("Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage")
+    elif result.get("recommendation") == "pursue" and count < 3:
+        result["recommendation"] = "watch"
+        result["reasons"].append("Problem evidence is incomplete; human validation required")
+    return result
+
+
 def markdown_report(payload: dict[str, Any]) -> str:
     rows = [
         "# Practical Discovery — Latest Cycle", "",
@@ -172,16 +189,7 @@ def main() -> None:
         item["source"] = source_by_url.get(item.get("url"), "unknown")
         item["verification"] = verification
         item["cluster_id"] = cluster_by_url.get(item.get("url"))
-        evidence_count = evidence.get("evidence_categories", 0)
-        if evidence.get("has_negative_context"):
-            item["recommendation"] = "skip"
-            item["reasons"].append("Text contains possible resolution or duplicate context; exclude pending manual review")
-        elif evidence_count < 2:
-            item["recommendation"] = "skip"
-            item["reasons"].append("Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage")
-        elif item["recommendation"] == "pursue" and evidence_count < 3:
-            item["recommendation"] = "watch"
-            item["reasons"].append("Problem evidence is incomplete; human validation required")
+        item = apply_evidence_policy(item, evidence)
         if verification.get("checked") and not verification.get("is_open"):
             item["recommendation"] = "skip"
             item["reasons"].append("Fresh verification: issue is closed or is a pull request")
