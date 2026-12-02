@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_run_timestamp": "2026-12-02T08:04:33.804903+00:00",
+  "source_run_timestamp": "2026-12-02T08:08:09.322198+00:00",
   "candidate_count": 26,
   "review_queue_count": 3,
   "excluded_counts": {
@@ -11,16 +11,19 @@
   },
   "review_queue": [
     {
-      "title": "[Bug] pyneat aborts with \"terminate called without an active exception\" when Python exits while a thread is inside a pyn",
-      "url": "https://github.com/sima-neat/core/issues/1652",
+      "title": "Content tools write blocks in the wrong culture on a single-language page",
+      "url": "https://github.com/umbraco/Umbraco.AI/issues/825",
       "source": "github",
       "recommendation": "watch",
-      "evidence_categories": 4,
-      "feasibility_score": 5.5,
-      "impact_score": 6.0,
+      "evidence_categories": 2,
+      "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+      "independent_confirmation_status": "not_assessed",
+      "market_validation_status": "unverified",
+      "feasibility_score": 8.0,
+      "impact_score": 7.0,
       "gap_score": 4.0,
-      "original_triage_score": 5.03,
-      "review_priority_score": 4.78,
+      "original_triage_score": 6.15,
+      "review_priority_score": 4.7,
       "review_status": "human_review_required",
       "required_next_steps": [
         "Read the full source discussion and reproduce the problem independently.",
@@ -34,11 +37,14 @@
       "market_validated": false
     },
     {
-      "title": "XDRIVE: when the client disappears mid-download, the server uploads the rest of the response and keeps the session for m",
-      "url": "https://github.com/XTLS/Xray-core/issues/7208",
+      "title": "get_transcript reports a rate-limited or failed redacted-audio lookup as an expired link, with no next step",
+      "url": "https://github.com/AssemblyAI/assemblyai-mcp/issues/104",
       "source": "github",
       "recommendation": "watch",
       "evidence_categories": 2,
+      "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+      "independent_confirmation_status": "not_assessed",
+      "market_validation_status": "unverified",
       "feasibility_score": 8.0,
       "impact_score": 5.5,
       "gap_score": 4.0,
@@ -57,11 +63,14 @@
       "market_validated": false
     },
     {
-      "title": "[Bug]: 组网访问时支持 endpoint refresh 的客户端串流 10 秒超时（Initial Ping Timeout），不支持该协议的客户端正常",
-      "url": "https://github.com/AlkaidLab/foundation-sunshine/issues/1587",
+      "title": "Flaky: website test-order guard takes any // within three lines as the reason for shuffle: false",
+      "url": "https://github.com/kirodotdev/KiroCrew/issues/45517",
       "source": "github",
       "recommendation": "watch",
       "evidence_categories": 2,
+      "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+      "independent_confirmation_status": "not_assessed",
+      "market_validation_status": "unverified",
       "feasibility_score": 5.5,
       "impact_score": 6.0,
       "gap_score": 4.0,
@@ -83,5 +92,7 @@
   "human_approval_required": true,
   "build_approval_granted": false,
   "market_validation_claim_allowed": false,
-  "score_note": "Review priority is a deterministic sorting aid based on textual evidence coverage and heuristic dimensions. It is not demand, confidence, revenue, or product-readiness evidence."
+  "score_note": "Review priority is a deterministic sorting aid based on textual evidence coverage and heuristic dimensions. Evidence categories come from one source record and are not independent confirmations. The score is not demand, confidence, revenue, or product-readiness evidence.",
+  "independent_confirmation_status": "not_assessed",
+  "market_validation_status": "unverified"
 }
