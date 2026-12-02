@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T07:06:07.784506+00:00",
+  "timestamp": "2026-12-02T07:07:44.002541+00:00",
   "query": "is:issue is:open label:\"help wanted\"",
   "raw_count": 30,
   "filtered_count": 30,
@@ -85,6 +85,103 @@
       "cluster_id": null
     },
     {
+      "title": "A blank span name gives an invalid span that ignores the parent",
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/issues/1645",
+      "activity_signal_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1563,
+        "author": "fractalwrench"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Curation of downstream projects, adding optional dependencies on passagemath distributions",
+      "url": "https://github.com/passagemath/passagemath/issues/248",
+      "activity_signal_score": 6.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Engagement 42 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 15634,
+        "author": "mkoeppe"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Build minified Android smoke test app in CI",
+      "url": "https://github.com/open-telemetry/opentelemetry-kotlin/issues/1522",
+      "activity_signal_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 688,
+        "author": "fractalwrench"
+      },
+      "cluster_id": null
+    },
+    {
       "title": "test integrity: completion should depend on tests surviving",
       "url": "https://github.com/PranavMishra28/kryn/issues/269",
       "activity_signal_score": 1.1,
@@ -121,37 +218,6 @@
       "cluster_id": null
     },
     {
-      "title": "Printer not detected",
-      "url": "https://github.com/projectbluefin/hplip-printer-app/issues/228",
-      "activity_signal_score": 5.2,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
-      "reasons": [
-        "Engagement 25 comments (log-scaled, not linear)",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 700,
-        "author": "jfmongrain"
-      },
-      "cluster_id": null
-    },
-    {
       "title": "Unpolished Writings",
       "url": "https://github.com/abdullahreed4/Islamic-Information-Science/issues/1",
       "activity_signal_score": 0.0,
@@ -179,72 +245,6 @@
         "is_open": true,
         "body_chars": 989,
         "author": "abdullahreed4"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "app record --float-tolerance takes 0.5 without --allow-large-tolerance",
-      "url": "https://github.com/erkamyaman/rust-anything/issues/1203",
-      "activity_signal_score": 1.1,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {
-          "symptom": [
-            "fails"
-          ]
-        },
-        "evidence_categories": 1,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 2745,
-        "author": "erkamyaman"
-      },
-      "cluster_id": null
-    },
-    {
-      "title": "implement consciousness",
-      "url": "https://github.com/sPyOpenSource/applications/issues/30",
-      "activity_signal_score": 0.0,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.45,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch",
-      "problem_evidence": {
-        "signals": {},
-        "evidence_categories": 0,
-        "has_negative_context": false,
-        "needs_human_validation": true,
-        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
-      },
-      "source": "github",
-      "verification": {
-        "checked": true,
-        "status": "verified",
-        "is_open": true,
-        "body_chars": 314,
-        "author": "sPyOpenSource"
       },
       "cluster_id": null
     },
@@ -1096,5 +1096,5 @@
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "4d7a1bfcfcb951018f8f1ad7722808518ea77e34cc78be71791940f5ade61e9b"
+  "event_hash": "352b2800c8ffb04612e49d7164bc2ead549a7e65408b65fdef3bf44352e21ed9"
 }
