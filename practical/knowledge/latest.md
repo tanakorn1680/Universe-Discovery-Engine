@@ -1,16 +1,16 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T08:52:22.111076+00:00
+- Run: 2026-12-02T08:54:26.594083+00:00
 - Query: `is:issue is:open (bug OR broken OR error OR "feature request")`
 - Raw issues: 30
-- Passed initial filters: 28
-- Passed content-quality filters: 23
-- Verified open: 23
+- Passed initial filters: 30
+- Passed content-quality filters: 21
+- Verified open: 21
 - GitHub verification unavailable: 0
 - Hacker News public discussions (not verified issues): 4
-- GitHub candidates after quality filters: 23
+- GitHub candidates after quality filters: 21
 - Hacker News Ask HN candidates: 4
-- Evaluated across sources: 27
+- Evaluated across sources: 25
 - Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 2/5 | 5.78 | [Night bot status](https://github.com/Jlore-Studios/JackiOh/issues/148) | — | Public activity context only: 22 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days |
-| skip | github | open | 1/5 | 5.78 | [[P3] Text size picker: test and clipping nits](https://github.com/beatzball/caribou/issues/342) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 1/5 | 5.25 | [Correctness nits: missing docs directory passes, last line unread, comma-separated repositories dropped (docs checks, se](https://github.com/KevinDeBenedetti/github-workflows/issues/223) | — | Low public activity (context only; not evidence of demand); Title describes a missing capability; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| watch | github | open | 2/5 | 5.03 | [No CI workflow runs kubeconform on pull requests](https://github.com/shikanime-labs/manifests/issues/3579) | — | Public activity context only: 5 comments (excluded from opportunity score); Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | github | open | 0/5 | 5.03 | [[Gantt] ScrollButtons misaligned with task rows after animated expand/collapse of a parent task](https://github.com/bryntum/bryntum/issues/14310) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 1/5 | 5.03 | [[Bug]: Can´t play any song from my library](https://github.com/nenadjokic/navibeat-linux/issues/45) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 3/5 | 4.65 | [[ci-scan] Test failure: System.Text.RegularExpressions.Tests.RegexCompileToAssemblyTests.CompileToAssembly_SimpleTest](https://github.com/dotnet/runtime/issues/135574) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Python: Error in source rendering of instance methods](https://github.com/elan-language/LanguageAndIDE/issues/3658) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [CI failure: AttributeReadingPerformanceTests: Scaling ratio exceeded](https://github.com/dotnet/runtime/issues/135489) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Polish journey B: a guest joins the recording room (covers, lobby, room)](https://github.com/calebn/sharecut-studio/issues/3834) | — | Public activity context only: 32 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
-| skip | github | open | 3/5 | 4.65 | [[ci-scan] Test failure: NetworkStreamTest.ZeroByteRead_BlocksUntilDataAvailableOrNops](https://github.com/dotnet/runtime/issues/135487) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Test tracing/eventpipe/reverseouter/reverseouter/reverseouter.cmd failed due to timed out](https://github.com/dotnet/runtime/issues/135406) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [promote_hub_release crashes on HTTPException during slot switch and leaks .next temp file on copy failure](https://github.com/nwverse/persona/issues/20747) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [galaxy-sync alerts](https://github.com/alai-sh/galaxy-sync/issues/1) | — | Public activity context only: 27 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [Dashboard panels and charts](https://github.com/sandeepkumar-prime/infosec-dashboard-angular-svelte/issues/28) | — | Public activity context only: 11 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| watch | github | open | 4/5 | 5.78 | [macOS client: DNS dead after wake from long sleep; Restart SIGTERMs mDNSResponder, which never exits (reboot required)](https://github.com/microsoft/GlobalSecureAccess/issues/63) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days |
+| watch | github | open | 2/5 | 5.25 | [Microsoft.Extensions.FileProviders.Physical.Tests.PhysicalFilesWatcherTests.WildcardToken_DoesNotThrow_WhenRootIsMissing](https://github.com/dotnet/runtime/issues/137743) | — | Low public activity (context only; not evidence of demand); Title describes a missing capability; Updated within 0 days |
+| skip | github | open | 1/5 | 5.03 | [`nouter-sor environment status` sin `--json` imprime JSON en lugar de texto](https://github.com/Nouter-ai/feedback/issues/73) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| watch | github | open | 2/5 | 5.03 | [[Known Build Error] PersistentStorageTelemetryE2ETests.ItPersistsTraceTelemetryToTheStorageDirectory fails: trace teleme](https://github.com/dotnet/sdk/issues/57169) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | github | open | 1/5 | 5.03 | [`nouter-sor whoami` pone la fecha de las 24 h como vencimiento de la sesión de 7 días](https://github.com/Nouter-ai/feedback/issues/72) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [Test failure: System.Diagnostics.Tests.ProcessTests.Kill_EntireProcessTree_True_EntireTreeTerminated](https://github.com/dotnet/runtime/issues/137794) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [RESOL Dashboard: one capability-driven application with Settings and Engineering](https://github.com/npinguin/hass-Deltasol-KM2/issues/19) | — | Public activity context only: 37 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| skip | github | open | 1/5 | 4.65 | [feat(serve): list first-turn `create_sub_session` launches in the composer chip](https://github.com/QwenLM/qwen-code/issues/18943) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 0/5 | 4.65 | [fix: show dates, page numbers and document statistics from fields as [DATE], [PAGE], … in prose, so a save without edits](https://github.com/omertekin2002/Pilcrow/issues/96) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| skip | github | open | 0/5 | 4.65 | [Loom lane status](https://github.com/quadseven/loom/issues/74) | — | Public activity context only: 62 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [Splash w/ GGUF model doesn't load mmproj: loads as text-only](https://github.com/jundot/omlx/issues/5827) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| skip | github | open | 2/5 | 4.65 | [[ci-scan] Test failure: System.Transactions.Tests.OleTxTests (OleTxFixture constructor fails with 0x8004D00E)](https://github.com/dotnet/runtime/issues/137714) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [XPIDER Local Business Data Crawler Pro — Independent Development & UAT Workspace](https://github.com/goodkie/v-show/issues/24) | — | Public activity context only: 7 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| skip | github | open | 2/5 | 4.65 | [Project roadmap: start here and follow the next feature](https://github.com/ForhanShahriarFahim/cse-academic-operations-hub/issues/16) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [Reviewer Triage Board](https://github.com/valkey-io/valkey-search/issues/1346) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
 
 ## Similar-problem groups — human review required
 

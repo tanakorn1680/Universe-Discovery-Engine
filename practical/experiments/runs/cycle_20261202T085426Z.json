@@ -1,0 +1,950 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T08:54:26.594083+00:00",
+  "query": "is:issue is:open (bug OR broken OR error OR \"feature request\")",
+  "raw_count": 30,
+  "filtered_count": 30,
+  "quality_filtered_count": 21,
+  "github_quality_filtered_count": 21,
+  "hacker_news_count": 4,
+  "hacker_news_status": "ok",
+  "hacker_news_error": null,
+  "source_counts": {
+    "github": 21,
+    "hacker_news": 4
+  },
+  "verified_open_count": 21,
+  "github_verification_unavailable_count": 0,
+  "verification_unavailable_count": 0,
+  "problem_clusters": [],
+  "problem_cluster_count": 0,
+  "evaluations": [
+    {
+      "title": "macOS client: DNS dead after wake from long sleep; Restart SIGTERMs mDNSResponder, which never exits (reboot required)",
+      "url": "https://github.com/microsoft/GlobalSecureAccess/issues/63",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.78,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't",
+            "fail"
+          ],
+          "workaround": [
+            "workaround"
+          ],
+          "frequency": [
+            "always"
+          ],
+          "impact": [
+            "blocked"
+          ]
+        },
+        "evidence_categories": 4,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 5432,
+        "author": "glharper"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Microsoft.Extensions.FileProviders.Physical.Tests.PhysicalFilesWatcherTests.WildcardToken_DoesNotThrow_WhenRootIsMissing",
+      "url": "https://github.com/dotnet/runtime/issues/137743",
+      "activity_signal_score": 1.1,
+      "gap_score": 5.5,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.25,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Title describes a missing capability",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "failure"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 39277,
+        "author": "AndyAyersMS"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "`nouter-sor environment status` sin `--json` imprime JSON en lugar de texto",
+      "url": "https://github.com/Nouter-ai/feedback/issues/73",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.03,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1831,
+        "author": "frannouter"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Known Build Error] PersistentStorageTelemetryE2ETests.ItPersistsTraceTelemetryToTheStorageDirectory fails: trace teleme",
+      "url": "https://github.com/dotnet/sdk/issues/57169",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.03,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "fails"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 6029,
+        "author": "akoeplinger"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "`nouter-sor whoami` pone la fecha de las 24 h como vencimiento de la sesión de 7 días",
+      "url": "https://github.com/Nouter-ai/feedback/issues/72",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.03,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1774,
+        "author": "frannouter"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Test failure: System.Diagnostics.Tests.ProcessTests.Kill_EntireProcessTree_True_EntireTreeTerminated",
+      "url": "https://github.com/dotnet/runtime/issues/137794",
+      "activity_signal_score": 2.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "fail",
+            "failure"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 3156,
+        "author": "VincentBu"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "RESOL Dashboard: one capability-driven application with Settings and Engineering",
+      "url": "https://github.com/npinguin/hass-Deltasol-KM2/issues/19",
+      "activity_signal_score": 5.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 37 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "fail",
+            "failed",
+            "failure"
+          ],
+          "workaround": [
+            "manually"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 73018,
+        "author": "npinguin"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "feat(serve): list first-turn `create_sub_session` launches in the composer chip",
+      "url": "https://github.com/QwenLM/qwen-code/issues/18943",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "blocked"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 5241,
+        "author": "qqqys"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "fix: show dates, page numbers and document statistics from fields as [DATE], [PAGE], … in prose, so a save without edits",
+      "url": "https://github.com/omertekin2002/Pilcrow/issues/96",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 6392,
+        "author": "omertekin2002"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Loom lane status",
+      "url": "https://github.com/quadseven/loom/issues/74",
+      "activity_signal_score": 6.6,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 62 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 415,
+        "author": "quadseven"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Splash w/ GGUF model doesn't load mmproj: loads as text-only",
+      "url": "https://github.com/jundot/omlx/issues/5827",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ],
+          "workaround": [
+            "workaround"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2991,
+        "author": "twilsonco"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[ci-scan] Test failure: System.Transactions.Tests.OleTxTests (OleTxFixture constructor fails with 0x8004D00E)",
+      "url": "https://github.com/dotnet/runtime/issues/137714",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "fail",
+            "fails",
+            "failure"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 4469,
+        "author": "lewing"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "XPIDER Local Business Data Crawler Pro — Independent Development & UAT Workspace",
+      "url": "https://github.com/goodkie/v-show/issues/24",
+      "activity_signal_score": 3.3,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 7 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2849,
+        "author": "goodkie"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Project roadmap: start here and follow the next feature",
+      "url": "https://github.com/ForhanShahriarFahim/cse-academic-operations-hub/issues/16",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "blocked"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 6535,
+        "author": "ForhanShahriarFahim"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Reviewer Triage Board",
+      "url": "https://github.com/valkey-io/valkey-search/issues/1346",
+      "activity_signal_score": 2.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "blocked"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 49892,
+        "author": "Aksha1812"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Feature Request: Customizable real-time connection statistics overlay for each guest",
+      "url": "https://github.com/Crypto90/ControlTogether/issues/12",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1257,
+        "author": "LoneWolf1987"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Suggestion] Some small amount of things of bugfixes and suggestion",
+      "url": "https://github.com/shahrukhmaniyar/Arcadune/issues/7",
+      "activity_signal_score": 2.6,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "please add"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2197,
+        "author": "noroshia"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Request] Online Cloud Integration with Multi-User Collaboration",
+      "url": "https://github.com/storytold/wordcraft/issues/3571",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "feature request",
+            "request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2122,
+        "author": "T461c"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Assert failure in Regressions/coreclr/GitHub_135530/test135530/test135530.cmd",
+      "url": "https://github.com/dotnet/runtime/issues/137704",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "failed",
+            "failure"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 5719,
+        "author": "VincentBu"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "DAGDOUQA MALL - AI Development Coordination",
+      "url": "https://github.com/mohammaddag12121-webi/Dagdouqa-Development/issues/1",
+      "activity_signal_score": 5.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 36 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "impact": [
+            "production"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 527,
+        "author": "mohammaddag12121-webi"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: How do you maintain depth of understanding and velocity when using AI?",
+      "url": "https://news.ycombinator.com/item?id=49901420",
+      "activity_signal_score": 4.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 12 comments (excluded from opportunity score)",
+        "Updated within 24 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "always",
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: My Apple ID is locked for a week, Apple is a single point of failure",
+      "url": "https://news.ycombinator.com/item?id=49976972",
+      "activity_signal_score": 3.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 6 comments (excluded from opportunity score)",
+        "Updated within 53 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failure"
+          ],
+          "workaround": [
+            "workaround"
+          ],
+          "frequency": [
+            "daily"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: Windows Signing for FOSS Projects",
+      "url": "https://news.ycombinator.com/item?id=50223730",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 38 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failed"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "slower"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: How would you harden AI changes to a 1M-line legacy SaaS before review?",
+      "url": "https://news.ycombinator.com/item?id=49045271",
+      "activity_signal_score": 4.5,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Public activity context only: 16 comments (excluded from opportunity score)"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "incorrect"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "production"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "supervision：失敗のイベントの cause がいつも RuntimeException で、投げた値そのものを持たない（原典は投げた例外を publish する）",
+      "url": "https://github.com/j5ik2o/fraktor-ng-rs/issues/401",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 2.5,
+      "impact_score": 6.0,
+      "total": 3.98,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Scope looks like a large system change",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 925,
+        "author": "j5ik2o"
+      },
+      "cluster_id": null
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Similarity clusters are not proof of independent corroboration.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "a222842dd44c6f6e7103a42f0fbea6c542406eaaecbc8694eca44466e27f3120"
+}

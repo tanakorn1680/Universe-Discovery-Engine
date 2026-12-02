@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "timestamp": "2026-12-02T08:52:24.670062+00:00",
+  "schema": 2,
+  "timestamp": "2026-12-02T08:54:29.142795+00:00",
   "source": "Hacker News public stories via Algolia Search API",
   "queries": [
     "what do you pay for",
@@ -10,7 +10,7 @@
     "recommend a SaaS tool"
   ],
   "records_scanned": 150,
-  "signal_count": 27,
+  "signal_count": 22,
   "signals": [
     {
       "title": "Ask HN: Which TV do you recommend for privacy?",
@@ -106,23 +106,6 @@
       "source": "hacker_news_story",
       "source_id": "50686116",
       "created_at": "2026-11-29T08:45:47Z",
-      "signal_types": [
-        "explicit_payment_language",
-        "purchase_or_vendor_search"
-      ],
-      "signal_strength": "lead_only",
-      "lead_type": "possible_buyer_or_market_discussion",
-      "willingness_to_pay_proven": false,
-      "independent_buyer_confirmation": "not_assessed",
-      "human_review_required": true
-    },
-    {
-      "title": "Notion Mail Alternative",
-      "excerpt": "For those looking for a Notion Mail alternative, there seems to be one that I just recently found.\nI was using Notion mail just few months before they announced their shut down. I was trying to use it for my small business because a lot of the leads came through email so there was a lot of workflows that hinged on email. When they shutdown, I thought to look for an AI assitant instead like an openclaw but something out of the box and all in one that I didnt want to spend my life setting up and tinkering with all the time. What I found was not only an AI assisted workspace but the very thing I was expecting Notion Mail to be, especially linking or Stitching as they call it so that an email can be linked to a contact, file, calendar, task, note, spreadsheet, board, form, etc... it has been a game changer in how I manage information and espcially contacts. For those of you with email workflows wanting a better email experience that Notion mail should have been, you may want to check them out.<p>https:&#x2F;&#x2F;stitch.ai",
-      "url": "https://news.ycombinator.com/item?id=50590756",
-      "source": "hacker_news_story",
-      "source_id": "50590756",
-      "created_at": "2026-11-21T16:23:41Z",
       "signal_types": [
         "explicit_payment_language",
         "purchase_or_vendor_search"
@@ -270,23 +253,6 @@
       "human_review_required": true
     },
     {
-      "title": "Ask HN: Do Bexio users struggle with time tracking integration?",
-      "excerpt": "I&#x27;m exploring building a tool for Swiss SMBs&#x2F;freelancers.<p>The problem I&#x27;ve identified: Many use Bexio (popular Swiss accounting \nsoftware) plus separate time tracking tools (Toggl, Clockify, etc.). \nEvery month they manually export hours and create invoices in Bexio. \nTakes 3-5 hours per month.<p>Solution idea: Simple integration that auto-generates Bexio invoices \nfrom tracked time. One click instead of hours of work.<p>Questions for the HN community:\n1. Anyone here use Bexio? Is this actually a pain point?\n2. For those who&#x27;ve built integrations: What am I underestimating?\n3. Fair pricing for Swiss market? (CHF 29&#x2F;month = ~$32)<p>Not selling anything yet - just validating if this is worth building.<p>Landing page (feedback welcome): https:&#x2F;&#x2F;deft-brioche-4a15da.netlify.app&#x2F;",
-      "url": "https://news.ycombinator.com/item?id=45608129",
-      "source": "hacker_news_story",
-      "source_id": "45608129",
-      "created_at": "2025-10-16T17:25:37Z",
-      "signal_types": [
-        "explicit_payment_language",
-        "alternative_seeking"
-      ],
-      "signal_strength": "lead_only",
-      "lead_type": "possible_buyer_or_market_discussion",
-      "willingness_to_pay_proven": false,
-      "independent_buyer_confirmation": "not_assessed",
-      "human_review_required": true
-    },
-    {
       "title": "Multi-Agent AI for Indian Lawyers. Is this solving a real pain point?",
       "excerpt": "Hey HN,<p>I&#x27;m a software developer in India exploring a legal tech startup idea called LawSetu. The Indian legal system is overwhelmed—50M+ pending cases, a 3M lawyer shortage, and skyrocketing AI adoption (79% of pros now use it, up from 19% last year). Law firms and solo practitioners waste hours on research, case management, and drafting, often juggling fragmented tools.<p>LawSetu is an AI platform inspired by the Chatlaw paper (arXiv:2306.16092), using a multi-agent system to help lawyers manage cases. Key features:<p>Persistent Case Chats: Each case is a dedicated &quot;chat file&quot; with its own memory—short-term convo history + long-term facts&#x2F;docs stored in PostgreSQL&#x2F;Qdrant.<p>Agent Workflow: Central orchestrator coordinates agents like LegalAssistant (builds knowledge graphs), LegalResearcher (RAG-based vector DB searches), SeniorLawyer (reasoning&#x2F;analysis), and LegalEditor (drafts reports).<p>Tech Stack: Python&#x2F;FastAPI backend, Qdrant for vector search, focused on Indian law (e.g., IPC, CrPC, case precedents).<p>MVP Focus: Starting with intake + intelligent search to prove value for mid-size firms.<p>Target users: Lawyers in India handling corp",
       "url": "https://news.ycombinator.com/item?id=45042509",
@@ -304,23 +270,6 @@
       "human_review_required": true
     },
     {
-      "title": "Launch HN: Skope (YC S25) – Outcome-based pricing for software products",
-      "excerpt": "Hi HN, we’re Ben and Connor, the co-founders of Skope (<a href=\"https:&#x2F;&#x2F;www.useskope.com&#x2F;\">https:&#x2F;&#x2F;www.useskope.com&#x2F;</a>), a billing system that supports outcome-based pricing for software—that is, which charges your customers only when your software actually works. We’re an alternative to Stripe Billing, Orb, and Metronome that natively supports this pricing model, because we believe it’s especially needed for the AI products which are flooding the market and that will continue to be built in the future.<p>Here’s a demo video: <a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ORxhACQbu64\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ORxhACQbu64</a><p>Prior to working on Skope, we built AI agents that fundraised for nonprofits. We weren’t able to find our stride within the nonprofit world, one reason being that there was no incentive for a nonprofit (with an already small budget) to take on the risk of buying expensive software claiming to replace humans at a high upfront cost, without proving its value first.<p>Instead, they should’ve been able to pay every time our product really worked (in this case by securing a donation or b",
-      "url": "https://news.ycombinator.com/item?id=44973758",
-      "source": "hacker_news_story",
-      "source_id": "44973758",
-      "created_at": "2025-08-21T15:09:38Z",
-      "signal_types": [
-        "explicit_payment_language",
-        "alternative_seeking"
-      ],
-      "signal_strength": "lead_only",
-      "lead_type": "possible_buyer_or_market_discussion",
-      "willingness_to_pay_proven": false,
-      "independent_buyer_confirmation": "not_assessed",
-      "human_review_required": true
-    },
-    {
       "title": "Should we expect S3 to lower prices?",
       "excerpt": "S3 last lowered its price 8 years ago. Since then, HDD cost have lowered by *at least* 60%.[1]<p>That’s an annual decrease of 13%. Imagine your S3 bill went down by that amount every year.<p>Here is a brief history of S3 storage cost, in us-east-2:<p>- 2010: $150&#x2F;TB<p>- 2011: $125&#x2F;TB<p>- 2012: $110&#x2F;TB<p>- 2014: $31&#x2F;TB<p>- 2016: $23&#x2F;TB<p>- Today: the same<p>Soon enough it’ll be a decade of fixed pricing.<p># Some Rebuttals<p>### This isn&#x27;t an Apples to Apples Comparison<p>That&#x27;s right - it&#x27;s not.<p>S3 doesn’t just buy 1 TB of hard disk and sell it to you. It stores a few copies of the data (Erasure Coding) and keeps extra, free storage capacity.<p>So you would expect to pay at least a few times the cost of an HDD, since 1 TB stored in S3 probably takes up 3+ TB of underlying disk capacity.<p>Nevertheless - three TBs costs around $33 in hardware costs and last for 10 years. One TB in S3 for 10 years is equal to $2.82k - that&#x27;s around 86x above.<p>### The Software is Worth The Cost<p>The sense I got from people arguing this to me is that the software is priceless.<p>It&#x27;s true - there is a premium to be paid on the fact that S3 is infin",
       "url": "https://news.ycombinator.com/item?id=42858325",
@@ -330,40 +279,6 @@
       "signal_types": [
         "explicit_payment_language",
         "purchase_or_vendor_search"
-      ],
-      "signal_strength": "lead_only",
-      "lead_type": "possible_buyer_or_market_discussion",
-      "willingness_to_pay_proven": false,
-      "independent_buyer_confirmation": "not_assessed",
-      "human_review_required": true
-    },
-    {
-      "title": "How to Validate a SaaS Idea Efficiently",
-      "excerpt": "Hello everyone, I am Sas. So far, I’ve launched four SaaS products this year two failed, one made money, and the other one is postponed. One of the most important things I’ve learned in my journey as a software founder is to always validate your ideas before you start building. I cannot stress how important this is, and I really, really wish I had done this with my previous startups, where I spent months building only to discover nobody actually wanted to use my app.\nIt’s genuinely depressing to give your 100% into something and get no appreciation, so here are my methods to validate your SaaS idea before you start building:\n1. Research for Market Demand\nGo on socials where your target audience is hanging out and talk to them as a genuine person not a founder, but as a friend who cares. Ask them:\nHOW they do XYZ\nWHY they do XYZ\nWhat are their motivations for doing XYZ\nWhat are their pain points? (This is crucial!)\nThe pain points they mention offhand are often what keeps them awake at night these are their most important issues. These are the problems you should be building solutions for (this is your GOLD). If they don’t mention the problem you’re willing to solve, that’s fine, ju",
-      "url": "https://news.ycombinator.com/item?id=42247538",
-      "source": "hacker_news_story",
-      "source_id": "42247538",
-      "created_at": "2024-11-26T17:11:11Z",
-      "signal_types": [
-        "explicit_payment_language",
-        "purchase_or_vendor_search"
-      ],
-      "signal_strength": "lead_only",
-      "lead_type": "possible_buyer_or_market_discussion",
-      "willingness_to_pay_proven": false,
-      "independent_buyer_confirmation": "not_assessed",
-      "human_review_required": true
-    },
-    {
-      "title": "Launch HN: Midship (YC S24) – Turn PDFs, docs, and images into usable data",
-      "excerpt": "Hey HN, we are Max, Kieran, and Aahel from Midship (<a href=\"https:&#x2F;&#x2F;midship.ai\">https:&#x2F;&#x2F;midship.ai</a>). Midship makes it easy to extract data from unstructured documents like pdfs and images.<p>Here’s a video showing it in action: <a href=\"https:&#x2F;&#x2F;www.loom.com&#x2F;share&#x2F;ae43b6abfcc24e5b82c87104339f2625?sid=2f2cf0fa-d671-4590-992a-da51712c69e1\" rel=\"nofollow\">https:&#x2F;&#x2F;www.loom.com&#x2F;share&#x2F;ae43b6abfcc24e5b82c87104339f2625?...</a>, and a demo playground (no signup required!) to test it out: <a href=\"https:&#x2F;&#x2F;app.midship.ai&#x2F;demo\">https:&#x2F;&#x2F;app.midship.ai&#x2F;demo</a><p>We started 5 months ago initially trying to make an AI natural language workflow builder that would be a simpler alternative to Zapier or Make.com. However, most of our users seemed to be much more interested in the basic (and not very good) document extraction feature we had. Seeing how people were spending hours a day manually extracting data from pdfs inspired us to build what has become Midship!<p>The problem is that despite all our progress in software, huge amounts of business data still lives in PDFs and images. Sure, you can OCR them, b",
-      "url": "https://news.ycombinator.com/item?id=42066500",
-      "source": "hacker_news_story",
-      "source_id": "42066500",
-      "created_at": "2024-11-06T18:05:55Z",
-      "signal_types": [
-        "explicit_payment_language",
-        "alternative_seeking"
       ],
       "signal_strength": "lead_only",
       "lead_type": "possible_buyer_or_market_discussion",
@@ -474,7 +389,7 @@
       "human_review_required": true
     }
   ],
-  "competitor_or_product_launch_count": 27,
+  "competitor_or_product_launch_count": 29,
   "competitor_or_product_launches": [
     {
       "title": "Show HN: Lightweight, self-hosted, web analytics app",
@@ -922,6 +837,40 @@
       "human_review_required": true
     },
     {
+      "title": "Launch HN: Skope (YC S25) – Outcome-based pricing for software products",
+      "excerpt": "Hi HN, we’re Ben and Connor, the co-founders of Skope (<a href=\"https:&#x2F;&#x2F;www.useskope.com&#x2F;\">https:&#x2F;&#x2F;www.useskope.com&#x2F;</a>), a billing system that supports outcome-based pricing for software—that is, which charges your customers only when your software actually works. We’re an alternative to Stripe Billing, Orb, and Metronome that natively supports this pricing model, because we believe it’s especially needed for the AI products which are flooding the market and that will continue to be built in the future.<p>Here’s a demo video: <a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ORxhACQbu64\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=ORxhACQbu64</a><p>Prior to working on Skope, we built AI agents that fundraised for nonprofits. We weren’t able to find our stride within the nonprofit world, one reason being that there was no incentive for a nonprofit (with an already small budget) to take on the risk of buying expensive software claiming to replace humans at a high upfront cost, without proving its value first.<p>Instead, they should’ve been able to pay every time our product really worked (in this case by securing a donation or b",
+      "url": "https://news.ycombinator.com/item?id=44973758",
+      "source": "hacker_news_story",
+      "source_id": "44973758",
+      "created_at": "2025-08-21T15:09:38Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "lead_type": "competitor_or_product_launch",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "Launch HN: Midship (YC S24) – Turn PDFs, docs, and images into usable data",
+      "excerpt": "Hey HN, we are Max, Kieran, and Aahel from Midship (<a href=\"https:&#x2F;&#x2F;midship.ai\">https:&#x2F;&#x2F;midship.ai</a>). Midship makes it easy to extract data from unstructured documents like pdfs and images.<p>Here’s a video showing it in action: <a href=\"https:&#x2F;&#x2F;www.loom.com&#x2F;share&#x2F;ae43b6abfcc24e5b82c87104339f2625?sid=2f2cf0fa-d671-4590-992a-da51712c69e1\" rel=\"nofollow\">https:&#x2F;&#x2F;www.loom.com&#x2F;share&#x2F;ae43b6abfcc24e5b82c87104339f2625?...</a>, and a demo playground (no signup required!) to test it out: <a href=\"https:&#x2F;&#x2F;app.midship.ai&#x2F;demo\">https:&#x2F;&#x2F;app.midship.ai&#x2F;demo</a><p>We started 5 months ago initially trying to make an AI natural language workflow builder that would be a simpler alternative to Zapier or Make.com. However, most of our users seemed to be much more interested in the basic (and not very good) document extraction feature we had. Seeing how people were spending hours a day manually extracting data from pdfs inspired us to build what has become Midship!<p>The problem is that despite all our progress in software, huge amounts of business data still lives in PDFs and images. Sure, you can OCR them, b",
+      "url": "https://news.ycombinator.com/item?id=42066500",
+      "source": "hacker_news_story",
+      "source_id": "42066500",
+      "created_at": "2024-11-06T18:05:55Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "lead_type": "competitor_or_product_launch",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
       "title": "Show HN: I reviewed 900 AI tools. Here are top picks for entrepreneurs",
       "excerpt": "As one of the co-founders at AI Feeeed, a platform for AI discovery, I&#x27;ve had the privilege (and challenge) of reviewing over 900 AI tools submitted to our directory. I&#x27;ve filtered these down to some of the top AI tools that I believe could bring value to startups and entrepreneurs. It&#x27;s worth noting that while these tools are great right out of the box, the power of AI is truly realized when these tools are used in tandem and strategically aligned with your business needs. The challenge most people face is not about the lack of AI tools available, but the difficulty in finding the right one that fits their specific needs and workflows.\nWithout further ado, here&#x27;s my top pick of AI tools you should consider looking into if you are an entrepreneur or run a startup.<p>Chatbase - Custom ChatGPT (Trained on Your Own Data) Taking a step up from traditional support bots, Chatbase combines the power of GPT and your knowledge base. The result is a ChatGPT-like chatbot that is trained on your websites and documents. You can embed the chatbot into your website via an iframe or script in the header of your website code. They also have an API you can take advantage of. We u",
       "url": "https://news.ycombinator.com/item?id=38698075",
@@ -939,7 +888,64 @@
       "human_review_required": true
     }
   ],
-  "interpretation": "Exploratory market leads only; search language is not proof of purchase, buyer identity, market size, or willingness to pay.",
+  "founder_market_validation_count": 1,
+  "founder_market_validation_posts": [
+    {
+      "title": "Ask HN: Do Bexio users struggle with time tracking integration?",
+      "excerpt": "I&#x27;m exploring building a tool for Swiss SMBs&#x2F;freelancers.<p>The problem I&#x27;ve identified: Many use Bexio (popular Swiss accounting \nsoftware) plus separate time tracking tools (Toggl, Clockify, etc.). \nEvery month they manually export hours and create invoices in Bexio. \nTakes 3-5 hours per month.<p>Solution idea: Simple integration that auto-generates Bexio invoices \nfrom tracked time. One click instead of hours of work.<p>Questions for the HN community:\n1. Anyone here use Bexio? Is this actually a pain point?\n2. For those who&#x27;ve built integrations: What am I underestimating?\n3. Fair pricing for Swiss market? (CHF 29&#x2F;month = ~$32)<p>Not selling anything yet - just validating if this is worth building.<p>Landing page (feedback welcome): https:&#x2F;&#x2F;deft-brioche-4a15da.netlify.app&#x2F;",
+      "url": "https://news.ycombinator.com/item?id=45608129",
+      "source": "hacker_news_story",
+      "source_id": "45608129",
+      "created_at": "2025-10-16T17:25:37Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "alternative_seeking"
+      ],
+      "signal_strength": "lead_only",
+      "lead_type": "founder_market_validation",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    }
+  ],
+  "promotional_or_vendor_post_count": 2,
+  "promotional_or_vendor_posts": [
+    {
+      "title": "Notion Mail Alternative",
+      "excerpt": "For those looking for a Notion Mail alternative, there seems to be one that I just recently found.\nI was using Notion mail just few months before they announced their shut down. I was trying to use it for my small business because a lot of the leads came through email so there was a lot of workflows that hinged on email. When they shutdown, I thought to look for an AI assitant instead like an openclaw but something out of the box and all in one that I didnt want to spend my life setting up and tinkering with all the time. What I found was not only an AI assisted workspace but the very thing I was expecting Notion Mail to be, especially linking or Stitching as they call it so that an email can be linked to a contact, file, calendar, task, note, spreadsheet, board, form, etc... it has been a game changer in how I manage information and espcially contacts. For those of you with email workflows wanting a better email experience that Notion mail should have been, you may want to check them out.<p>https:&#x2F;&#x2F;stitch.ai",
+      "url": "https://news.ycombinator.com/item?id=50590756",
+      "source": "hacker_news_story",
+      "source_id": "50590756",
+      "created_at": "2026-11-21T16:23:41Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "lead_type": "promotional_or_vendor_post",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    },
+    {
+      "title": "How to Validate a SaaS Idea Efficiently",
+      "excerpt": "Hello everyone, I am Sas. So far, I’ve launched four SaaS products this year two failed, one made money, and the other one is postponed. One of the most important things I’ve learned in my journey as a software founder is to always validate your ideas before you start building. I cannot stress how important this is, and I really, really wish I had done this with my previous startups, where I spent months building only to discover nobody actually wanted to use my app.\nIt’s genuinely depressing to give your 100% into something and get no appreciation, so here are my methods to validate your SaaS idea before you start building:\n1. Research for Market Demand\nGo on socials where your target audience is hanging out and talk to them as a genuine person not a founder, but as a friend who cares. Ask them:\nHOW they do XYZ\nWHY they do XYZ\nWhat are their motivations for doing XYZ\nWhat are their pain points? (This is crucial!)\nThe pain points they mention offhand are often what keeps them awake at night these are their most important issues. These are the problems you should be building solutions for (this is your GOLD). If they don’t mention the problem you’re willing to solve, that’s fine, ju",
+      "url": "https://news.ycombinator.com/item?id=42247538",
+      "source": "hacker_news_story",
+      "source_id": "42247538",
+      "created_at": "2024-11-26T17:11:11Z",
+      "signal_types": [
+        "explicit_payment_language",
+        "purchase_or_vendor_search"
+      ],
+      "signal_strength": "lead_only",
+      "lead_type": "promotional_or_vendor_post",
+      "willingness_to_pay_proven": false,
+      "independent_buyer_confirmation": "not_assessed",
+      "human_review_required": true
+    }
+  ],
+  "interpretation": "Exploratory leads only. Search language is not proof of purchase, independent buyers, market size, or willingness to pay.",
   "willingness_to_pay_proven": false,
   "human_review_required": true,
   "fetch_status": "ok",
