@@ -2,6 +2,7 @@
 """Deterministic near-duplicate grouping; groups are review aids, not corroboration."""
 from __future__ import annotations
 
+import hashlib
 import re
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
@@ -20,7 +21,6 @@ def normalize_url(value: str) -> str:
         return (value or "").strip().rstrip("/")
     host = parts.netloc.lower()
     path = parts.path.rstrip("/")
-    # Query strings identify HN stories; GitHub issue URLs have no meaningful query.
     query = parts.query if "news.ycombinator.com" in host else ""
     return urlunsplit((parts.scheme.lower(), host, path, query, ""))
 
@@ -30,14 +30,9 @@ def tokens(value: str) -> set[str]:
     return {word for word in words if len(word) > 1 and word not in STOPWORDS}
 
 
-def similarity(left: dict[str, Any], right: dict[str, Any]) -> tuple[float, float]:
-    lt = tokens(str(left.get("title") or ""))
-    rt = tokens(str(right.get("title") or ""))
-    lb = tokens(str(left.get("title") or "") + " " + str(left.get("body") or ""))
-    rb = tokens(str(right.get("title") or "") + " " + str(right.get("body") or ""))
-    title_score = len(lt & rt) / len(lt | rt) if lt and rt else 0.0
-    text_score = len(lb & rb) / len(lb | rb) if lb and rb else 0.0
-    return title_score, text_score
+def overlap(left: set[str], right: set[str]) -> tuple[int, float]:
+    shared = len(left & right)
+    return shared, shared / min(len(left), len(right)) if left and right else 0.0
 
 
 def cluster_candidates(candidates: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, str]]:
@@ -58,14 +53,23 @@ def cluster_candidates(candidates: list[dict[str, Any]]) -> tuple[list[dict[str,
 
     for i, left in enumerate(items):
         left_url = normalize_url(str(left.get("url") or ""))
+        left_title = tokens(str(left.get("title") or ""))
+        left_text = tokens(str(left.get("title") or "") + " " + str(left.get("body") or ""))
         for j in range(i + 1, len(items)):
             right = items[j]
             right_url = normalize_url(str(right.get("url") or ""))
             if left_url and left_url == right_url:
                 union(i, j)
                 continue
-            title_score, text_score = similarity(left, right)
-            if title_score >= 0.80 or (text_score >= 0.72 and min(len(tokens(str(left.get("title") or "") + " " + str(left.get("body") or ""))), len(tokens(str(right.get("title") or "") + " " + str(right.get("body") or "")))) >= 5):
+            right_title = tokens(str(right.get("title") or ""))
+            right_text = tokens(str(right.get("title") or "") + " " + str(right.get("body") or ""))
+            title_shared, title_overlap = overlap(left_title, right_title)
+            text_shared, text_overlap = overlap(left_text, right_text)
+            # Conservative candidate generation: high overlap on short titles, or
+            # substantial shared vocabulary across longer descriptions.
+            if (title_shared >= 3 and title_overlap >= 0.65) or (
+                text_shared >= 5 and text_overlap >= 0.65
+            ):
                 union(i, j)
 
     groups: dict[int, list[dict[str, Any]]] = {}
@@ -78,7 +82,6 @@ def cluster_candidates(candidates: list[dict[str, Any]]) -> tuple[list[dict[str,
         if len(members) < 2:
             continue
         identity = "|".join(sorted(normalize_url(str(x.get("url") or "")) for x in members))
-        import hashlib
         cluster_id = "pc-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:12]
         records = []
         for item in members:
