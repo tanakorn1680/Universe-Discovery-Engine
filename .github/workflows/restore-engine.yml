@@ -1,6 +1,17 @@
 name: restore-engine
+
+# Pushing this file starts the job. The job checks out the known-good
+# engine from restore-engine-v12 and commits it onto main.
+# contents: write is required; without it git push is rejected and nothing changes.
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/restore-engine.yml
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   restore:
@@ -9,20 +20,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Restore engine.py from restore-engine-v12
         run: |
           git fetch origin restore-engine-v12
           git checkout origin/restore-engine-v12 -- engine.py
-          ls -l engine.py
-          python3 -c "import ast; ast.parse(open('engine.py').read()); print('Syntax OK, size', len(open('engine.py').read()))"
+          python3 -c "import ast; src=open('engine.py',encoding='utf-8').read(); ast.parse(src); assert len(src)>10000, len(src); print('syntax ok', len(src))"
 
       - name: Commit and push
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add engine.py
-          git diff --cached --quiet && echo "No change" && exit 0
-          git commit -m "Restore full working engine.py from restore-engine-v12 (via workflow)"
+          if git diff --cached --quiet; then
+            echo "engine.py already matches; nothing to commit"
+            exit 0
+          fi
+          git commit -m "Restore full working engine.py from restore-engine-v12"
           git push
