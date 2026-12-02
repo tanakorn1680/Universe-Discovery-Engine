@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Test Practical Layer
         run: |
-          python -m py_compile practical/discover/github_issues_scan.py practical/discover/github_issue_verify.py practical/discover/hackernews_scan.py practical/evaluate/score.py practical/evaluate/problem_evidence.py practical/evaluate/problem_clusters.py practical/evaluate/market_validation.py practical/run_cycle.py
+          python -m py_compile practical/discover/github_issues_scan.py practical/discover/github_issue_verify.py practical/discover/hackernews_scan.py practical/evaluate/score.py practical/evaluate/problem_evidence.py practical/evaluate/problem_clusters.py practical/evaluate/market_validation.py practical/evaluate/market_validation_report.py practical/run_cycle.py
           python practical/discover/selftest_verify.py
           python practical/discover/selftest_github_scan.py
           python practical/discover/selftest_hackernews.py
@@ -44,6 +44,7 @@ jobs:
           python practical/evaluate/selftest_problem_clusters.py
           python practical/evaluate/selftest_cycle.py
           python practical/evaluate/selftest_market_validation.py
+          python practical/evaluate/selftest_market_validation_report.py
       - name: Discover and evaluate public issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,6 +52,7 @@ jobs:
           DISCOVERY_LIMIT: ${{ inputs.limit || '25' }}
         run: |
           python practical/run_cycle.py --query "$DISCOVERY_QUERY" --limit "$DISCOVERY_LIMIT"
+          python practical/evaluate/market_validation_report.py
       - name: Commit knowledge and event history
         run: |
           git config user.name "discovery-bot"
