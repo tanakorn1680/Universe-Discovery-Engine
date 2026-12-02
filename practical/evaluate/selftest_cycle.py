@@ -37,6 +37,15 @@ def test_hash_chain() -> None:
             MODULE.EVENTS = original
 
 
+def test_evidence_policy_fails_closed() -> None:
+    weak = MODULE.apply_evidence_policy({"recommendation": "watch", "reasons": []}, {"evidence_categories": 1, "has_negative_context": False})
+    assert weak["recommendation"] == "skip"
+    resolved = MODULE.apply_evidence_policy({"recommendation": "pursue", "reasons": []}, {"evidence_categories": 4, "has_negative_context": True})
+    assert resolved["recommendation"] == "skip"
+    partial = MODULE.apply_evidence_policy({"recommendation": "pursue", "reasons": []}, {"evidence_categories": 2, "has_negative_context": False})
+    assert partial["recommendation"] == "watch"
+
+
 def test_chain_detects_tampering() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         original = MODULE.EVENTS
@@ -56,4 +65,5 @@ def test_chain_detects_tampering() -> None:
 if __name__ == "__main__":
     test_hash_chain()
     test_chain_detects_tampering()
-    print("ok: event hash-chain append and tamper detection")
+    test_evidence_policy_fails_closed()
+    print("ok: event hash-chain, tamper detection, and evidence policy")
