@@ -3,7 +3,8 @@
 
 Public issue counts and engagement never satisfy buyer or willingness-to-pay
 requirements. This module evaluates recorded evidence; it does not collect or
-invent it.
+invent it. Independent-report counts must be accompanied by distinct HTTPS
+source references; references still require human review for actual independence.
 """
 from __future__ import annotations
 
@@ -33,6 +34,21 @@ def _as_positive_price(value: Any) -> bool:
         return False
 
 
+def _unique_valid_urls(values: Any) -> list[str]:
+    if not isinstance(values, list):
+        return []
+    unique = []
+    seen = set()
+    for value in values:
+        if not _valid_url(value):
+            continue
+        url = str(value).strip()
+        if url not in seen:
+            seen.add(url)
+            unique.append(url)
+    return unique
+
+
 def evaluate_market_validation(record: dict[str, Any]) -> dict[str, Any]:
     """Return a transparent status and missing evidence; never infer evidence."""
     if not isinstance(record, dict):
@@ -43,12 +59,12 @@ def evaluate_market_validation(record: dict[str, Any]) -> dict[str, Any]:
     alternatives = evidence.get("alternatives_reviewed")
     if not isinstance(alternatives, list):
         alternatives = []
-    source_urls = evidence.get("source_urls")
-    if not isinstance(source_urls, list):
-        source_urls = []
+    source_urls = _unique_valid_urls(evidence.get("source_urls"))
+    report_urls = _unique_valid_urls(evidence.get("independent_report_sources"))
+    report_count = _as_count(evidence.get("independent_user_reports"))
     checks = {
         "problem_reproduced": bool(evidence.get("problem_reproduction")),
-        "independent_reports": _as_count(evidence.get("independent_user_reports")) >= 2,
+        "independent_reports": report_count >= 2 and len(report_urls) >= 2,
         "measured_frequency": bool(evidence.get("frequency_measurement")),
         "measured_impact": bool(evidence.get("impact_measurement")),
         "alternatives_reviewed": len(alternatives) >= 1,
@@ -60,8 +76,6 @@ def evaluate_market_validation(record: dict[str, Any]) -> dict[str, Any]:
     }
     missing = [name for name, passed in checks.items() if not passed]
 
-    # Market validation requires an explicit buyer, price, and concrete WTP
-    # evidence in addition to evidence that the problem exists and matters.
     if all(checks.values()):
         status = "market_validation_ready_for_human_review"
     elif all(checks[k] for k in (
@@ -75,11 +89,14 @@ def evaluate_market_validation(record: dict[str, Any]) -> dict[str, Any]:
     return {
         "status": status,
         "checks": checks,
+        "independent_report_source_count": len(report_urls),
+        "human_independence_review_required": True,
         "missing": missing,
         "human_approval_required": True,
         "revenue_claim_allowed": False,
         "interpretation": (
-            "Evidence completeness only. Even a ready status is not proof of "
-            "sales, profitability, or product-market fit."
+            "Evidence completeness only. Two distinct source URLs do not prove "
+            "two independent people; identity and independence require human review. "
+            "Even a ready status is not proof of sales, profitability, or product-market fit."
         ),
     }
