@@ -34,19 +34,19 @@ def test_show_hn_is_competitor_signal_not_buyer_lead() -> None:
 
 
 def test_founder_validation_is_not_buyer_demand() -> None:
-    row = MODULE.classify({"objectID": "6", "title": "Ask HN: Do Bexio users need this integration?", "story_text": "I'm exploring building a tool. Solution idea: automate invoices. Not selling anything yet. Is this actually a pain point? Fair pricing for Swiss market?"})
+    row = MODULE.classify({"objectID": "6", "title": "Ask HN: Do Bexio users need this integration?", "story_text": "I'm exploring building a tool. Solution idea: automate invoices instead of manual exports. Not selling anything yet. Is this actually a pain point? Fair pricing for Swiss market? Looking for users to validate."})
     assert row is not None
     assert row["lead_type"] == "founder_market_validation"
-    report = MODULE.build_report({"q": [{"objectID": "6", "title": "Ask HN: Do Bexio users need this integration?", "story_text": "I'm exploring building a tool. Solution idea: automate invoices. Not selling anything yet. Is this actually a pain point? Fair pricing for Swiss market?"}]})
+    report = MODULE.build_report({"q": [{"objectID": "6", "title": "Ask HN: Do Bexio users need this integration?", "story_text": "I'm exploring building a tool. Solution idea: automate invoices instead of manual exports. Not selling anything yet. Is this actually a pain point? Fair pricing for Swiss market? Looking for users to validate."}]})
     assert report["signal_count"] == 0
     assert report["founder_market_validation_count"] == 1
 
 
 def test_promotional_post_is_not_buyer_demand() -> None:
-    row = MODULE.classify({"objectID": "7", "title": "Notion Mail Alternative", "story_text": "I was using Notion Mail for my small business. Check them out, this app is a game changer for workflows."})
+    row = MODULE.classify({"objectID": "7", "title": "Notion Mail Alternative", "story_text": "I was using a paid Notion Mail subscription for my small business. Looking for an alternative. Check them out, this app is a game changer for workflows."})
     assert row is not None
     assert row["lead_type"] == "promotional_or_vendor_post"
-    report = MODULE.build_report({"q": [{"objectID": "7", "title": "Notion Mail Alternative", "story_text": "I was using Notion Mail for my small business. Check them out, this app is a game changer for workflows."}]})
+    report = MODULE.build_report({"q": [{"objectID": "7", "title": "Notion Mail Alternative", "story_text": "I was using a paid Notion Mail subscription for my small business. Looking for an alternative. Check them out, this app is a game changer for workflows."}]})
     assert report["signal_count"] == 0
     assert report["promotional_or_vendor_post_count"] == 1
 
