@@ -1120,6 +1120,10 @@ def selftest(quick):
     worst = max((row[-1] for _, rows in r2_results.values() for row in rows), default=float("inf"))
     check("PCA R2: fast/reference agreement for 4 candidates + 2 controls at L=8,16 (|z| < 5)",
           r2_ok, f"(max |z| = {worst:.2f}; rules={list(validation_rules)})")
+    broad_candidate = {"detected": True, "sizes": (32, 64, 128),
+                       "ci": {"g_nu": (1.0, 2.5), "b_nu": (-0.1, 0.8)}}
+    check("classification: broad intervals remain inconclusive, not Ising-compatible",
+          classify_ising(broad_candidate) == "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป")
 
     # 10. controls: rules with no possible ordering must not be flagged, the majority rule must
     det = {}
