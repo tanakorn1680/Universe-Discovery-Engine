@@ -29,7 +29,7 @@ def to_candidate(hit: dict[str, Any]) -> dict[str, Any] | None:
     title = (hit.get("title") or "").strip()
     story = (hit.get("story_text") or "").strip()
     object_id = str(hit.get("objectID") or "").strip()
-    if not title or not object_id or hit.get("story_deleted") or hit.get("deleted"):
+    if not title.lower().startswith("ask hn:") or not object_id or hit.get("story_deleted") or hit.get("deleted"): 
         return None
     return {
         "title": title[:300],

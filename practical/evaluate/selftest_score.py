@@ -114,6 +114,13 @@ def main() -> None:
     check(tool_row["recommendation"] == "pursue", f"fresh tool should be pursue, got {tool_row}")
     check(mega_row["recommendation"] != "pursue", f"large runtime issue must not be pursue, got {mega_row}")
     check(tool_row["total"] > mega_row["total"], "small fresh tool should outscore the mega-thread")
+    check("activity_signal_score" in tool_row and "demand_score" not in tool_row, "activity must not be named demand")
+    low_comments = score.evaluate_candidate({"title": "CLI flag to automate CSV export", "url": "x", "comments": 0, "labels": ["help wanted"], "updated_at": fresh_tool["updated_at"]}, now=NOW)
+    huge_comments = score.evaluate_candidate({"title": "CLI flag to automate CSV export", "url": "x", "comments": 100000, "labels": ["help wanted"], "updated_at": fresh_tool["updated_at"]}, now=NOW)
+    check(low_comments.total == huge_comments.total, "comment volume must not change opportunity score")
+    low_rank = discover.score_issue({**fresh_tool, "comments": 0, "reactions": {"total_count": 0}}, NOW)
+    high_rank = discover.score_issue({**fresh_tool, "comments": 100000, "reactions": {"total_count": 99999}}, NOW)
+    check(low_rank == high_rank, "comment volume must not change discovery ranking")
 
     if failures:
         print("FAIL")

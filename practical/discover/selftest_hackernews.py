@@ -17,6 +17,7 @@ def main() -> None:
     assert candidate["verification"]["checked"] is False
     assert candidate["url"].endswith("id=12345")
     assert to_candidate({"objectID": "9", "title": "[deleted]", "deleted": True}) is None
+    assert to_candidate({"objectID": "11", "title": "Tell HN: This is not a user question"}) is None
     assert to_candidate({"objectID": "10", "title": ""}) is None
     print("ok: Hacker News normalization and unverified-source handling")
 
