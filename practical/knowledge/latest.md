@@ -1,16 +1,16 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T07:41:23.218696+00:00
+- Run: 2026-12-02T07:47:45.772572+00:00
 - Query: `is:issue is:open (bug OR broken OR error OR "feature request")`
 - Raw issues: 30
-- Passed initial filters: 28
-- Passed content-quality filters: 21
-- Verified open: 21
+- Passed initial filters: 27
+- Passed content-quality filters: 24
+- Verified open: 24
 - GitHub verification unavailable: 0
 - Hacker News public discussions (not verified issues): 4
-- GitHub candidates after quality filters: 21
+- GitHub candidates after quality filters: 24
 - Hacker News Ask HN candidates: 4
-- Evaluated across sources: 25
+- Evaluated across sources: 28
 - Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| skip | github | open | 1/5 | 6.15 | [bug(lifecycle): 'Plugin cliq consumer is closed' loop (~2/s) after thinking-placeholder cleanup failures; replies stop u](https://github.com/sprintberlin/openclaw-cliq/issues/351) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 3/5 | 4.65 | [SPEC.md cites the mail server stubs that replace the deleted mail scenarios (pair of ops #532)](https://github.com/catenahq/catena-ce/issues/260) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [`Config` and `ConfigurableResource` constructors aren't type-checked under ty](https://github.com/dagster-io/dagster/issues/34506) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [AppShell: ignore stale board and connection responses](https://github.com/vtmocanu/uzi/issues/4902) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[AI 网站审查] 2026-12-02T07:39:26.326Z](https://github.com/jason33333333/trading-aggregation-v2/issues/15) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [[Follow-up] 成员改角色路径（UpdateMemberRole / MerchantUpdateRole）对 pending 成员仍同步角色模板 → 假 role_errors 或硬失败](https://github.com/HiJohns/tuneloop/issues/2815) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [feat: Custom font for Sofascore](https://github.com/heval99/Heval-Morphe-Patches/issues/213) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [feat(i18n): localize shared UI and app shell interfaces](https://github.com/happyvertical/smrt/issues/5867) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [Add issue templates](https://github.com/kavyagupta3011/vayusense/issues/5) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [Fix the overlapping text in EVS Explorer: SOlat System](https://github.com/nandita-dot/vaayana/issues/2) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 3/5 | 4.65 | [Cycle 0158: the Study arranges itself from a window with no editor open](https://github.com/laststance/codebook/issues/398) | — | Public activity context only: 22 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
-| skip | github | open | 1/5 | 4.65 | [[Diagnostics][Diagram/Formula/Process] Rogowski Coil Engineering and Enclosed-Current Inference](https://github.com/VEST-Tokamak/vaft/issues/2386) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 3/5 | 4.65 | [action describe / actions MCP: typed email target is a literal placeholder; schema regex $ accepts a trailing newline](https://github.com/manaty/ameesh/issues/6908) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 0/5 | 4.65 | [Crew line, backup (Nov 27)](https://github.com/lamontaes/Political-Game-Git/issues/10703) | — | Public activity context only: 259 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 1/5 | 4.65 | [Phase 4h — Crafting model](https://github.com/WestonChan/ddo-data/issues/72) | — | Public activity context only: 7 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 6.15 | [iOS: first coordinate click after a fresh simulator boot is sometimes dropped](https://github.com/callstack/agent-device/issues/4412) | — | Public activity context only: 9 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| watch | github | open | 2/5 | 5.78 | [Refuse Odds API requests that mix regions whose bookmaker keys overlap](https://github.com/Acusick1/odds/issues/942) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days |
+| skip | github | open | 1/5 | 5.78 | [Installed update action cannot find the CLI in the product checkout](https://github.com/lutzseverino/repo-standards/issues/534) | — | Public activity context only: 9 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.78 | [[BUG] Pictures from Clipboard provides an Error](https://github.com/storytold/wordcraft/issues/1368) | — | Public activity context only: 9 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.78 | [SNS: a subscriber in another account cannot read, change or remove its own subscription unless the topic policy allows i](https://github.com/ministackorg/ministack/issues/2839) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| watch | github | open | 2/5 | 5.03 | [False positive: rce-canary blocks benign __import__ check + printed report-fp link opens nothing when paused](https://github.com/PrismorSec/prismor/issues/1058) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | github | open | 2/5 | 5.03 | [Zotero transport bounds frames but not session lifetime, accumulated errors, or writes](https://github.com/storytold/wordcraft/issues/1332) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | github | open | 1/5 | 4.65 | [`vault verify` counts a cache file named for a digest plus a space as an artifact, and warns that it `disappeared`](https://github.com/goedelsoup/yidam/issues/1928) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 0/5 | 4.65 | [🛰 Estado del equipo](https://github.com/BauDahn/junction/issues/1) | — | Public activity context only: 189 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 3/5 | 4.65 | [Please publish v0.3.x to npm — `dsh-auth@0.2.3` (current `latest`) cannot activate on DSH 0.2.x](https://github.com/hxy91819/dsh-auth/issues/64) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [Reforecast the remaining Codex budget after ten accepted changes](https://github.com/EquineSync/EquineSync-V5/issues/1823) | — | Public activity context only: 7 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [docs/QUALITY.md: measure the 11 corpus designs XST now reads (#6720, #6738, #6798, #6835)](https://github.com/pmnmalo/Silinx/issues/6856) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [INTEGRATION-001 — pinned standalone Windows collection and target convergence](https://github.com/techrote/FM-1-VIBEWARE/issues/34) | — | Public activity context only: 220 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [P0 UAT 55: independent panes, buffers and explicit focus; startup tutorial regression](https://github.com/rdearman/WritersIDE/issues/79) | — | Public activity context only: 102 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 3/5 | 4.65 | [graph 0.16.x: guarded bootstrap SQL uses $$, so initdb fails on CloudNativePG (syntax error at or near "$")](https://github.com/konnektr-io/charts/issues/14) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
 
 ## Similar-problem groups — human review required
 
