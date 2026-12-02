@@ -1,6 +1,6 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T07:29:54.982515+00:00
+- Run: 2026-12-02T07:34:31.785319+00:00
 - Query: `is:issue is:open (bug OR broken OR error OR "feature request")`
 - Raw issues: 30
 - Passed initial filters: 28
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 1/5 | 5.78 | [Scheduled fetches: nightly summary (automated)](https://github.com/parvathibntglobal/Model-Information-Board/issues/505) | — | Public activity context only: 47 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days |
-| watch | github | open | 0/5 | 5.03 | [[BUG] [DSAV] AvPagination dépasse en mobile](https://github.com/avenirs-esr/AVENIRS-Project/issues/3302) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
-| watch | github | open | 0/5 | 5.03 | [The Morph Ball room's power-bomb wall closes its screen to the camera, not only to the display](https://github.com/MrJackSpade/SuperMetroidDecomp/issues/4195) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | github | open | 2/5 | 4.72 | [[Legend Mod][Architecture] Native TypeScript migration: Phase 1 classic-script compiler and zero-intentional-runtime-cha](https://github.com/jimboy3100/jimboy3100.github.io/issues/82) | — | Public activity context only: 69 comments (excluded from opportunity score); Scope looks like a small tool or automation; Scope looks like a large system change; Updated within 0 days |
-| skip | github | open | 0/5 | 4.65 | [分类问题](https://github.com/wzbzy/guoji-issues/issues/893) | — | Public activity context only: 22 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[F04.02] Time-based events](https://github.com/LeafAI/apexes/issues/252) | — | Public activity context only: 43 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Support mounted macOS SwiftUI Slider binding interaction for audio seeking](https://github.com/jwfriese/Fleet/issues/132) | — | Public activity context only: 6 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 0/5 | 4.65 | [Please "set tx 17" to have 28dBm TX - Confusion](https://github.com/IoTThinks/EasySkyMesh/issues/139) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Antigravity live adapter (observability and acp control)](https://github.com/xchrisbailey/scroll/issues/6) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [AudioCurve: only the first 25 ms of each frame reaches the curve, and keys start one frame late](https://github.com/NatronGitHub/openfx-arena/issues/326) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 0/5 | 4.65 | [ListView port follow-ups: move remaining items controls onto the WinUI infrastructure](https://github.com/unoplatform/uno/issues/26979) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [merge-pr.sh --release-hold merges a long-held PR on checks that predate main's movement: two consumer mains went red on ](https://github.com/2AMLogic/loom/issues/16144) | — | Public activity context only: 16 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [10-member cap can be exceeded by concurrent registrations (count-then-insert race)](https://github.com/Jeraldchen/ten/issues/4) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[GOAL] Remote drive provider seam: interface + config-driven HTTP backend + drive UI slots](https://github.com/IstiN/flutter_agent_harness/issues/2573) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Objective: world facts project into an attributed, bounded graph of entities, claims and evidence](https://github.com/clockgrove/clockgrove/issues/543) | — | Public activity context only: 16 comments (excluded from opportunity score); Updated within 0 days |
+| watch | github | open | 3/5 | 5.78 | [Night bot status](https://github.com/Jlore-Studios/JackiOh/issues/148) | — | Public activity context only: 22 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days |
+| watch | github | open | 2/5 | 5.78 | [sec-cli: scan-prompt --format text and events --summary print scanned-prompt control bytes raw to the operator's termina](https://github.com/agentic-os-org/ANOLISA/issues/7825) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days |
+| watch | github | open | 1/5 | 5.25 | [`gfx1102` support missing from ghcr.io published build](https://github.com/stew675/llama-cpp-rdna-boosts/issues/404) | — | Public activity context only: 9 comments (excluded from opportunity score); Title describes a missing capability; Updated within 0 days |
+| watch | github | open | 1/5 | 5.03 | [kotlin: field-level alef(skip) is ignored and the field is emitted with a fallback type](https://github.com/xberg-io/alef/issues/986) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | github | open | 0/5 | 5.03 | [macos: 开启自然滚动后，滚动方向不对](https://github.com/nsgo-dev/nsgo/issues/2934) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | github | open | 4/5 | 4.65 | [Codex: an early provider reset is invisible while accounts are held, and the manual release is per workspace](https://github.com/2AMLogic/loom/issues/16472) | — | Public activity context only: 15 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [NT-Native Lab — resultados Fedora](https://github.com/AlexDevJSC/144mb/issues/239) | — | Public activity context only: 17 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [BUG: Read-aloud sentence highlight includes the opening quotation mark of the next sentence in CJK books](https://github.com/readest/readest/issues/8217) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 3/5 | 4.65 | [MACVENTURE: Macintosh Interface, Graphics and Input Fidelity](https://github.com/fermix42/scummvm-comfort-edition/issues/316) | — | Public activity context only: 8 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [feature: DM a node that doesn't hold your key yet (single-key DM introduction)](https://github.com/OffbandMesh/meshcore-firmware/issues/2327) | — | Public activity context only: 7 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [Add bounded synthetic GitHub read boundary](https://github.com/sharkdevs/orchestrator/issues/6) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [board: lane dependable plan 90](https://github.com/banodoco/astrid-dev/issues/2449) | — | Public activity context only: 253 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [M03 release gate: approved Windows confinement backend and native negative matrix](https://github.com/skytuhua-org/Gen-V1/issues/774) | — | Public activity context only: 180 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [Feature Request: enable composition or virtual scrolling with DBCustomSelect](https://github.com/db-ux-design-system/core-web/issues/8904) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [ci(acceptance): a self-vehicle PR can merge with ticked criteria citing a failed, non-ancestor run — body gate has no li](https://github.com/asimov-agent/llgenie/issues/3476) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
 
 ## Similar-problem groups — human review required
 
