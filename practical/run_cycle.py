@@ -60,6 +60,7 @@ def markdown_report(payload: dict[str, Any]) -> str:
         f"- Query: `{payload['query']}`",
         f"- Raw issues: {payload['raw_count']}",
         f"- Passed initial filters: {payload['filtered_count']}",
+        f"- Passed content-quality filters: {payload['quality_filtered_count']}",
         f"- Verified open: {payload['verified_open_count']}",
         f"- Verification unavailable: {payload['verification_unavailable_count']}",
         f"- Evaluated: {len(payload['evaluations'])}",
@@ -161,6 +162,7 @@ def main() -> None:
         "raw_count": len(raw),
         "filtered_count": len(filtered),
         "candidate_count": len(candidates),
+        "quality_filtered_count": len(candidates),
         "top_candidate_urls": [x["url"] for x in evaluations[:10]],
     })
     payload["event_hash"] = event_hash
