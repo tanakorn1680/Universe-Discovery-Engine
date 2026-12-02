@@ -942,6 +942,8 @@ def write_report_pca(log):
     lines += ["## สรุปแบบง่าย",
               f"ระบบลองกฎ {len(est)} แบบ (กฎที่สมมาตรเมื่อสลับ 0 กับ 1) แล้วตรวจว่ากฎไหนมีจุดเปลี่ยนสถานะเมื่อเพิ่มสัญญาณรบกวน:"]
     lines += [f"- {c}: {k} กฎ" for c, k in sorted(counts.items(), key=lambda x: -x[1])]
+    min_runs = min((e.get("independent_runs_min", 0) for e in est.values() if e), default=0)
+    lines += [f"- 95% CI: hierarchical bootstrap (run → blocks); independent runs ต่ำสุดต่อ (L,T) = {min_runs}"]
 
     # finite-size check for the candidates that have data at large sizes
     verdicts = []
