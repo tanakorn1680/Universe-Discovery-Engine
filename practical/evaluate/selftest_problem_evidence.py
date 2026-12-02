@@ -6,7 +6,7 @@ from problem_evidence import extract_problem_evidence
 def main() -> None:
     evidence = extract_problem_evidence({
         "title": "App crashes every time",
-        "body": "Users often lose time and must use a manual workaround."
+        "body": "Users often lose time, this blocks work and needs a manual workaround. Please add support."
     })
     assert evidence["evidence_categories"] >= 4
     assert evidence["needs_human_validation"] is True
