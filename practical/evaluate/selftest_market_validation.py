@@ -44,6 +44,20 @@ def test_complete_record_only_opens_human_review():
     assert result["revenue_claim_allowed"] is False
 
 
+def test_malformed_values_fail_closed_without_crashing():
+    result = evaluate_market_validation({"evidence": {
+        "independent_user_reports": "many",
+        "proposed_price": "free-ish",
+        "alternatives_reviewed": "competitor list",
+        "source_urls": "https://example.com",
+    }})
+    assert result["status"] == "insufficient_evidence"
+    assert result["checks"]["independent_reports"] is False
+    assert result["checks"]["price_recorded"] is False
+    assert result["checks"]["alternatives_reviewed"] is False
+    assert result["checks"]["source_urls"] is False
+
+
 def test_invalid_source_url_blocks_validation():
     result = evaluate_market_validation({"evidence": {
         "problem_reproduction": "yes",
@@ -66,4 +80,5 @@ if __name__ == "__main__":
     test_problem_evidence_does_not_claim_market_validation()
     test_complete_record_only_opens_human_review()
     test_invalid_source_url_blocks_validation()
+    test_malformed_values_fail_closed_without_crashing()
     print("ok: market validation fails closed and requires human review")
