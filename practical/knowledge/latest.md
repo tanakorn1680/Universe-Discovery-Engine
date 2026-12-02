@@ -1,16 +1,16 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T08:08:09.322198+00:00
+- Run: 2026-12-02T08:09:11.041248+00:00
 - Query: `is:issue is:open (bug OR broken OR error OR "feature request")`
 - Raw issues: 30
-- Passed initial filters: 29
-- Passed content-quality filters: 22
-- Verified open: 22
+- Passed initial filters: 27
+- Passed content-quality filters: 19
+- Verified open: 19
 - GitHub verification unavailable: 0
 - Hacker News public discussions (not verified issues): 4
-- GitHub candidates after quality filters: 22
+- GitHub candidates after quality filters: 19
 - Hacker News Ask HN candidates: 4
-- Evaluated across sources: 26
+- Evaluated across sources: 23
 - Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 2/5 | 6.15 | [Content tools write blocks in the wrong culture on a single-language page](https://github.com/umbraco/Umbraco.AI/issues/825) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | github | open | 1/5 | 5.78 | [Copilot CLI: confirm the agentStop hook sends the agent back on a broken test](https://github.com/DiffCI/core/issues/135) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| watch | github | open | 2/5 | 5.78 | [get_transcript reports a rate-limited or failed redacted-audio lookup as an expired link, with no next step](https://github.com/AssemblyAI/assemblyai-mcp/issues/104) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days |
-| skip | github | open | 1/5 | 5.78 | [[CHORE] QA 기간 무인증 API 호출을 위한 QA 모드 설정 추가](https://github.com/Team-AnI/MOAMOA-Server/issues/114) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| watch | github | open | 2/5 | 5.03 | [Flaky: website test-order guard takes any // within three lines as the reason for shuffle: false](https://github.com/kirodotdev/KiroCrew/issues/45517) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | github | open | 1/5 | 5.03 | [Non-ASCII names are lost in column options, HIGHLIGHT() field lists, infix_fields and percolate tags](https://github.com/manticoresoftware/manticoresearch/issues/5171) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [【erp3d】保存面统一：保存会话/保存抽屉（spec）](https://github.com/wzbzy/guoji-issues/issues/839) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 1/5 | 4.65 | [Support mounted macOS SwiftUI Slider binding interaction for audio seeking](https://github.com/jwfriese/Fleet/issues/132) | — | Public activity context only: 6 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [[Bug] start: tên nhánh từ title dài vượt giới hạn path Windows](https://github.com/omi-home/omi-hub/issues/226) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 2/5 | 4.65 | [Workspace Ownership.Store GenServer times out under load (dispatch fails to error) and the orchestrator runs :re.run ove](https://github.com/aiur-team/aiur/issues/8513) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 3/5 | 4.65 | [A prompt-only role reads issues, wake, sample and runs it declares](https://github.com/JN0V/workline/issues/1645) | — | Public activity context only: 13 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
-| skip | github | open | 2/5 | 4.65 | [Cannot update from 0.2.1 to 0.2.2](https://github.com/m1guelpf/Exo/issues/10) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Agent] Test refactoring journal](https://github.com/kapitalismho/PuriPuly-heart/issues/300) | — | Public activity context only: 14 comments (excluded from opportunity score); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [Latent regression and conditional plausible values (background covariates)](https://github.com/takuizum/flexpyirt/issues/179) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
-| skip | github | open | 0/5 | 4.65 | [Lane 4 - worker sign-in/out feed (III)](https://github.com/SoulSchoolAcademy/NayaPOWER/issues/3539) | — | Public activity context only: 168 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| watch | github | open | 3/5 | 6.15 | [[export] agent export rejects `--loudness -14` (Node util.parseArgs ambiguity)](https://github.com/bohanyt/bopcut/issues/1004) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | github | open | 2/5 | 5.78 | [understand_transcript sends an empty feature request to LLM Gateway](https://github.com/AssemblyAI/assemblyai-mcp/issues/221) | — | Low public activity (context only; not evidence of demand); Scope looks like a small tool or automation; Updated within 0 days |
+| watch | github | open | 2/5 | 5.78 | [Retire the Taskfile and keep the orchestrator's scripts in one folder](https://github.com/architecture-that-works/agentic-sdlc/issues/438) | — | Public activity context only: 26 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days |
+| skip | github | open | 1/5 | 5.03 | [SQLite: a foreign key violation answers 500, not 409 foreign_key_violation](https://github.com/filiptrivan/spiderly/issues/493) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 5.03 | [[auto] refresh-roles: Error: runner exploded](https://github.com/Gott50/omp-llm-role/issues/161) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| watch | github | open | 2/5 | 5.03 | [A rotated datapath key has no overlap, so rotating it is an outage](https://github.com/quadseven/zippie/issues/13) | — | Public activity context only: 10 comments (excluded from opportunity score); Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | github | open | 0/5 | 4.65 | [Полная поддержка кистей Krita: аудит и чек-лист оставшихся работ](https://github.com/SuselMan/art_lessons/issues/872) | — | Public activity context only: 123 comments (excluded from opportunity score); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 4.65 | [xAI capacity probe lets grok start a 520 MB background self-update that outlives the probe](https://github.com/golem-works-ai/vera-engine/issues/45) | — | Public activity context only: 303 comments (excluded from opportunity score); Updated within 0 days; Text contains possible resolution or duplicate context; exclude pending manual review |
+| skip | github | open | 1/5 | 4.65 | [诊断 ximo163/openfl-farm#111：[收获飘字回归 2/4] 收获/附属飘字修复：按归因逐字对齐原版，连拍曲线恢复逐帧皆动](https://github.com/ximo163/openfl-farm/issues/155) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 2/5 | 4.65 | [[TASK] Run xfstests against an NFS mount of the server, outside the per-PR CI](https://github.com/polrstorage/arcticwolf/issues/50) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [[WB-009][M2][P0] 全局子任务与 Hulane Work Item 映射及同步](https://github.com/hutong236/hulane-opencode/issues/13) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 4.65 | [Report a sized thread scope that cannot start its threads as a Result](https://github.com/amritk/nish/issues/2592) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 4.65 | [A fill's fringe draws a spike where its curve turns back on itself](https://github.com/femtovg/femtovg/issues/422) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 4.65 | [[Lưu nháp][T19][Thủ công] Kiểm thử tay Lưu nháp sau khi deploy (dev)](https://github.com/ttp0127861-debug/inla/issues/81) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
+| skip | github | open | 1/5 | 4.65 | [【erp3d/T3】商城定制器改调同一烘焙函数，收敛双重缩放](https://github.com/wzbzy/guoji-issues/issues/868) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage |
 
 ## Similar-problem groups — human review required
 

@@ -1,8 +1,8 @@
 # Human review queue
 
-- Source cycle: 2026-12-02T08:08:09.322198+00:00
-- Candidates evaluated: 26
-- Items eligible for human review: 3
+- Source cycle: 2026-12-02T08:09:11.041248+00:00
+- Candidates evaluated: 23
+- Items eligible for human review: 4
 - Build approval granted: **no**
 - Market validation claim allowed: **no**
 
@@ -14,9 +14,10 @@ Independent confirmations, buyer identity, budget, and willingness to pay remain
 
 | Priority | Evidence | Candidate | Source |
 |---:|---:|---|---|
-| 4.70 | 2/5 | [Content tools write blocks in the wrong culture on a single-language page](https://github.com/umbraco/Umbraco.AI/issues/825) | github |
-| 4.40 | 2/5 | [get_transcript reports a rate-limited or failed redacted-audio lookup as an expired link, with no next step](https://github.com/AssemblyAI/assemblyai-mcp/issues/104) | github |
-| 3.88 | 2/5 | [Flaky: website test-order guard takes any // within three lines as the reason for shuffle: false](https://github.com/kirodotdev/KiroCrew/issues/45517) | github |
+| 5.15 | 3/5 | [[export] agent export rejects `--loudness -14` (Node util.parseArgs ambiguity)](https://github.com/bohanyt/bopcut/issues/1004) | github |
+| 4.40 | 2/5 | [understand_transcript sends an empty feature request to LLM Gateway](https://github.com/AssemblyAI/assemblyai-mcp/issues/221) | github |
+| 4.40 | 2/5 | [Retire the Taskfile and keep the orchestrator's scripts in one folder](https://github.com/architecture-that-works/agentic-sdlc/issues/438) | github |
+| 3.88 | 2/5 | [A rotated datapath key has no overlap, so rotating it is an outage](https://github.com/quadseven/zippie/issues/13) | github |
 
 ## Required human checks
 

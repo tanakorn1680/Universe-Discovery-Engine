@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "source_run_timestamp": "2026-12-02T08:08:09.322198+00:00",
-  "candidate_count": 26,
-  "review_queue_count": 3,
+  "source_run_timestamp": "2026-12-02T08:09:11.041248+00:00",
+  "candidate_count": 23,
+  "review_queue_count": 4,
   "excluded_counts": {
-    "skipped": 23,
+    "skipped": 19,
     "not_verified_open": 0,
     "weak_problem_evidence": 0,
     "malformed": 0
   },
   "review_queue": [
     {
-      "title": "Content tools write blocks in the wrong culture on a single-language page",
-      "url": "https://github.com/umbraco/Umbraco.AI/issues/825",
+      "title": "[export] agent export rejects `--loudness -14` (Node util.parseArgs ambiguity)",
+      "url": "https://github.com/bohanyt/bopcut/issues/1004",
       "source": "github",
       "recommendation": "watch",
-      "evidence_categories": 2,
+      "evidence_categories": 3,
       "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
       "independent_confirmation_status": "not_assessed",
       "market_validation_status": "unverified",
@@ -23,7 +23,7 @@
       "impact_score": 7.0,
       "gap_score": 4.0,
       "original_triage_score": 6.15,
-      "review_priority_score": 4.7,
+      "review_priority_score": 5.15,
       "review_status": "human_review_required",
       "required_next_steps": [
         "Read the full source discussion and reproduce the problem independently.",
@@ -37,8 +37,8 @@
       "market_validated": false
     },
     {
-      "title": "get_transcript reports a rate-limited or failed redacted-audio lookup as an expired link, with no next step",
-      "url": "https://github.com/AssemblyAI/assemblyai-mcp/issues/104",
+      "title": "understand_transcript sends an empty feature request to LLM Gateway",
+      "url": "https://github.com/AssemblyAI/assemblyai-mcp/issues/221",
       "source": "github",
       "recommendation": "watch",
       "evidence_categories": 2,
@@ -63,8 +63,34 @@
       "market_validated": false
     },
     {
-      "title": "Flaky: website test-order guard takes any // within three lines as the reason for shuffle: false",
-      "url": "https://github.com/kirodotdev/KiroCrew/issues/45517",
+      "title": "Retire the Taskfile and keep the orchestrator's scripts in one folder",
+      "url": "https://github.com/architecture-that-works/agentic-sdlc/issues/438",
+      "source": "github",
+      "recommendation": "watch",
+      "evidence_categories": 2,
+      "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+      "independent_confirmation_status": "not_assessed",
+      "market_validation_status": "unverified",
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "gap_score": 4.0,
+      "original_triage_score": 5.78,
+      "review_priority_score": 4.4,
+      "review_status": "human_review_required",
+      "required_next_steps": [
+        "Read the full source discussion and reproduce the problem independently.",
+        "Identify affected user types and obtain independent confirmations outside this issue.",
+        "Measure frequency and user impact; record the method and raw observations.",
+        "Review existing products, built-in features, and workarounds.",
+        "Define a small prototype experiment and measurable pass/fail threshold.",
+        "Validate buyer, budget, price, and willingness to pay before any commercial claim."
+      ],
+      "build_approval": false,
+      "market_validated": false
+    },
+    {
+      "title": "A rotated datapath key has no overlap, so rotating it is an outage",
+      "url": "https://github.com/quadseven/zippie/issues/13",
       "source": "github",
       "recommendation": "watch",
       "evidence_categories": 2,
