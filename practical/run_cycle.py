@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "practical"))
 
 from discover.github_issues_scan import search_issues, select_candidates  # noqa: E402
 from discover.github_issue_verify import verify_candidates  # noqa: E402
+from discover.hackernews_scan import discover as discover_hackernews  # noqa: E402
 from evaluate.score import evaluate_batch  # noqa: E402
 from evaluate.problem_evidence import extract_problem_evidence  # noqa: E402
 
@@ -64,7 +65,10 @@ def markdown_report(payload: dict[str, Any]) -> str:
         f"- Passed content-quality filters: {payload['quality_filtered_count']}",
         f"- Verified open: {payload['verified_open_count']}",
         f"- Verification unavailable: {payload['verification_unavailable_count']}",
-        f"- Evaluated: {len(payload['evaluations'])}",
+        f"- GitHub candidates after quality filters: {payload['github_quality_filtered_count']}",
+        f"- Hacker News Ask HN candidates: {payload['hacker_news_count']}",
+        f"- Evaluated across sources: {len(payload['evaluations'])}",
+        f"- Hacker News fetch status: {payload['hacker_news_status']}",
         "",
         "> Scores are heuristic triage, not proof of demand. Comment activity is not willingness to pay. Unverified or weak-evidence issues cannot be pursued automatically.",
         "",
@@ -132,6 +136,14 @@ def main() -> None:
             )
         )
     ]
+    github_candidates = candidates
+    hacker_news_error = None
+    try:
+        hacker_news_candidates = discover_hackernews(limit_per_query=10)
+    except Exception as exc:
+        hacker_news_candidates = []
+        hacker_news_error = str(exc)[:300]
+    candidates = github_candidates + hacker_news_candidates
     evaluations = evaluate_batch(candidates)
     verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
     evidence_by_url = {item.get("url"): extract_problem_evidence(item) for item in candidates}
@@ -160,8 +172,13 @@ def main() -> None:
         "query": args.query,
         "raw_count": len(raw),
         "filtered_count": len(filtered),
-        "quality_filtered_count": len(candidates),
-        "verified_open_count": sum(1 for item in candidates if (item.get("verification") or {}).get("is_open")),
+        "quality_filtered_count": len(github_candidates),
+        "github_quality_filtered_count": len(github_candidates),
+        "hacker_news_count": len(hacker_news_candidates),
+        "hacker_news_status": "ok" if hacker_news_error is None else "unavailable",
+        "hacker_news_error": hacker_news_error,
+        "source_counts": {"github": len(github_candidates), "hacker_news": len(hacker_news_candidates)},
+        "verified_open_count": sum(1 for item in github_candidates if (item.get("verification") or {}).get("is_open")),
         "verification_unavailable_count": sum(1 for item in candidates if not (item.get("verification") or {}).get("checked")),
         "evaluations": evaluations,
         "assumptions": [
@@ -177,7 +194,9 @@ def main() -> None:
         "raw_count": len(raw),
         "filtered_count": len(filtered),
         "candidate_count": len(candidates),
-        "quality_filtered_count": len(candidates),
+        "github_candidate_count": len(github_candidates),
+        "hacker_news_count": len(hacker_news_candidates),
+        "quality_filtered_count": len(github_candidates),
         "top_candidate_urls": [x["url"] for x in evaluations[:10]],
     })
     payload["event_hash"] = event_hash
