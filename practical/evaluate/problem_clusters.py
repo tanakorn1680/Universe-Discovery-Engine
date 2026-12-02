@@ -12,6 +12,7 @@ STOPWORDS = {
     "does", "for", "from", "how", "i", "in", "is", "it", "me", "my", "of",
     "on", "or", "our", "the", "their", "this", "to", "we", "what", "when",
     "where", "why", "with", "you", "your", "ask", "hn", "please", "using",
+    "feature", "request", "plugin", "integration",
 }
 
 

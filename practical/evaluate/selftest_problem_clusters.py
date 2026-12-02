@@ -11,6 +11,8 @@ def main() -> None:
         {"source": "github", "title": "Same report automation issue", "body": "Duplicate reference", "url": "https://github.com/acme/app/issues/1"},
         {"source": "github", "title": "plugin: Jenkins (jenkins)", "body": "Add monitoring plugin integration for Jenkins with configuration options.", "url": "https://github.com/acme/monitor/issues/10"},
         {"source": "github", "title": "plugin: Grafana (grafana)", "body": "Add monitoring plugin integration for Grafana with configuration options.", "url": "https://github.com/acme/monitor/issues/11"},
+        {"source": "github", "title": "[Feature Request]: mw group list", "body": "Add a command to list groups.", "url": "https://github.com/acme/cli/issues/22"},
+        {"source": "github", "title": "[Feature Request]: mw skin list", "body": "Add a command to list skins.", "url": "https://github.com/acme/cli/issues/24"},
     ]
     groups, mapping = cluster_candidates(candidates)
     assert len(groups) == 1, groups
