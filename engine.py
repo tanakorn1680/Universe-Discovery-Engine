@@ -384,9 +384,10 @@ def sim_pca(L, p, J, burn, sweeps, rng, rule):
 
 
 def sim_pca_ref(L, p, J, burn, sweeps, rng, rule):
-    """Reference PCA engine: explicit loops over cells."""
-    t0, t1 = pca_table(rule)
-    tab = (t0, t1)
+    """Reference PCA engine: explicit loops and independently decoded rule bits."""
+    # Deliberately do not call pca_table(): this path independently decodes the rule.
+    bits = tuple((int(rule) // (2 ** n)) % 2 for n in range(5))
+    tab = (bits, tuple(1 - bits[4 - n] for n in range(5)))
     s = [[1] * L for _ in range(L)]
     N = L * L
     e, m = np.empty(sweeps), np.empty(sweeps)
@@ -1080,22 +1081,34 @@ def selftest(quick):
           and est["b_nu"] is not None and abs(est["b_nu"] - kb) < 0.07)
     check("held-out substrate Potts q=3: Tc, gamma/nu, beta/nu close to exact values", ok,
           f"(Tc {fmt(est['tc'])} vs {kt:.3f}; g/nu {fmt(est['g_nu'])} vs {kg:.3f}; b/nu {fmt(est['b_nu'])} vs {kb:.3f})")
-    # 9. rule-family substrate: second engine agrees on the majority rule
+    # 9. PCA reference validation: independent rule decoding, candidates and controls.
     use_mission("pca")
+    table_ok = all(
+        tuple((r // (2 ** n)) % 2 for n in range(5)) == tuple(pca_table(r)[0])
+        and tuple(1 - ((r // (2 ** (4 - n))) % 2) for n in range(5)) == tuple(pca_table(r)[1])
+        for r in RULES
+    )
+    check("PCA reference rule decoder: all 32 rules match the formal symmetry definition", table_ok)
     r2log = Log(os.path.join(tmp, "pca_r2"))
     sp = []
-    for p in (0.10, 0.15, 0.25):
-        for sd in range(3):
-            for eng in ("fast", "ref"):
-                x = make_spec(1.0, 8, p, sd, eng, rule=24)
-                if quick:
-                    x.update(burn=100, sweeps=1000)
-                sp.append(x)
+    validation_rules = (7, 8, 23, 24, 0, 31)
+    validation_sizes = (8, 16)
+    for rule in validation_rules:
+        for L in validation_sizes:
+            for p in (0.10, 0.15, 0.25):
+                for sd in range(3):
+                    for eng in ("fast", "ref"):
+                        x = make_spec(1.0, L, p, sd, eng, rule=rule)
+                        if quick:
+                            x.update(burn=80, sweeps=600)
+                        sp.append(x)
     enqueue(r2log, sp)
     work(r2log, 3600, parallel, reclaim=False)
-    ok, rows = r2_check(r2log, 24)
-    check("rule family R2: reference and fast engine agree (|z| < 5)", ok,
-          f"(max |z| = {max(r[-1] for r in rows):.2f} over {len(rows)} comparisons)")
+    r2_results = {rule: r2_check(r2log, rule) for rule in validation_rules}
+    r2_ok = all(ok and rows for ok, rows in r2_results.values())
+    worst = max((row[-1] for _, rows in r2_results.values() for row in rows), default=float("inf"))
+    check("PCA R2: fast/reference agreement for 4 candidates + 2 controls at L=8,16 (|z| < 5)",
+          r2_ok, f"(max |z| = {worst:.2f}; rules={list(validation_rules)})")
 
     # 10. controls: rules with no possible ordering must not be flagged, the majority rule must
     det = {}
