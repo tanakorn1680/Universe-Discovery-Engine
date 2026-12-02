@@ -172,11 +172,16 @@ def main() -> None:
         item["source"] = source_by_url.get(item.get("url"), "unknown")
         item["verification"] = verification
         item["cluster_id"] = cluster_by_url.get(item.get("url"))
-        if item["recommendation"] == "pursue" and (
-            evidence.get("evidence_categories", 0) < 3 or evidence.get("has_negative_context")
-        ):
+        evidence_count = evidence.get("evidence_categories", 0)
+        if evidence.get("has_negative_context"):
+            item["recommendation"] = "skip"
+            item["reasons"].append("Text contains possible resolution or duplicate context; exclude pending manual review")
+        elif evidence_count < 2:
+            item["recommendation"] = "skip"
+            item["reasons"].append("Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage")
+        elif item["recommendation"] == "pursue" and evidence_count < 3:
             item["recommendation"] = "watch"
-            item["reasons"].append("Problem evidence is insufficient or contains resolution signals; human validation required")
+            item["reasons"].append("Problem evidence is incomplete; human validation required")
         if verification.get("checked") and not verification.get("is_open"):
             item["recommendation"] = "skip"
             item["reasons"].append("Fresh verification: issue is closed or is a pull request")

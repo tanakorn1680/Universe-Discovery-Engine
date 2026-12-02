@@ -181,7 +181,7 @@ def main() -> None:
         "assumptions": [
             "Public GitHub issue search is a proxy for demand, not proof that users will adopt a fix.",
             f"Issues with no update for {STALE_DAYS} days are dropped.",
-            "Comment count uses log1p so old mega-threads do not dominate.",
+            "Comment and reaction counts are metadata only and are excluded from discovery ranking and opportunity scoring.",
         ],
     }
     out_path = args.out or (
