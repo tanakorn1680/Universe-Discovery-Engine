@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Offline tests for the conservative market-validation gate."""
+from market_validation import evaluate_market_validation
+
+
+def test_empty_record_fails_closed():
+    result = evaluate_market_validation({})
+    assert result["status"] == "insufficient_evidence"
+    assert len(result["missing"]) == 10
+    assert result["revenue_claim_allowed"] is False
+
+
+def test_problem_evidence_does_not_claim_market_validation():
+    record = {"evidence": {
+        "problem_reproduction": "Reproduced on current release",
+        "independent_user_reports": 3,
+        "frequency_measurement": "Observed 4 times in 2 days",
+        "impact_measurement": "Each incident costs about 30 minutes",
+        "alternatives_reviewed": ["Built-in workaround"],
+        "source_urls": ["https://example.com/report"],
+    }}
+    result = evaluate_market_validation(record)
+    assert result["status"] == "problem_evidence_supported_market_unproven"
+    assert result["checks"]["buyer_identified"] is False
+    assert result["revenue_claim_allowed"] is False
+
+
+def test_complete_record_only_opens_human_review():
+    record = {"evidence": {
+        "problem_reproduction": "Reproduced with documented steps",
+        "independent_user_reports": 2,
+        "frequency_measurement": "Daily over one week",
+        "impact_measurement": "Measured 5 staff-hours/week",
+        "alternatives_reviewed": ["Competitor A", "Manual workaround"],
+        "buyer_role": "Operations manager",
+        "proposed_price": 19,
+        "willingness_to_pay_evidence": "Buyer explicitly agreed to paid pilot discussion",
+        "source_urls": ["https://example.com/interview-notes"],
+        "experiment_success_threshold": "Reduce task time by 50% in a 2-week pilot",
+    }}
+    result = evaluate_market_validation(record)
+    assert result["status"] == "market_validation_ready_for_human_review"
+    assert result["human_approval_required"] is True
+    assert result["revenue_claim_allowed"] is False
+
+
+def test_invalid_source_url_blocks_validation():
+    result = evaluate_market_validation({"evidence": {
+        "problem_reproduction": "yes",
+        "independent_user_reports": 2,
+        "frequency_measurement": "daily",
+        "impact_measurement": "2 hours",
+        "alternatives_reviewed": ["manual"],
+        "buyer_role": "owner",
+        "proposed_price": 10,
+        "willingness_to_pay_evidence": "explicit paid pilot request",
+        "source_urls": ["javascript:alert(1)"],
+        "experiment_success_threshold": "under 1 minute",
+    }})
+    assert result["status"] != "market_validation_ready_for_human_review"
+    assert "source_urls" in result["missing"]
+
+
+if __name__ == "__main__":
+    test_empty_record_fails_closed()
+    test_problem_evidence_does_not_claim_market_validation()
+    test_complete_record_only_opens_human_review()
+    test_invalid_source_url_blocks_validation()
+    print("ok: market validation fails closed and requires human review")

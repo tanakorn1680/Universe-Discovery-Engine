@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "candidate": {
+    "problem_statement": "",
+    "source_url": "",
+    "retrieved_at": ""
+  },
+  "evidence": {
+    "problem_reproduction": "",
+    "independent_user_reports": 0,
+    "frequency_measurement": "",
+    "impact_measurement": "",
+    "alternatives_reviewed": [],
+    "buyer_role": "",
+    "proposed_price": 0,
+    "willingness_to_pay_evidence": "",
+    "source_urls": [],
+    "experiment_success_threshold": ""
+  },
+  "review": {
+    "reviewer": "",
+    "decision": "pending",
+    "notes": ""
+  }
+}
