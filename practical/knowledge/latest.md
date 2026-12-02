@@ -1,17 +1,17 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T07:16:47.937186+00:00
+- Run: 2026-12-02T07:17:40.262163+00:00
 - Query: `is:issue is:open label:"help wanted"`
 - Raw issues: 30
 - Passed initial filters: 30
-- Passed content-quality filters: 23
-- Verified open: 23
+- Passed content-quality filters: 19
+- Verified open: 19
 - GitHub verification unavailable: 0
 - Hacker News public discussions (not verified issues): 4
-- GitHub candidates after quality filters: 23
+- GitHub candidates after quality filters: 19
 - Hacker News Ask HN candidates: 4
-- Evaluated across sources: 27
-- Duplicate/near-duplicate groups for human review: 2
+- Evaluated across sources: 23
+- Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
 > Scores are heuristic triage, not proof of demand. Comment activity is not willingness to pay. Similarity groups are review aids, not independent confirmations.
@@ -20,45 +20,25 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 1/5 | 5.78 | [[Feature Request]: Phar build and `mw cli update`](https://github.com/tyrann0us/mw-cli/issues/19) | pc-b37d79db540a | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| watch | github | open | 1/5 | 5.78 | [engine(security): add Go native fuzzing and property tests for parser and K3 evaluator](https://github.com/SynthReaper/Kenri/issues/21) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| watch | github | open | 2/5 | 5.78 | [[Feature Request]: `mw export` / `mw import`: XML dumps](https://github.com/tyrann0us/mw-cli/issues/17) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| watch | github | open | 0/5 | 5.78 | [packet: implement client-side document checklist and .ics deadline generator](https://github.com/SynthReaper/Kenri/issues/19) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| watch | github | open | 1/5 | 5.78 | [monitor: implement allowlist loader, robots.txt cache, and SSRF-safe fetcher](https://github.com/SynthReaper/Kenri/issues/18) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| watch | github | open | 1/5 | 5.78 | [api: implement filtering, pagination, and version lookup on GET /v1/schemes](https://github.com/SynthReaper/Kenri/issues/17) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page links`](https://github.com/tyrann0us/mw-cli/issues/37) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page undelete`](https://github.com/tyrann0us/mw-cli/issues/36) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw page delete --by=<user>`](https://github.com/tyrann0us/mw-cli/issues/35) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw log list`](https://github.com/tyrann0us/mw-cli/issues/34) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw user rename`](https://github.com/tyrann0us/mw-cli/issues/33) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw block` / `mw unblock` / `mw block list`](https://github.com/tyrann0us/mw-cli/issues/32) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw message get\|set\|list`](https://github.com/tyrann0us/mw-cli/issues/31) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page history` and `mw revision get\|diff`](https://github.com/tyrann0us/mw-cli/issues/30) | pc-dbaaffc07a76 | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw site update`](https://github.com/tyrann0us/mw-cli/issues/29) | pc-b37d79db540a | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| watch | github | open | 1/5 | 5.78 | [[Feature Request]: `mw translate export\|import`](https://github.com/tyrann0us/mw-cli/issues/47) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw abusefilter list`](https://github.com/tyrann0us/mw-cli/issues/46) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw cargo recreate`](https://github.com/tyrann0us/mw-cli/issues/45) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw search index`](https://github.com/tyrann0us/mw-cli/issues/44) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw user 2fa disable`](https://github.com/tyrann0us/mw-cli/issues/43) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw smw property list`](https://github.com/tyrann0us/mw-cli/issues/42) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw smw rebuild`](https://github.com/tyrann0us/mw-cli/issues/41) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw site stats`](https://github.com/tyrann0us/mw-cli/issues/40) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw interwiki list\|add\|remove`](https://github.com/tyrann0us/mw-cli/issues/39) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw namespace list`](https://github.com/tyrann0us/mw-cli/issues/38) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page links`](https://github.com/tyrann0us/mw-cli/issues/37) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page undelete`](https://github.com/tyrann0us/mw-cli/issues/36) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw page delete --by=<user>`](https://github.com/tyrann0us/mw-cli/issues/35) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw log list`](https://github.com/tyrann0us/mw-cli/issues/34) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw user rename`](https://github.com/tyrann0us/mw-cli/issues/33) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
 
 ## Similar-problem groups — human review required
 
-### pc-b37d79db540a (3 records; 1 source types)
-- Independent confirmation: not_established; human review required
-- github: [[Feature Request]: Phar build and `mw cli update`](https://github.com/tyrann0us/mw-cli/issues/19)
-- github: [[Feature Request]: `mw site read-only on\|off`](https://github.com/tyrann0us/mw-cli/issues/26)
-- github: [[Feature Request]: `mw site update`](https://github.com/tyrann0us/mw-cli/issues/29)
-
-### pc-dbaaffc07a76 (12 records; 1 source types)
-- Independent confirmation: not_established; human review required
-- github: [[Feature Request]: `mw group list`](https://github.com/tyrann0us/mw-cli/issues/22)
-- github: [[Feature Request]: `mw extension list`](https://github.com/tyrann0us/mw-cli/issues/23)
-- github: [[Feature Request]: `mw skin list`](https://github.com/tyrann0us/mw-cli/issues/24)
-- github: [[Feature Request]: `mw config get\|list`](https://github.com/tyrann0us/mw-cli/issues/25)
-- github: [[Feature Request]: `mw page history` and `mw revision get\|diff`](https://github.com/tyrann0us/mw-cli/issues/30)
-- github: [[Feature Request]: `mw message get\|set\|list`](https://github.com/tyrann0us/mw-cli/issues/31)
-- github: [[Feature Request]: `mw block` / `mw unblock` / `mw block list`](https://github.com/tyrann0us/mw-cli/issues/32)
-- github: [[Feature Request]: `mw user rename`](https://github.com/tyrann0us/mw-cli/issues/33)
-- github: [[Feature Request]: `mw log list`](https://github.com/tyrann0us/mw-cli/issues/34)
-- github: [[Feature Request]: `mw page delete --by=<user>`](https://github.com/tyrann0us/mw-cli/issues/35)
-- github: [[Feature Request]: `mw page undelete`](https://github.com/tyrann0us/mw-cli/issues/36)
-- github: [[Feature Request]: `mw page links`](https://github.com/tyrann0us/mw-cli/issues/37)
-
+No duplicate/near-duplicate groups detected in this cycle.
 ## Decision policy
 
 - `pursue` means eligible for human review, not automatic approval to build.
