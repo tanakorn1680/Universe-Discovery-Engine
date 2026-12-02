@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "record_count": 0,
+  "status_counts": {
+    "insufficient_evidence": 0,
+    "problem_evidence_supported_market_unproven": 0,
+    "market_validation_ready_for_human_review": 0,
+    "invalid_record": 0
+  },
+  "records": [],
+  "human_approval_required": true,
+  "revenue_claim_allowed": false,
+  "interpretation": "Evidence completeness only. A ready status permits human review; it does not prove demand, sales, profitability, or product-market fit."
+}
