@@ -131,6 +131,7 @@ def to_candidate(item: dict[str, Any], now: datetime | None = None) -> dict[str,
     return {
         "title": item.get("title"),
         "url": item.get("html_url"),
+        "api_url": item.get("url"),
         "comments": item.get("comments") or 0,
         "score": score_issue(item, now),
         "labels": [l.get("name", "") for l in item.get("labels", [])],

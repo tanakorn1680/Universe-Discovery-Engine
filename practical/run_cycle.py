@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "practical"))
 
 from discover.github_issues_scan import search_issues, select_candidates  # noqa: E402
+from discover.github_issue_verify import verify_candidates  # noqa: E402
 from evaluate.score import evaluate_batch  # noqa: E402
 
 EVENTS = ROOT / "practical" / "experiments" / "events.jsonl"
@@ -107,7 +108,18 @@ def main() -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     raw = search_issues(args.query, min(max(args.limit * 3, args.limit), 100), token)
     filtered, candidates = select_candidates(raw, args.limit)
+    candidates = verify_candidates(candidates, token)
     evaluations = evaluate_batch(candidates)
+    verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
+    for item in evaluations:
+        verification = verification_by_url.get(item.get("url"), {})
+        item["verification"] = verification
+        if verification.get("checked") and not verification.get("is_open"):
+            item["recommendation"] = "skip"
+            item["reasons"].append("Fresh verification: issue is closed or is a pull request")
+        elif not verification.get("checked") and item["recommendation"] == "pursue":
+            item["recommendation"] = "watch"
+            item["reasons"].append("Fresh verification unavailable; cannot pursue")
 
     now = datetime.now(timezone.utc)
     payload: dict[str, Any] = {
@@ -116,6 +128,8 @@ def main() -> None:
         "query": args.query,
         "raw_count": len(raw),
         "filtered_count": len(filtered),
+        "verified_open_count": sum(1 for item in candidates if (item.get("verification") or {}).get("is_open")),
+        "verification_unavailable_count": sum(1 for item in candidates if not (item.get("verification") or {}).get("checked")),
         "evaluations": evaluations,
         "assumptions": [
             "GitHub issue activity is a proxy signal, not proof of demand.",
