@@ -6,7 +6,7 @@ on:
       query:
         description: "GitHub issue search query"
         required: false
-        default: 'is:issue is:open label:"help wanted"'
+        default: 'is:issue is:open (bug OR broken OR error OR "feature request")'
       limit:
         description: "Maximum candidates to evaluate (1-100)"
         required: false
@@ -37,6 +37,7 @@ jobs:
         run: |
           python -m py_compile practical/discover/github_issues_scan.py practical/discover/github_issue_verify.py practical/discover/hackernews_scan.py practical/evaluate/score.py practical/evaluate/problem_evidence.py practical/evaluate/problem_clusters.py practical/run_cycle.py
           python practical/discover/selftest_verify.py
+          python practical/discover/selftest_github_scan.py
           python practical/discover/selftest_hackernews.py
           python practical/evaluate/selftest_score.py
           python practical/evaluate/selftest_problem_evidence.py
@@ -45,7 +46,7 @@ jobs:
       - name: Discover and evaluate public issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DISCOVERY_QUERY: ${{ inputs.query || 'is:issue is:open label:"help wanted"' }}
+          DISCOVERY_QUERY: ${{ inputs.query || 'is:issue is:open (bug OR broken OR error OR "feature request")' }}
           DISCOVERY_LIMIT: ${{ inputs.limit || '25' }}
         run: |
           python practical/run_cycle.py --query "$DISCOVERY_QUERY" --limit "$DISCOVERY_LIMIT"

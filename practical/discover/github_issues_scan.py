@@ -92,14 +92,9 @@ def is_noisy(item: dict[str, Any], now: datetime | None = None) -> bool:
 
 
 def score_issue(item: dict[str, Any], now: datetime | None = None) -> float:
-    comments = item.get("comments") or 0
-    reactions = (item.get("reactions") or {}).get("total_count", 0)
-    labels = [l.get("name", "").lower() for l in item.get("labels", [])]
     title = (item.get("title") or "").lower()
-    # Engagement is metadata only; ranking must not mistake comments for demand.
+    # Labels and engagement are context only; neither is evidence of user demand.
     score = 0.0
-    if "help wanted" in labels or "good first issue" in labels:
-        score += 8
     if any(word in title for word in TOOLING_WORDS):
         score += 12
     age = age_days(item, now)
@@ -153,7 +148,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Discover real GitHub pain points")
     ap.add_argument(
         "--query",
-        default='is:issue state:open label:"help wanted"',
+        default='is:issue is:open (bug OR broken OR error OR "feature request")',
         help="GitHub search query",
     )
     ap.add_argument("--limit", type=int, default=25)
