@@ -872,9 +872,10 @@ def trend_verdict(wins):
         return "ที่ขนาดใหญ่สุดข้อมูลยังไม่พอจะสรุป"
     (gl, gh), (bl, bh) = last["ci"]["g_nu"], last["ci"]["b_nu"]
     wide = (gh - gl > 0.5) or (bh - bl > 0.4)
+    if wide:
+        return "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป"
     if c:
-        return ("ไม่ขัดแย้งกับ Ising ที่ขนาดใหญ่สุด (ช่วงความไม่แน่นอนครอบค่า Ising ทั้งสองค่า"
-                + ("; แต่ช่วงยังกว้าง ยืนยันได้ไม่แน่นหนา)" if wide else ")"))
+        return "ไม่ขัดแย้งกับ Ising ที่ขนาดใหญ่สุด"
     return "ช่วงความไม่แน่นอนไม่ครอบค่า Ising ที่ขนาดใหญ่สุด: ผู้สมัครที่ควรให้ผู้เชี่ยวชาญตรวจ"
 
 
@@ -1124,6 +1125,8 @@ def selftest(quick):
                        "ci": {"g_nu": (1.0, 2.5), "b_nu": (-0.1, 0.8)}}
     check("classification: broad intervals remain inconclusive, not Ising-compatible",
           classify_ising(broad_candidate) == "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป")
+    check("PCA report verdict: broad intervals remain inconclusive",
+          trend_verdict([( (32, 64, 128), broad_candidate )]) == "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป")
 
     # 10. controls: rules with no possible ordering must not be flagged, the majority rule must
     det = {}
