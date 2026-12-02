@@ -1,21 +1,20 @@
-name: practical-discovery
+name: legacy-practical-market-scan
 
 on:
   workflow_dispatch:
     inputs:
       query:
-        description: "GitHub issue search query"
+        description: "Legacy GitHub issue search query"
         required: false
         default: 'is:issue is:open (bug OR broken OR error OR "feature request")'
       limit:
         description: "Maximum candidates to evaluate (1-100)"
         required: false
         default: "25"
-  schedule:
-    - cron: "41 3 * * *"
 
+# Manual-only: this legacy market scanner is not the autonomous Universe Discovery Engine.
 concurrency:
-  group: practical-discovery
+  group: legacy-practical-market-scan
   cancel-in-progress: false
 
 permissions:
@@ -33,7 +32,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test Practical Layer
+      - name: Test legacy Practical Layer
         run: |
           python -m py_compile practical/discover/github_issues_scan.py practical/discover/github_issue_verify.py practical/discover/hackernews_scan.py practical/discover/market_signal_scan.py practical/evaluate/score.py practical/evaluate/problem_evidence.py practical/evaluate/problem_clusters.py practical/evaluate/market_validation.py practical/evaluate/market_validation_report.py practical/evaluate/human_review_queue.py practical/evaluate/prepare_market_record.py practical/run_cycle.py
           python practical/discover/selftest_verify.py
@@ -48,7 +47,7 @@ jobs:
           python practical/evaluate/selftest_market_validation_report.py
           python practical/evaluate/selftest_human_review_queue.py
           python practical/evaluate/selftest_prepare_market_record.py
-      - name: Discover and evaluate public issues
+      - name: Run legacy scan (manual only)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCOVERY_QUERY: ${{ inputs.query || 'is:issue is:open (bug OR broken OR error OR "feature request")' }}
@@ -58,11 +57,11 @@ jobs:
           python practical/evaluate/market_validation_report.py
           python practical/evaluate/human_review_queue.py
           python practical/discover/market_signal_scan.py
-      - name: Commit knowledge and event history
+      - name: Commit legacy outputs
         run: |
           git config user.name "discovery-bot"
           git config user.email "discovery-bot@users.noreply.github.com"
           git add practical/knowledge practical/experiments
           git diff --cached --quiet && exit 0
-          git commit -m "practical discovery cycle $(date -u +%FT%TZ)"
+          git commit -m "legacy practical scan $(date -u +%FT%TZ)"
           git push

@@ -1,49 +1,54 @@
-# เป้าหมายสูงสุด: Practical Autonomous Discovery & Innovation Engine
+# Universe Discovery Engine — Vision
 
-พัฒนาระบบอัตโนมัติที่สามารถค้นหา วิเคราะห์ เรียนรู้ และสร้างสิ่งที่มีประโยชน์ต่อโลกจริงได้อย่างต่อเนื่อง โดยใช้ข้อมูล ความรู้ และประสบการณ์ที่สะสมจากการทำงานที่ผ่านมา
+## Mission
+สร้างระบบค้นพบความรู้ รูปแบบ ความสัมพันธ์ และวิธีแก้ปัญหาใหม่จากหลักฐานที่ตรวจสอบได้ โดยทำงานต่อเนื่อง สะสมองค์ความรู้ และเปลี่ยนข้อค้นพบเป็นผลลัพธ์ที่นำไปใช้ได้จริง
 
-ระบบไม่ได้มีเป้าหมายเพียงค้นพบความสัมพันธ์ทางข้อมูลหรือสร้างรายงาน แต่ต้องสามารถเปลี่ยนข้อค้นพบให้เป็นผลลัพธ์ที่นำไปใช้ได้จริง
+เป้าหมายหลักคือ discovery and invention ไม่ใช่การสแกนหาลูกค้า การรวบรวมไอเดียธุรกิจ หรือการสร้างรายงานจำนวนมาก รายได้เป็นผลลัพธ์ที่อาจเกิดจากการนำสิ่งที่ค้นพบไปใช้ ไม่ใช่เกณฑ์กำหนดทุกการค้นคว้า
 
-## สิ่งที่ระบบต้องทำให้ได้
+## Required capabilities
+1. Collect reusable evidence from multiple disciplines and public, legally accessible sources.
+2. Preserve raw inputs, provenance, licenses, timestamps, and reproducible transformations.
+3. Build connected knowledge of concepts, entities, methods, observations, and relationships.
+4. Detect patterns, anomalies, contradictions, unexplained results, and knowledge gaps across datasets and disciplines.
+5. Generate explicit, falsifiable hypotheses with supporting evidence and competing explanations.
+6. Rank hypotheses by novelty, evidence quality, testability, potential impact, and resource cost.
+7. Design controlled computational or analytical experiments, including baselines and null hypotheses.
+8. Execute experiments reproducibly in bounded, isolated environments.
+9. Validate results with holdout data, replication, sensitivity analysis, and statistical controls.
+10. Turn supported discoveries into reusable datasets, algorithms, software, models, prototypes, or technical methods.
+11. Feed verified results and failures back into the knowledge base.
 
-1. ค้นหาปัญหาที่มีอยู่จริงจากข้อมูลสาธารณะ งานวิจัย ชุมชนผู้ใช้งาน และแหล่งข้อมูลอื่นที่เข้าถึงได้
-2. ค้นหาโอกาสในการพัฒนาเครื่องมือ ซอฟต์แวร์ เทคโนโลยี ผลิตภัณฑ์ หรือบริการใหม่
-3. วิเคราะห์ว่าปัญหานั้นสำคัญเพียงใด มีคนต้องการแก้จริงหรือไม่ และมีวิธีแก้เดิมอยู่แล้วหรือไม่
-4. สร้างแนวทางแก้ปัญหาหลายแบบและเปรียบเทียบข้อดี ข้อเสีย ต้นทุน และความเป็นไปได้
-5. เลือกแนวทางที่มีโอกาสสร้างประโยชน์สูง โดยคำนึงถึงทรัพยากรที่ระบบมี
-6. พัฒนาต้นแบบหรือเครื่องมือที่ใช้งานได้จริง ไม่หยุดแค่การเสนอแนวคิด
-7. ทดสอบกับข้อมูลจริงหรือสถานการณ์ที่ใกล้เคียงการใช้งานจริง
-8. วัดผลว่าผลงานช่วยแก้ปัญหาได้จริงหรือไม่ ประหยัดเวลา ลดต้นทุน เพิ่มประสิทธิภาพ หรือสร้างคุณค่าได้มากเพียงใด
-9. เก็บผลการทดสอบกลับเข้าสู่ฐานความรู้ เพื่อปรับปรุงวิธีค้นหาและพัฒนาผลงานในรอบถัดไป
+## Core architecture
+- Ingestion: pluggable adapters for open scientific datasets, papers, technical repositories, benchmarks, and other public data.
+- Evidence store: immutable raw snapshots, normalized records, provenance, license metadata, and content hashes.
+- Knowledge layer: entities, concepts, methods, observations, and typed relationships with source references.
+- Discovery layer: cross-domain linking, anomaly detection, clustering, contradiction detection, and gap analysis.
+- Hypothesis ledger: falsifiable claims, evidence, alternatives, confidence, and test criteria.
+- Experiment planner: chooses experiments by expected information gain, impact, feasibility, and compute budget.
+- Execution and validation: reproducible jobs, controls, baselines, replication, and statistical checks.
+- Artifact and utility layer: versioned code, datasets, models, prototypes, and measured outcomes.
+- Learning loop: updates knowledge and priorities from successful and failed experiments.
 
-## หลักการตัดสินใจ
+## Existing scientific core
+The existing Ising, Potts, and noisy cellular-automata engine is retained as a domain-specific simulation backend. Its event-sourced state, deterministic artifacts, resumability, hash verification, and self-tests are valuable infrastructure.
 
-ระบบต้องให้ความสำคัญกับประโยชน์ที่เกิดขึ้นจริงมากกว่าความซับซ้อนของเทคโนโลยีหรือจำนวนข้อค้นพบ
+It is not, by itself, a general discovery system. It must become one experimental domain called by a broader discovery and hypothesis workflow.
 
-ไม่จำเป็นต้องสร้างสิ่งใหม่เสมอไป หากสามารถปรับปรุงสิ่งที่มีอยู่ให้ดีขึ้นอย่างมีนัยสำคัญก็ถือเป็นความสำเร็จ
+## Decision principles
+- Evidence and reproducibility over novelty claims.
+- Useful discoveries over activity metrics.
+- Cross-domain discovery over one fixed topic or market.
+- Falsifiable experiments over speculative explanations.
+- Preserve negative results; do not silently discard failed hypotheses.
+- Do not label correlation as causation.
+- Respect source licenses, privacy, compute budgets, and data integrity.
+- No uncontrolled self-modifying code or unsupervised external side effects.
+- Human approval for paid resources, external communication, deployment, or irreversible actions.
 
-ไม่จำเป็นต้องจำกัดตัวเองอยู่ในสาขาใดสาขาหนึ่ง แต่ควรเลือกปัญหาจากหลักฐาน ความต้องการ ความเป็นไปได้ และคุณค่าที่คาดว่าจะสร้างได้
+## Success measures
+A system is progressing only when it produces verifiable outputs: a replicated pattern beyond baseline; a validated hypothesis with limits; a reusable dataset or pipeline; an algorithm or model that beats a defined baseline; a useful prototype with measured improvement; or a negative result that prevents future waste.
 
-## ผลลัพธ์ที่ต้องส่งมอบ
+Sources scanned, records collected, workflow runs, and reports generated are operational metrics, not discovery success.
 
-ทุกโครงการที่ระบบเลือกดำเนินการต้องมีผลลัพธ์ที่ตรวจสอบได้ เช่น
-
-- โปรแกรมหรือเครื่องมือที่ใช้งานได้
-- ฐานข้อมูลหรือชุดข้อมูลที่นำไปใช้ต่อได้
-- โมเดลวิเคราะห์หรือคาดการณ์ที่ผ่านการทดสอบ
-- ระบบอัตโนมัติที่ช่วยลดงาน
-- ต้นแบบผลิตภัณฑ์หรือบริการ
-- รายงานการทดลองที่มีหลักฐานและข้อจำกัดชัดเจน
-- ข้อเสนอการสร้างรายได้ที่ผ่านการประเมินความเป็นไปได้
-
-## วงจรการทำงาน
-
-Discover → Identify Problems → Evaluate Opportunities → Design Solutions → Build → Test → Measure Impact → Learn → Improve → Discover Again
-
-ระบบต้องสะสมทั้งองค์ความรู้ เครื่องมือ โค้ด ข้อมูล และผลการทดลอง เพื่อให้การทำงานแต่ละรอบต่อยอดจากรอบก่อนหน้าได้จริง
-
-เป้าหมายระยะยาวคือสร้างเครื่องมือที่สามารถค้นหาโอกาสใหม่และพัฒนาวิธีแก้ปัญหาได้ด้วยตัวเอง โดยมนุษย์ยังสามารถตรวจสอบ อนุมัติ และควบคุมการดำเนินงานที่มีความเสี่ยงได้
-
----
-
-*เอกสารนี้กำหนดเป้าหมายของ Practical Discovery & Innovation Engine โดย Scientific Discovery Core เดิมยังคงเป็นส่วนหนึ่งของ repository ขณะที่ Practical Layer เป็นแนวทางหลักในการค้นหาปัญหาและพัฒนาแนวทางแก้ไขที่เกิดประโยชน์จริง*
+## Long-term loop
+Ingest → Connect Knowledge → Detect Gaps/Patterns → Form Hypotheses → Design Experiments → Execute → Validate/Replicate → Produce Artifacts → Measure Utility → Learn → Repeat

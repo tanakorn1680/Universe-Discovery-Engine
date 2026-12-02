@@ -1,55 +1,49 @@
-# Practical Discovery & Innovation Engine
+# Universe Discovery Engine
 
-ระบบค้นหาปัญหาและโอกาสจากข้อมูลจริง ประเมินหลักฐาน คัดเลือกแนวทางแก้ไข และพัฒนาต้นแบบที่สร้างประโยชน์ได้จริง โดยเก็บประวัติการทดลองให้ตรวจสอบย้อนหลังได้
+ระบบค้นพบความรู้ รูปแบบ และความสัมพันธ์ใหม่จากข้อมูลหลายสาขา ตั้งสมมติฐานที่ตรวจสอบได้ ออกแบบและรันการทดลองอย่างทำซ้ำได้ แล้วเปลี่ยนข้อค้นพบที่ผ่านการตรวจสอบเป็นเครื่องมือ ข้อมูล โมเดล หรือผลงานที่ใช้งานจริง
 
-> Repository name ที่แนะนำ: `Practical-Discovery-Innovation-Engine`
+เป้าหมายหลักคือการค้นพบและสร้างสิ่งที่มีประโยชน์ ไม่ใช่ระบบค้นหาลูกค้าหรือระบบสแกนตลาด
 
-## ขอบเขตระบบ
+## Architecture
+อ่าน VISION.md และ UNIVERSE_DISCOVERY_ARCHITECTURE.md สำหรับเป้าหมายและสถาปัตยกรรมหลัก
 
-### Practical Discovery Layer — งานหลักในปัจจุบัน
+1. Ingestion — รับข้อมูลสาธารณะจากหลายสาขา โดยเก็บแหล่งที่มาและสิทธิ์การใช้งาน
+2. Evidence Store — เก็บข้อมูลดิบและข้อมูลที่แปลงแล้วอย่างตรวจสอบย้อนหลังได้
+3. Knowledge Layer — เชื่อมโยงแนวคิด วิธีการ ผลการสังเกต และหลักฐาน
+4. Discovery — ตรวจหารูปแบบ ความผิดปกติ ความขัดแย้ง และช่องว่างความรู้
+5. Hypothesis — สร้างสมมติฐานที่ทดสอบและหักล้างได้
+6. Experiment — ออกแบบการทดลอง มี baseline, controls และงบประมาณ
+7. Validation — ทำซ้ำ ทดสอบกับข้อมูลที่กันไว้ และวิเคราะห์ความไว
+8. Artifacts — ส่งมอบโค้ด ชุดข้อมูล โมเดล อัลกอริทึม หรือต้นแบบ
+9. Learning — บันทึกผลสำเร็จและความล้มเหลวเพื่อกำหนดการค้นคว้ารอบต่อไป
 
-- ค้นหาปัญหาจาก GitHub Issues และ Ask HN
-- สแกนเรื่องเล่าสาธารณะบน Hacker News ที่มีสัญญาณการจ่ายเงิน การค้นหาซอฟต์แวร์ทดแทน และการเปรียบเทียบราคา โดยแยกเป็น market leads ไม่ปะปนกับหลักฐานการซื้อจริง
-- กรองข้อมูลรบกวน ตรวจสถานะ GitHub และเก็บ provenance ของแต่ละแหล่ง
-- ประเมินช่องว่าง ความเป็นไปได้ และผลกระทบ โดยไม่ใช้จำนวนคอมเมนต์เป็นคะแนนความต้องการซื้อ
-- สกัดสัญญาณปัญหาและจัดกลุ่มรายการที่อาจซ้ำกัน เพื่อให้มนุษย์ตรวจสอบ
-- บันทึกผลรอบการค้นหา รายงาน และ hash-chained event history
+## Existing components
 
-เริ่มดูผลล่าสุดที่ [`practical/knowledge/latest.md`](practical/knowledge/latest.md) และสัญญาณตลาดเบื้องต้นที่ [`practical/knowledge/market_signals_latest.md`](practical/knowledge/market_signals_latest.md) เกณฑ์ตรวจสอบโอกาสที่ [`practical/knowledge/OPPORTUNITY_VALIDATION.md`](practical/knowledge/OPPORTUNITY_VALIDATION.md) และแบบบันทึกหลักฐานตลาดที่ [`practical/knowledge/MARKET_VALIDATION.md`](practical/knowledge/MARKET_VALIDATION.md)
+### Scientific experiment core
+engine.py เป็น backend การทดลองเชิงจำลองในโดเมน Ising 2D, Potts q=3 และ noisy cellular-automata family (PCA)
 
-### Scientific Discovery Core — งานวิจัย/การทดลองเดิม
+คำสั่งที่รองรับ:
+- python engine.py plan
+- python engine.py work --budget-seconds 600
+- python engine.py analyze
+- python engine.py verify
+- python engine.py status
+- python engine.py selftest --quick
 
-- Ising 2D, Potts q=3 และ noisy cellular-automata experiments
-- event-sourced state, resumable runs และรายงานผลการทดลอง
-- ดูรายละเอียดได้ใน [`VISION.md`](VISION.md), [`ROADMAP.md`](ROADMAP.md) และรายงาน `report*.md`
+เลือกโดเมนด้วย DE_MISSION=ising|potts3|pca ตามที่ engine รองรับ
 
-## วงจรการทำงานเป้าหมาย
+### Legacy practical scanner
+โฟลเดอร์ practical/ มีตัวทดลองเดิมสำหรับสแกน GitHub Issues และ Hacker News เพื่อประเมินปัญหา/ตลาด งานนี้ถูกเก็บไว้เป็นโมดูลรอง ไม่ใช่แกนหลักของ Universe Discovery Engine
 
-`Discover → Verify → Evaluate → Validate → Prototype → Test → Measure → Learn`
+Workflow practical-discovery เปลี่ยนเป็น manual-only เพื่อไม่ใช้รอบอัตโนมัติกับการสแกนตลาดที่ไม่ตรงเป้าหมาย
 
-ปัจจุบันระบบทำงานอัตโนมัติในขั้นค้นหาและประเมินเบื้องต้น ส่วนการยืนยันตลาด การเลือกสร้าง การติดต่อบุคคลภายนอก การซื้อ และการ deploy ต้องผ่านการตรวจสอบ/อนุมัติจากมนุษย์
+## Current development priority
+ดู ROADMAP.md สำหรับลำดับการพัฒนา เป้าหมายถัดไปคือสร้าง evidence/knowledge/hypothesis layer ที่เชื่อมกับ scientific experiment core โดยไม่เขียนทับระบบเดิม
 
-## การรัน Practical Layer
-
-GitHub Actions workflow: **practical-discovery** (ทำงานตามกำหนดเวลาและสั่งรันเองได้)
-
-ทดสอบในเครื่อง:
-
-```bash
-python -m py_compile practical/discover/*.py practical/evaluate/*.py practical/run_cycle.py
-python practical/evaluate/selftest_market_validation.py
-python practical/discover/selftest_verify.py
-python practical/discover/selftest_hackernews.py
-python practical/evaluate/selftest_score.py
-python practical/evaluate/selftest_problem_evidence.py
-python practical/evaluate/selftest_problem_clusters.py
-python practical/evaluate/selftest_cycle.py
-```
-
-## หลักการสำคัญ
-
-- คะแนนเป็น heuristic สำหรับจัดลำดับตรวจสอบ ไม่ใช่หลักฐานความต้องการของตลาด
-- การพบข้อความคล้ายกันไม่ใช่การยืนยันปัญหาอย่างอิสระ
-- GitHub และ Ask HN ไม่ใช่ตัวแทนผู้ใช้หรือตลาดทั้งหมด
-- ไม่สร้างประมาณการรายได้โดยไม่มีสมมติฐานผู้ซื้อ ราคา และ conversion ที่ระบุชัด
-- ไม่มี auto-merge, auto-deploy, auto-purchase หรือการติดต่อภายนอกโดยอัตโนมัติ
+## Engineering rules
+- Preserve provenance, content hashes, reproducibility, resumability, and event history.
+- Every hypothesis must specify evidence, alternative explanations, and a falsifiable test.
+- Every claimed discovery must be compared with a baseline and replicated where feasible.
+- Keep raw data immutable; transformations are versioned.
+- Respect dataset licenses and source terms.
+- No revenue, novelty, or scientific claim without supporting evidence.
