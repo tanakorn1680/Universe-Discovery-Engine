@@ -15,7 +15,9 @@ def test_prefills_only_candidate_metadata():
     assert record["candidate"]["problem_statement"] == "A Culture Bug / in CMS"
     assert record["candidate"]["source_url"] == "https://example.com/issues/1"
     assert record["candidate"]["retrieved_at"] == ""
+    assert record["schema"] == 2
     assert record["evidence"]["independent_user_reports"] == 0
+    assert record["evidence"]["independent_report_sources"] == []
     assert record["evidence"]["alternatives_reviewed"] == []
     assert record["evidence"]["willingness_to_pay_evidence"] == ""
     assert record["review"]["decision"] == "pending"
