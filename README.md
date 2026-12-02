@@ -1,44 +1,53 @@
-# Discovery Engine V1.2 → V1.3 (in progress)
+# Practical Discovery & Innovation Engine
 
-เครื่องยนต์ค้นพบแบบ event-sourced ไม่มี LLM ในวงจร ใช้ simulation เป็นผู้ตัดสิน  
-เป้าหมายของ V0: ค้นพบ phase transition (Tc, เลขชี้กำลัง) เอง โดยไม่ถูกบอกค่า
+ระบบค้นหาปัญหาและโอกาสจากข้อมูลจริง ประเมินหลักฐาน คัดเลือกแนวทางแก้ไข และพัฒนาต้นแบบที่สร้างประโยชน์ได้จริง โดยเก็บประวัติการทดลองให้ตรวจสอบย้อนหลังได้
 
-> **เป้าหมายสูงสุด** → [VISION.md](VISION.md)  
-> **แผนการพัฒนา** → [ROADMAP.md](ROADMAP.md)  
-> **Practical Layer** → [practical/](practical/)
+> Repository name ที่แนะนำ: `Practical-Discovery-Innovation-Engine`
 
-## โจทย์ปัจจุบัน
+## ขอบเขตระบบ
 
-- `ising` : Ising 2 มิติ → `report.md`
-- `potts3`: Potts q=3 (held-out) → `report-potts3.md`
-- `pca`   : noisy CA family (32 rules) → `report-pca.md`
-- `perc`  : 2D site percolation (held-out, V1.3) — กำลังเพิ่ม
+### Practical Discovery Layer — งานหลักในปัจจุบัน
 
-## สถานะ V1.3 (2026-12-02)
+- ค้นหาปัญหาจาก GitHub Issues และ Ask HN
+- กรองข้อมูลรบกวน ตรวจสถานะ GitHub และเก็บ provenance ของแต่ละแหล่ง
+- ประเมินช่องว่าง ความเป็นไปได้ และผลกระทบ โดยไม่ใช้จำนวนคอมเมนต์เป็นคะแนนความต้องการซื้อ
+- สกัดสัญญาณปัญหาและจัดกลุ่มรายการที่อาจซ้ำกัน เพื่อให้มนุษย์ตรวจสอบ
+- บันทึกผลรอบการค้นหา รายงาน และ hash-chained event history
 
-- ออกแบบและ implement 2D site percolation + null_short แล้ว (local)
-- worker.yml อัปเดตให้รวม perc แล้ว
-- กำลังจัดการการ push ไฟล์ engine.py ขนาดใหญ่
-- เริ่ม scaffold Practical Layer แล้ว (ดู `practical/`)
+เริ่มดูผลล่าสุดที่ [`practical/knowledge/latest.md`](practical/knowledge/latest.md) และเกณฑ์ตรวจสอบโอกาสที่ [`practical/knowledge/OPPORTUNITY_VALIDATION.md`](practical/knowledge/OPPORTUNITY_VALIDATION.md)
 
-## เริ่มจากมือถือ (ไม่มีค่าใช้จ่าย)
+### Scientific Discovery Core — งานวิจัย/การทดลองเดิม
 
-1. สร้าง repo ใหม่บน GitHub แบบ **Public**
-2. เพิ่มไฟล์ `engine.py`, `.github/workflows/worker.yml`, `.gitignore`, `README.md`
-3. แท็บ Actions > discovery-worker > Run workflow
-4. รอจบ แล้วเปิดรายงานใน repo; รันซ้ำเพื่อให้ระบบเลือกการทดลองรอบถัดไป
+- Ising 2D, Potts q=3 และ noisy cellular-automata experiments
+- event-sourced state, resumable runs และรายงานผลการทดลอง
+- ดูรายละเอียดได้ใน [`VISION.md`](VISION.md), [`ROADMAP.md`](ROADMAP.md) และรายงาน `report*.md`
 
-## แต่ละรอบทำอะไร
+## วงจรการทำงานเป้าหมาย
 
-`verify` → `plan` → `work` → `analyze` → commit state กลับเข้า repo
+`Discover → Verify → Evaluate → Validate → Prototype → Test → Measure → Learn`
 
-## ความทนทาน
+ปัจจุบันระบบทำงานอัตโนมัติในขั้นค้นหาและประเมินเบื้องต้น ส่วนการยืนยันตลาด การเลือกสร้าง การติดต่อบุคคลภายนอก การซื้อ และการ deploy ต้องผ่านการตรวจสอบ/อนุมัติจากมนุษย์
 
-state ทั้งหมดอยู่ใน `state*/events.jsonl` (hash chain, append-only) กับ `state*/artifacts/`
+## การรัน Practical Layer
 
-## ทดสอบระบบเอง
+GitHub Actions workflow: **practical-discovery** (ทำงานตามกำหนดเวลาและสั่งรันเองได้)
+
+ทดสอบในเครื่อง:
 
 ```bash
-python engine.py selftest
-python engine.py selftest --quick
+python -m py_compile practical/discover/*.py practical/evaluate/*.py practical/run_cycle.py
+python practical/discover/selftest_verify.py
+python practical/discover/selftest_hackernews.py
+python practical/evaluate/selftest_score.py
+python practical/evaluate/selftest_problem_evidence.py
+python practical/evaluate/selftest_problem_clusters.py
+python practical/evaluate/selftest_cycle.py
 ```
+
+## หลักการสำคัญ
+
+- คะแนนเป็น heuristic สำหรับจัดลำดับตรวจสอบ ไม่ใช่หลักฐานความต้องการของตลาด
+- การพบข้อความคล้ายกันไม่ใช่การยืนยันปัญหาอย่างอิสระ
+- GitHub และ Ask HN ไม่ใช่ตัวแทนผู้ใช้หรือตลาดทั้งหมด
+- ไม่สร้างประมาณการรายได้โดยไม่มีสมมติฐานผู้ซื้อ ราคา และ conversion ที่ระบุชัด
+- ไม่มี auto-merge, auto-deploy, auto-purchase หรือการติดต่อภายนอกโดยอัตโนมัติ

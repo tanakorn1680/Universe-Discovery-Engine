@@ -1,4 +1,4 @@
-# Roadmap: Practical Autonomous Discovery & Innovation Engine
+# Roadmap: Practical Discovery & Innovation Engine
 
 ## Current Status (2026-12-02)
 

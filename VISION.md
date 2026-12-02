@@ -46,4 +46,4 @@ Discover → Identify Problems → Evaluate Opportunities → Design Solutions �
 
 ---
 
-*เอกสารนี้เป็นเป้าหมายสูงสุดของ Universe Discovery Engine ระบบปัจจุบัน (V0/V1) เน้นการค้นพบ phase transition ในแบบจำลองทางฟิสิกส์ด้วย simulation แบบ event-sourced โดยไม่มี LLM ในวงจรหลัก เพื่อพิสูจน์แนวคิดของการค้นพบอัตโนมัติที่ตรวจสอบได้และ resume ได้*
+*เอกสารนี้กำหนดเป้าหมายของ Practical Discovery & Innovation Engine โดย Scientific Discovery Core เดิมยังคงเป็นส่วนหนึ่งของ repository ขณะที่ Practical Layer เป็นแนวทางหลักในการค้นหาปัญหาและพัฒนาแนวทางแก้ไขที่เกิดประโยชน์จริง*
