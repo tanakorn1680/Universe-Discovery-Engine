@@ -768,6 +768,9 @@ def classify_ising(est):
         c = ci_contains_ising(est)
         if c is None:
             return "พบสัญญาณ แต่ข้อมูลยังไม่พอจัดกลุ่ม"
+        (gl, gh), (bl, bh) = est["ci"]["g_nu"], est["ci"]["b_nu"]
+        if (gh - gl) > 0.5 or (bh - bl) > 0.4:
+            return "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป"
         return "ไม่ขัดแย้งกับ Ising (ที่ขนาดใหญ่)" if c else "ไม่เข้ากับ Ising class: ผู้สมัครที่ต้องตรวจเพิ่ม"
     lo, hi = est["ci"]["g_nu"]
     if lo is None or hi - lo > 1.2:
