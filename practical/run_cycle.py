@@ -59,14 +59,16 @@ def markdown_report(payload: dict[str, Any]) -> str:
         f"- Run: {payload['timestamp']}",
         f"- Query: `{payload['query']}`",
         f"- Raw issues: {payload['raw_count']}",
-        f"- Passed noise filters: {payload['filtered_count']}",
+        f"- Passed initial filters: {payload['filtered_count']}",
+        f"- Verified open: {payload['verified_open_count']}",
+        f"- Verification unavailable: {payload['verification_unavailable_count']}",
         f"- Evaluated: {len(payload['evaluations'])}",
         "",
-        "> Scores are heuristic triage, not proof of demand or validation. No project is built or external action taken automatically.",
+        "> Scores are heuristic triage, not proof of demand. Unverified issues cannot be pursued automatically.",
         "",
         "## Highest-scoring candidates",
         "",
-        "| Recommendation | Score | Feasibility | Candidate | Reasons |",
+        "| Recommendation | Verified | Score | Candidate | Reasons |",
         "|---|---:|---:|---|---|",
     ]
     for item in payload["evaluations"][:15]:
@@ -74,9 +76,10 @@ def markdown_report(payload: dict[str, Any]) -> str:
         url = item["url"]
         candidate = f"[{title}]({url})" if url.startswith("https://") else title
         reasons = "; ".join(item["reasons"]).replace("|", "\\|")
+        verification = item.get("verification") or {}
+        verified = "open" if verification.get("is_open") else ("closed" if verification.get("checked") else "unknown")
         rows.append(
-            f"| {item['recommendation']} | {item['total']:.2f} | "
-            f"{item['feasibility_score']:.1f} | {candidate} | {reasons} |"
+            f"| {item['recommendation']} | {verified} | {item['total']:.2f} | {candidate} | {reasons} |"
         )
     rows += [
         "",
