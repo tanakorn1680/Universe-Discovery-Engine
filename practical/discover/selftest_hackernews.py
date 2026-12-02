@@ -20,7 +20,10 @@ def main() -> None:
     assert to_candidate({"objectID": "11", "title": "Tell HN: This is not a user question"}) is None
     assert to_candidate({"objectID": "10", "title": ""}) is None
     assert to_candidate({"objectID": "12", "title": "Ask HN: What are your favorite books?"}) is None
-    assert to_candidate({"objectID": "13", "title": "Ask HN: What is your workaround for repetitive spreadsheet exports?"}) is not None
+    # Generic discussion wording must not pass on a stray mention of manual work.
+    assert to_candidate({"objectID": "14", "title": "Ask HN: How do you maintain APIs?", "story_text": "Some teams do this manually."}) is None
+    assert to_candidate({"objectID": "13", "title": "Ask HN: What is your workaround for repetitive spreadsheet exports?", "story_text": "I spend 4 hours every week doing this manually."}) is not None
+    assert to_candidate({"objectID": "15", "title": "Ask HN: What tools do you use?", "story_text": "We waste several hours each week on repetitive exports."}) is not None
     print("ok: Hacker News normalization and unverified-source handling")
 
 

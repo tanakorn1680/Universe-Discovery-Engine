@@ -3,22 +3,30 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.parse
 import urllib.request
 from typing import Any
 
 BASE = "https://hn.algolia.com/api/v1/search_by_date"
+# Topic terms alone are not enough: require a concrete friction statement too.
 PROBLEM_TERMS = (
-    "problem", "broken", "pain", "manual", "repetitive", "tedious",
-    "workaround", "expensive", "slow", "missing", "frustrating", "hours",
-    "automate", "automation", "workflow", "spreadsheet", "bottleneck",
-    "unreliable", "struggle", "waste", "time-consuming",
+    "broken", "pain", "repetitive", "tedious", "workaround", "expensive",
+    "slow", "missing", "frustrating", "bottleneck", "unreliable",
+    "time-consuming", "error-prone", "painful",
+)
+PAIN_PATTERNS = (
+    re.compile(r"\b(?:i|we)\s+(?:have to|need to|spend|waste|lose|struggle|keep|still|cannot|can't)\b"),
+    re.compile(r"\b(?:takes|taking)\s+(?:me|us|about|around)?\s*\d+\s+(?:minutes?|hours?|days?|weeks?)\b"),
+    re.compile(r"\b(?:every day|every week|daily|weekly)\b.{0,100}\b(?:manual|hours?|repetitive|tedious|workaround|broken)\b"),
 )
 
 
 def has_problem_signal(title: str, body: str) -> bool:
     text = f"{title} {body}".lower()
-    return any(term in text for term in PROBLEM_TERMS)
+    topic_signal = any(term in text for term in PROBLEM_TERMS)
+    concrete_pain = any(pattern.search(text) for pattern in PAIN_PATTERNS)
+    return topic_signal and concrete_pain
 
 
 def search_ask_hn(query: str, limit: int = 10) -> list[dict[str, Any]]:
@@ -52,6 +60,8 @@ def to_candidate(hit: dict[str, Any]) -> dict[str, Any] | None:
         "source_id": object_id,
         "comments": int(hit.get("num_comments") or 0),
         "labels": ["ask_hn"],
+        "intake_quality": "topic_and_concrete_friction_signal",
+        "intake_note": "Keyword and explicit friction-pattern match; not verified demand.",
         "created_at": hit.get("created_at"),
         "updated_at": hit.get("updated_at") or hit.get("created_at"),
         "verification": {

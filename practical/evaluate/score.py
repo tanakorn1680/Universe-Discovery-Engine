@@ -81,11 +81,11 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
 
     activity = min(10.0, math.log1p(comments) * 1.6)
     if comments >= 20:
-        reasons.append(f"Engagement {comments} comments (log-scaled, not linear)")
+        reasons.append(f"Public activity context only: {comments} comments (excluded from opportunity score)")
     elif comments >= 5:
-        reasons.append(f"Some engagement ({comments} comments)")
+        reasons.append(f"Public activity context only: {comments} comments (excluded from opportunity score)")
     else:
-        reasons.append("Little public engagement")
+        reasons.append("Low public activity (context only; not evidence of demand)")
 
     gap = 4.0
     if any(x in labels for x in ("help wanted", "good first issue")):
