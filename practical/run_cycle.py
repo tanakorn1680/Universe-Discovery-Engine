@@ -66,7 +66,7 @@ def markdown_report(payload: dict[str, Any]) -> str:
         f"- Verification unavailable: {payload['verification_unavailable_count']}",
         f"- Evaluated: {len(payload['evaluations'])}",
         "",
-        "> Scores are heuristic triage, not proof of demand. Unverified issues cannot be pursued automatically.",
+        "> Scores are heuristic triage, not proof of demand. Comment activity is not willingness to pay. Unverified or weak-evidence issues cannot be pursued automatically.",
         "",
         "## Highest-scoring candidates",
         "",
@@ -92,6 +92,7 @@ def markdown_report(payload: dict[str, Any]) -> str:
         "- `pursue` means eligible for human review, not automatic approval to build.",
         "- Verify the issue is still open, understand its context, and check existing solutions before selecting a prototype.",
         "- Evidence count is textual clue coverage only, not a probability or market-demand score.",
+        "- A pursue label only opens human review; willingness to pay and business viability remain unverified.",
         "- Human review must validate affected users, frequency, cost, and existing alternatives.",
         "- Do not infer market demand from comments alone.",
         "",
@@ -136,8 +137,15 @@ def main() -> None:
     evidence_by_url = {item.get("url"): extract_problem_evidence(item) for item in candidates}
     for item in evaluations:
         verification = verification_by_url.get(item.get("url"), {})
-        item["problem_evidence"] = evidence_by_url.get(item.get("url"), {})
+        evidence = evidence_by_url.get(item.get("url"), {})
+        item["problem_evidence"] = evidence
         item["verification"] = verification
+        if item["recommendation"] == "pursue" and (
+            evidence.get("evidence_categories", 0) < 3
+            or evidence.get("has_negative_context")
+        ):
+            item["recommendation"] = "watch"
+            item["reasons"].append("Problem evidence is insufficient or contains resolution signals; human validation required")
         if verification.get("checked") and not verification.get("is_open"):
             item["recommendation"] = "skip"
             item["reasons"].append("Fresh verification: issue is closed or is a pull request")
