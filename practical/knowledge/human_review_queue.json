@@ -1,15 +1,68 @@
 {
   "schema": 1,
-  "source_run_timestamp": "2026-12-02T08:47:44.914184+00:00",
+  "source_run_timestamp": "2026-12-02T08:52:22.111076+00:00",
   "candidate_count": 27,
-  "review_queue_count": 0,
+  "review_queue_count": 2,
   "excluded_counts": {
-    "skipped": 27,
+    "skipped": 25,
     "not_verified_open": 0,
     "weak_problem_evidence": 0,
     "malformed": 0
   },
-  "review_queue": [],
+  "review_queue": [
+    {
+      "title": "Night bot status",
+      "url": "https://github.com/Jlore-Studios/JackiOh/issues/148",
+      "source": "github",
+      "recommendation": "watch",
+      "evidence_categories": 2,
+      "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+      "independent_confirmation_status": "not_assessed",
+      "market_validation_status": "unverified",
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "gap_score": 4.0,
+      "original_triage_score": 5.78,
+      "review_priority_score": 4.4,
+      "review_status": "human_review_required",
+      "required_next_steps": [
+        "Read the full source discussion and reproduce the problem independently.",
+        "Identify affected user types and obtain independent confirmations outside this issue.",
+        "Measure frequency and user impact; record the method and raw observations.",
+        "Review existing products, built-in features, and workarounds.",
+        "Define a small prototype experiment and measurable pass/fail threshold.",
+        "Validate buyer, budget, price, and willingness to pay before any commercial claim."
+      ],
+      "build_approval": false,
+      "market_validated": false
+    },
+    {
+      "title": "No CI workflow runs kubeconform on pull requests",
+      "url": "https://github.com/shikanime-labs/manifests/issues/3579",
+      "source": "github",
+      "recommendation": "watch",
+      "evidence_categories": 2,
+      "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+      "independent_confirmation_status": "not_assessed",
+      "market_validation_status": "unverified",
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "gap_score": 4.0,
+      "original_triage_score": 5.03,
+      "review_priority_score": 3.88,
+      "review_status": "human_review_required",
+      "required_next_steps": [
+        "Read the full source discussion and reproduce the problem independently.",
+        "Identify affected user types and obtain independent confirmations outside this issue.",
+        "Measure frequency and user impact; record the method and raw observations.",
+        "Review existing products, built-in features, and workarounds.",
+        "Define a small prototype experiment and measurable pass/fail threshold.",
+        "Validate buyer, budget, price, and willingness to pay before any commercial claim."
+      ],
+      "build_approval": false,
+      "market_validated": false
+    }
+  ],
   "human_approval_required": true,
   "build_approval_granted": false,
   "market_validation_claim_allowed": false,

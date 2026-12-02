@@ -1,8 +1,8 @@
 # Human review queue
 
-- Source cycle: 2026-12-02T08:47:44.914184+00:00
+- Source cycle: 2026-12-02T08:52:22.111076+00:00
 - Candidates evaluated: 27
-- Items eligible for human review: 0
+- Items eligible for human review: 2
 - Build approval granted: **no**
 - Market validation claim allowed: **no**
 
@@ -14,7 +14,8 @@ Independent confirmations, buyer identity, budget, and willingness to pay remain
 
 | Priority | Evidence | Candidate | Source |
 |---:|---:|---|---|
-| — | — | No candidates currently meet the review gate | — |
+| 4.40 | 2/5 | [Night bot status](https://github.com/Jlore-Studios/JackiOh/issues/148) | github |
+| 3.88 | 2/5 | [No CI workflow runs kubeconform on pull requests](https://github.com/shikanime-labs/manifests/issues/3579) | github |
 
 ## Required human checks
 
