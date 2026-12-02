@@ -1,6 +1,6 @@
 # Roadmap: จาก Scientific Discovery Engine สู่ Practical Autonomous Discovery & Innovation Engine
 
-## สถานะปัจจุบัน (V0 / V1.2)
+## สถานะปัจจุบัน (V1.2 → V1.3 in progress)
 
 - Event-sourced discovery engine ที่ค้นหา phase transition ใน Ising 2D, Potts q=3 และ noisy cellular automata
 - ไม่มี LLM ในวงจรหลัก (ใช้ simulation เป็นผู้ตัดสิน)
@@ -8,19 +8,30 @@
 - ผ่าน self-test: null battery, planted law, known-answer, crash-resume, second-engine consistency
 - รายงานผลพร้อม CI และ assumption ledger ที่ชัดเจน
 
+### ความคืบหน้า V1.3 (เริ่มแล้ว 2026-12-02)
+
+- [x] ออกแบบ mission ใหม่: **2D Site Percolation** (held-out)
+- [x] Implement sim_perc / sim_perc_ref (Union-Find)
+- [x] เพิ่ม null_short (surrogate ที่รักษา short-range correlation)
+- [x] ขยาย selftest ข้อ 11-12
+- [x] อัปเดต worker.yml ให้รวม perc
+- [ ] Push engine.py เวอร์ชันสมบูรณ์ (ติดปัญหาขนาดไฟล์ตอนอัปโหลดผ่าน connector — ไฟล์พร้อมใน local)
+- [ ] รัน selftest + worker รอบแรกของ perc
+
 ## เป้าหมายระยะสั้น (V1.x – V2)
 
 1. **ขยาย mission ใหม่** ที่ยังอยู่ในกรอบ simulation/scientific discovery
-   - โมเดลอื่น ๆ (เช่น XY model, percolation, spin glasses)
-   - การค้นหา observable เอง (ไม่ใช่ชุด moment ที่ hard-code)
-   - Clean-room R2/R3 สำหรับ reference engines
+   - [x] 2D site percolation (กำลังทำ)
+   - [ ] โมเดลอื่น ๆ (XY model, spin glasses, percolation variants)
+   - [ ] การค้นหา observable เอง (ไม่ใช่ชุด moment ที่ hard-code)
+   - [ ] Clean-room R2/R3 สำหรับ reference engines
 
 2. **ปรับปรุง robustness**
-   - Surrogate null models ที่รักษา autocorrelation
-   - Multi-seed / multi-size scaling ที่เข้มงวดขึ้น
-   - Automated experiment design ที่ดีขึ้น (Bayesian / information-theoretic)
+   - [x] Surrogate null models ที่รักษา short-range correlation (null_short)
+   - [ ] Multi-seed / multi-size scaling ที่เข้มงวดขึ้น
+   - [ ] Automated experiment design ที่ดีขึ้น (Bayesian / information-theoretic)
 
-## เป้าหมายระยะกลาง (V3 – Practical Layer)
+## เป้าหมายระยะกลาง (V3 – Practical Layer) — เริ่ม scaffold แล้ว
 
 เริ่มเพิ่มชั้นที่เชื่อมกับโลกจริง โดยยังคงหลักการ event-sourced + measurable impact:
 
