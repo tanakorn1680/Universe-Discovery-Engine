@@ -143,7 +143,7 @@ def markdown_report(payload: dict[str, Any]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--query", default='is:issue is:open label:"help wanted"')
+    parser.add_argument("--query", default='is:issue is:open (bug OR broken OR error OR "feature request")')
     parser.add_argument("--limit", type=int, default=25)
     args = parser.parse_args()
     if not 1 <= args.limit <= 100:
@@ -182,7 +182,7 @@ def main() -> None:
     source_by_url = {item.get("url"): item.get("source", "github") for item in candidates}
     verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
     evidence_by_url = {item.get("url"): extract_problem_evidence(item) for item in candidates}
-    for item in evaluations:
+    for index, item in enumerate(evaluations):
         verification = verification_by_url.get(item.get("url"), {})
         evidence = evidence_by_url.get(item.get("url"), {})
         item["problem_evidence"] = evidence
@@ -196,6 +196,7 @@ def main() -> None:
         elif not verification.get("checked") and item["recommendation"] == "pursue":
             item["recommendation"] = "watch"
             item["reasons"].append("Fresh verification unavailable; cannot pursue")
+        evaluations[index] = item
 
     now = datetime.now(timezone.utc)
     payload: dict[str, Any] = {
