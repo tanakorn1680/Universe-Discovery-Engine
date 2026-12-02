@@ -53,6 +53,9 @@ def build_queue(payload: dict[str, Any]) -> dict[str, Any]:
             "source": str(item.get("source") or "unknown"),
             "recommendation": str(item.get("recommendation") or "watch"),
             "evidence_categories": evidence_count,
+            "evidence_interpretation": "textual clues extracted from one source record; not independent confirmations",
+            "independent_confirmation_status": "not_assessed",
+            "market_validation_status": "unverified",
             "feasibility_score": feasibility,
             "impact_score": impact,
             "gap_score": gap,
@@ -83,9 +86,12 @@ def build_queue(payload: dict[str, Any]) -> dict[str, Any]:
         "market_validation_claim_allowed": False,
         "score_note": (
             "Review priority is a deterministic sorting aid based on textual evidence "
-            "coverage and heuristic dimensions. It is not demand, confidence, revenue, "
-            "or product-readiness evidence."
+            "coverage and heuristic dimensions. Evidence categories come from one source "
+            "record and are not independent confirmations. The score is not demand, "
+            "confidence, revenue, or product-readiness evidence."
         ),
+        "independent_confirmation_status": "not_assessed",
+        "market_validation_status": "unverified",
     }
 
 
@@ -100,6 +106,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         "- Market validation claim allowed: **no**",
         "",
         "Priority is for review order only; it does not authorize building or prove demand.",
+        "Evidence categories are textual clues from one source record, not independent user confirmations.",
+        "Independent confirmations, buyer identity, budget, and willingness to pay remain unassessed.",
         "",
         "## Queue",
         "",
