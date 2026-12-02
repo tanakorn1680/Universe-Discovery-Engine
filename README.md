@@ -1,7 +1,10 @@
 # Discovery Engine V1.2
 
-เครื่องยนต์ค้นพบแบบ event-sourced ไม่มี LLM ในวงจร ใช้ simulation เป็นผู้ตัดสิน
+เครื่องยนต์ค้นพบแบบ event-sourced ไม่มี LLM ในวงจร ใช้ simulation เป็นผู้ตัดสิน  
 เป้าหมายของ V0: ค้นพบ phase transition (Tc, เลขชี้กำลัง) เอง โดยไม่ถูกบอกค่า
+
+> **เป้าหมายสูงสุด** → [VISION.md](VISION.md)  
+> **แผนการพัฒนา** → [ROADMAP.md](ROADMAP.md)
 
 มี 3 โจทย์ รันต่อกันในแต่ละรอบ:
 - `ising` : Ising 2 มิติ (โจทย์ที่ใช้ปรับเกณฑ์ตอนสร้างระบบ) ผลอยู่ใน `report.md`
