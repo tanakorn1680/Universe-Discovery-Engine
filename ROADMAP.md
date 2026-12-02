@@ -14,6 +14,12 @@ The repository contains a substantial, reproducible simulation backend, but it d
 - Market-validation queues as the main project output.
 - More regex filters, dashboards, or workflow counts without increasing discovery capability.
 
+## Immediate scientific target — before expanding to more domains
+
+The existing reports already provide a concrete testable lead: four noisy-CA rules (7, 8, 23, 24) show transition-like behavior at larger sizes, but their scaling estimates are broad/unstable and are not evidence of a new universality class. The report itself notes that symmetric rules are expected to fall in the Ising class. Treat these as unresolved anomalies, not discoveries.
+
+The next high-value experiment is to independently validate these four candidates against the 28 non-candidate rules and Ising/Potts controls. Use a separately implemented reference path, more independent seeds, larger-size checks, finite-size scaling diagnostics, and null/control rules. Record whether each candidate is (a) consistent with Ising, (b) a finite-size/statistical artifact, (c) a different transition, or (d) inconclusive. Do not broaden the project or announce novelty until this gate is passed.
+
 ## Milestones (ordered)
 
 ### M0 — Correct direction and protect assets
