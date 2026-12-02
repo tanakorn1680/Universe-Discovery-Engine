@@ -29,7 +29,7 @@ def search_ask_hn(query: str, limit: int = 10) -> list[dict[str, Any]]:
     })
     request = urllib.request.Request(
         f"{BASE}?{params}",
-        headers={"User-Agent": "Universe-Discovery-Engine/1.0"},
+        headers={"User-Agent": "Practical-Discovery-Innovation-Engine/1.0"},
     )
     with urllib.request.urlopen(request, timeout=25) as response:
         payload = json.loads(response.read().decode("utf-8"))
