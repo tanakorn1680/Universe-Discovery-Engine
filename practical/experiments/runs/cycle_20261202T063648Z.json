@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T06:36:48.790729+00:00",
+  "query": "is:issue is:open label:\"help wanted\"",
+  "raw_count": 30,
+  "filtered_count": 30,
+  "quality_filtered_count": 8,
+  "verified_open_count": 8,
+  "verification_unavailable_count": 0,
+  "evaluations": [
+    {
+      "title": "kle7rx v. trip5 discussion - (partition tables, audio isolation, audio curve, VS1053 fixes, more)",
+      "url": "https://github.com/trip5/ehRadio/issues/94",
+      "demand_score": 9.9,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 5.0,
+      "total": 6.6,
+      "reasons": [
+        "Engagement 479 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security",
+        "High comment count without a small-tool shape; impact capped"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1085,
+        "author": "kle7rx"
+      }
+    },
+    {
+      "title": "Ingest stores the fake LLM's echo as chunk descriptions when `llm.provider` is `fake`, and no op clears them",
+      "url": "https://github.com/ClickHouse/loom/issues/1557",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 7.0,
+      "total": 5.68,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 5966,
+        "author": "KaloyanNaumov"
+      }
+    },
+    {
+      "title": "Windows: UDP links fail with WinError 10054 (ConnectionResetError)",
+      "url": "https://github.com/kestrel-research/flypi/issues/21",
+      "demand_score": 3.3,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.15,
+      "reasons": [
+        "Some engagement (7 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "crash",
+            "error",
+            "fail"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2765,
+        "author": "vishwagw"
+      }
+    },
+    {
+      "title": "Gate quality: four merge-gate gaps with no tracker (final-offer question, Depends-on hold, CodeRabbit kind checks, a flo",
+      "url": "https://github.com/WingedGuardian/GENesis-AGI/issues/4796",
+      "demand_score": 4.3,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.1,
+      "reasons": [
+        "Some engagement (14 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fail"
+          ],
+          "frequency": [
+            "always"
+          ],
+          "impact": [
+            "block"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 4,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2046,
+        "author": "WingedGuardian"
+      }
+    },
+    {
+      "title": "Proposal: Contribute and maintain a Go implementation of the Dragonfly client",
+      "url": "https://github.com/dragonflyoss/dragonfly/issues/5164",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.1,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1517,
+        "author": "CooooolFrog"
+      }
+    },
+    {
+      "title": "A code namespace that was never calibrated abstains on most correct hits, because it inherits the memory calibration",
+      "url": "https://github.com/ClickHouse/loom/issues/1558",
+      "demand_score": 2.6,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.97,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 7122,
+        "author": "KaloyanNaumov"
+      }
+    },
+    {
+      "title": "Allow setting lookback in UTC",
+      "url": "https://github.com/jaegertracing/jaeger-ui/issues/550",
+      "demand_score": 2.9,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.75,
+      "reasons": [
+        "Some engagement (5 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "blocks"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 820,
+        "author": "bobrik"
+      }
+    },
+    {
+      "title": "[Umbrella][Docs][Transform-V2] Rewrite the transform plugin documents to the connector documentation standard",
+      "url": "https://github.com/apache/seatunnel/issues/12809",
+      "demand_score": 6.2,
+      "gap_score": 6.0,
+      "feasibility_score": 2.5,
+      "impact_score": 4.5,
+      "total": 4.53,
+      "reasons": [
+        "Engagement 47 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Scope looks like a large system change",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 8548,
+        "author": "nzw921rx"
+      }
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "17753c8a18a3168bafb91248a5702d8ce613c582cec9d309ea630c9e93888242"
+}
