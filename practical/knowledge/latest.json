@@ -1,139 +1,127 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T04:46:01.401290+00:00",
+  "timestamp": "2026-12-02T05:21:40.195097+00:00",
   "query": "is:issue is:open label:\"help wanted\"",
   "raw_count": 30,
-  "filtered_count": 29,
+  "filtered_count": 30,
+  "verified_open_count": 25,
+  "verification_unavailable_count": 0,
   "evaluations": [
     {
-      "title": "[$250] mWeb-Login- Switch accounts modal contains 2 blue lines on the top",
-      "url": "https://github.com/Expensify/App/issues/107818",
-      "demand_score": 6.6,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 6.0,
-      "total": 5.98,
-      "reasons": [
-        "Engagement 62 comments (log-scaled, not linear)",
-        "Maintainers asked for help",
-        "Updated within 0 days",
-        "Labels touch reliability, speed, or security"
-      ],
-      "recommendation": "watch"
-    },
-    {
-      "title": "Judge parser takes the first JSON object: an echoed format example beats the real verdict (fails open)",
-      "url": "https://github.com/tonydzi/verbatim-citation-gate/issues/15",
-      "demand_score": 1.1,
-      "gap_score": 6.0,
-      "feasibility_score": 8.0,
-      "impact_score": 7.0,
-      "total": 5.68,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Scope looks like a small tool or automation",
-        "Updated within 0 days",
-        "Labels touch reliability, speed, or security"
-      ],
-      "recommendation": "watch"
-    },
-    {
-      "title": "[Proposal] Antigravity (and Antigravity IDE) – Sandbox toolchain support",
-      "url": "https://github.com/flatpark/flatpark/issues/1704",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 8.0,
-      "impact_score": 5.5,
-      "total": 5.55,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Scope looks like a small tool or automation",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch"
-    },
-    {
-      "title": "Curation of downstream projects, adding optional dependencies on passagemath distributions",
-      "url": "https://github.com/passagemath/passagemath/issues/248",
-      "demand_score": 6.0,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.53,
-      "reasons": [
-        "Engagement 42 comments (log-scaled, not linear)",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch"
-    },
-    {
-      "title": "core: a very long expression crashes the oxc-parser process in checkMod",
-      "url": "https://github.com/kwitsch/claude-code-plugin-tooling/issues/83",
-      "demand_score": 0.0,
-      "gap_score": 6.0,
-      "feasibility_score": 8.0,
-      "impact_score": 7.0,
-      "total": 5.4,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Scope looks like a small tool or automation",
-        "Updated within 0 days",
-        "Labels touch reliability, speed, or security"
-      ],
-      "recommendation": "watch"
-    },
-    {
-      "title": "Prison cell: the same objects are textured in one run and black in another (G-buffer albedo differs run to run)",
-      "url": "https://github.com/BareMetalVI/BareMetalVI/issues/230",
-      "demand_score": 5.2,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.33,
-      "reasons": [
-        "Engagement 25 comments (log-scaled, not linear)",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "watch"
-    },
-    {
-      "title": "Russian language support",
-      "url": "https://github.com/Avithegod2010/TV-Tools/issues/11",
+      "title": "[Bug] --check-licenses labels a nested npm dependency as direct when the root declares another version",
+      "url": "https://github.com/OWASP/cve-lite-cli/issues/1878",
       "demand_score": 4.2,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 5.08,
+      "impact_score": 6.0,
+      "total": 5.38,
       "reasons": [
         "Some engagement (13 comments)",
         "Maintainers asked for help",
-        "Updated within 0 days"
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
       ],
-      "recommendation": "watch"
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2689,
+        "author": "vianmangal"
+      }
     },
     {
-      "title": "Add examples in lumen",
-      "url": "https://github.com/holoviz/lumen/issues/2146",
-      "demand_score": 4.0,
+      "title": "Receiving APRS",
+      "url": "https://github.com/jgromes/RadioLib/issues/569",
+      "demand_score": 5.0,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
       "impact_score": 4.5,
-      "total": 5.03,
+      "total": 5.28,
       "reasons": [
-        "Some engagement (11 comments)",
+        "Engagement 22 comments (log-scaled, not linear)",
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
-      "recommendation": "watch"
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2379,
+        "author": "sebastian-king"
+      }
     },
     {
-      "title": "perf: let a partial aggregate skip aggregation when it computes AVG",
-      "url": "https://github.com/apache/datafusion-comet/issues/7791",
+      "title": "🐝 Hive Advisory Report",
+      "url": "https://github.com/hivecommons/hive/issues/2364",
+      "demand_score": 4.5,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.15,
+      "reasons": [
+        "Some engagement (16 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 957,
+        "author": "hivecommons-hive[bot]"
+      }
+    },
+    {
+      "title": "1735094535",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22691",
+      "demand_score": 2.2,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.88,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 0,
+        "author": "AutomationSyncUser"
+      }
+    },
+    {
+      "title": "[Feature] Translations (start with Latin American Spanish)",
+      "url": "https://github.com/brealorg/subshell/issues/299",
+      "demand_score": 3.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.8,
+      "reasons": [
+        "Some engagement (6 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2819,
+        "author": "brealorg"
+      }
+    },
+    {
+      "title": "1464489799",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22690",
       "demand_score": 1.8,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -145,42 +133,18 @@
         "Updated within 0 days",
         "Labels touch reliability, speed, or security"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 0,
+        "author": "AutomationSyncUser"
+      }
     },
     {
-      "title": "Feature: Version-Aware Infrastructure Change Impact Analysis",
-      "url": "https://github.com/WhatBreaks/WhatBreaks/issues/17",
-      "demand_score": 2.6,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.67,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "truncated flag is set for any role that returns exactly --limit even when dedup keeps results under the cap",
-      "url": "https://github.com/nyx60002/gh-pr-audit/issues/29",
-      "demand_score": 1.1,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 6.0,
-      "total": 4.6,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days",
-        "Labels touch reliability, speed, or security"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "[Bug] Cleanup your slop, Piyush",
-      "url": "https://github.com/blowhorn-ai/repo-template/issues/5",
+      "title": "logs: the builder sandbox cannot run make gate — read-only /tmp, denied module CDN and denied AF_UNIX recur on every lan",
+      "url": "https://github.com/akleizor/ccmorph/issues/1176",
       "demand_score": 2.2,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -191,116 +155,18 @@
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 4635,
+        "author": "akleizor-hive[bot]"
+      }
     },
     {
-      "title": "[Feature] Report OSC 7501 program status from Omnigent's own chat UI (polly and SDK harnesses)",
-      "url": "https://github.com/omnigent-ai/omnigent/issues/15535",
-      "demand_score": 2.2,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.58,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "[Minor] Farms map does not clearly show farm locations or markers on first load",
-      "url": "https://github.com/hanthonyhantano/INFO442_GroupA/issues/73",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.48,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "Refresh GitHub issue templates with changes from blowhorn-site",
-      "url": "https://github.com/blowhorn-ai/blowhorn-mcp/issues/105",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.48,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "Windows, Git cola contextual actions",
-      "url": "https://github.com/git-cola/git-cola/issues/1659",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.48,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "Implement DELEX value-based conditional deletion",
-      "url": "https://github.com/mansiverma897993/ReRu/issues/205",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.48,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "[Audit][P0] Crash causes, effect lifetimes and repeated-match stability",
-      "url": "https://github.com/AlexSVR123/robot-duel/issues/5",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.48,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "jitllm: follow-ups from the review of #108",
-      "url": "https://github.com/liberation-data/fornax4j/issues/190",
-      "demand_score": 1.8,
-      "gap_score": 6.0,
-      "feasibility_score": 5.5,
-      "impact_score": 4.5,
-      "total": 4.48,
-      "reasons": [
-        "Little public engagement",
-        "Maintainers asked for help",
-        "Updated within 0 days"
-      ],
-      "recommendation": "skip"
-    },
-    {
-      "title": "respond-comment drops untouched outside PR comments without triage-outside",
-      "url": "https://github.com/neomjs/neo-agent-brain/issues/2004",
+      "title": "2057389853",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22697",
       "demand_score": 0.0,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -312,11 +178,18 @@
         "Updated within 0 days",
         "Labels touch reliability, speed, or security"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 31,
+        "author": "AutomationSyncUser"
+      }
     },
     {
-      "title": "Rotation wakes stick on silent dark-but-reachable seats",
-      "url": "https://github.com/neomjs/neo-agent-brain/issues/2003",
+      "title": "1673880809",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22696",
       "demand_score": 0.0,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -328,11 +201,41 @@
         "Updated within 0 days",
         "Labels touch reliability, speed, or security"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 0,
+        "author": "AutomationSyncUser"
+      }
     },
     {
-      "title": "[Refactor♻️] Rename execution drill Outcome to ReportedDrillCaseStatus",
-      "url": "https://github.com/mxsm/rocketmq-rust/issues/13419",
+      "title": "1621131030",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22693",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.33,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 0,
+        "author": "AutomationSyncUser"
+      }
+    },
+    {
+      "title": "LaTeX: Сети и ускорение",
+      "url": "https://github.com/romanychev-l/supercomputing-course/issues/3",
       "demand_score": 1.1,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -343,11 +246,18 @@
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1361,
+        "author": "romanychev-l"
+      }
     },
     {
-      "title": "Review the beginner onboarding with a first-time contributor",
-      "url": "https://github.com/gsel001/one-meal-forward/issues/10",
+      "title": "918315833",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22689",
       "demand_score": 1.1,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -358,11 +268,18 @@
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 0,
+        "author": "AutomationSyncUser"
+      }
     },
     {
-      "title": "Roadmap: CI capacity backlog (contributions welcome)",
-      "url": "https://github.com/coherera/quelor/issues/61",
+      "title": "Daily issue 20261202-1042 #60",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5197",
       "demand_score": 0.0,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -373,11 +290,18 @@
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 259,
+        "author": "HDSHREESHA"
+      }
     },
     {
-      "title": "way of yhe Qilin",
-      "url": "https://github.com/suchat932/wild/issues/2",
+      "title": "Daily issue 20261202-1042 #56",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5193",
       "demand_score": 0.0,
       "gap_score": 6.0,
       "feasibility_score": 5.5,
@@ -388,7 +312,256 @@
         "Maintainers asked for help",
         "Updated within 0 days"
       ],
-      "recommendation": "skip"
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 244,
+        "author": "Sai-Chiraggs"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #51",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5188",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 262,
+        "author": "Sai-Chiraggs"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #50",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5187",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 244,
+        "author": "HDSHREESHA"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #47",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5184",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 270,
+        "author": "shashank-hk-hycu"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #39",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5176",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 262,
+        "author": "nijas2ywtxp"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #31",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5168",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 260,
+        "author": "Sai-Chiraggs"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #25",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5162",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 249,
+        "author": "HDSHREESHA"
+      }
+    },
+    {
+      "title": "704450037",
+      "url": "https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22695",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 0,
+        "author": "AutomationSyncUser"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #22",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5159",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 234,
+        "author": "shashank-hk-hycu"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #16",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5153",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 261,
+        "author": "Sai-Chiraggs"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #11",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5148",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 256,
+        "author": "Sai-Chiraggs"
+      }
+    },
+    {
+      "title": "Daily issue 20261202-1042 #10",
+      "url": "https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5147",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 261,
+        "author": "HDSHREESHA"
+      }
     }
   ],
   "assumptions": [
@@ -396,5 +569,5 @@
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "e1a85daaf3102e0289fc538ed37e8c78c3d0593aa5f6fed917d3cff808e20001"
+  "event_hash": "1b326b290cc1d229ab23849ba77f33796106093ab69bad2c272bce97aac80398"
 }

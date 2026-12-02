@@ -1,9 +1,9 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T04:46:01.401290+00:00
+- Run: 2026-12-02T05:21:40.195097+00:00
 - Query: `is:issue is:open label:"help wanted"`
 - Raw issues: 30
-- Passed noise filters: 29
+- Passed noise filters: 30
 - Evaluated: 25
 
 > Scores are heuristic triage, not proof of demand or validation. No project is built or external action taken automatically.
@@ -12,21 +12,21 @@
 
 | Recommendation | Score | Feasibility | Candidate | Reasons |
 |---|---:|---:|---|---|
-| watch | 5.98 | 5.5 | [[$250] mWeb-Login- Switch accounts modal contains 2 blue lines on the top](https://github.com/Expensify/App/issues/107818) | Engagement 62 comments (log-scaled, not linear); Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| watch | 5.68 | 8.0 | [Judge parser takes the first JSON object: an echoed format example beats the real verdict (fails open)](https://github.com/tonydzi/verbatim-citation-gate/issues/15) | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security |
-| watch | 5.55 | 8.0 | [[Proposal] Antigravity (and Antigravity IDE) – Sandbox toolchain support](https://github.com/flatpark/flatpark/issues/1704) | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days |
-| watch | 5.53 | 5.5 | [Curation of downstream projects, adding optional dependencies on passagemath distributions](https://github.com/passagemath/passagemath/issues/248) | Engagement 42 comments (log-scaled, not linear); Maintainers asked for help; Updated within 0 days |
-| watch | 5.40 | 8.0 | [core: a very long expression crashes the oxc-parser process in checkMod](https://github.com/kwitsch/claude-code-plugin-tooling/issues/83) | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days; Labels touch reliability, speed, or security |
-| watch | 5.33 | 5.5 | [Prison cell: the same objects are textured in one run and black in another (G-buffer albedo differs run to run)](https://github.com/BareMetalVI/BareMetalVI/issues/230) | Engagement 25 comments (log-scaled, not linear); Maintainers asked for help; Updated within 0 days |
-| watch | 5.08 | 5.5 | [Russian language support](https://github.com/Avithegod2010/TV-Tools/issues/11) | Some engagement (13 comments); Maintainers asked for help; Updated within 0 days |
-| watch | 5.03 | 5.5 | [Add examples in lumen](https://github.com/holoviz/lumen/issues/2146) | Some engagement (11 comments); Maintainers asked for help; Updated within 0 days |
-| skip | 4.78 | 5.5 | [perf: let a partial aggregate skip aggregation when it computes AVG](https://github.com/apache/datafusion-comet/issues/7791) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.67 | 5.5 | [Feature: Version-Aware Infrastructure Change Impact Analysis](https://github.com/WhatBreaks/WhatBreaks/issues/17) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.60 | 5.5 | [truncated flag is set for any role that returns exactly --limit even when dedup keeps results under the cap](https://github.com/nyx60002/gh-pr-audit/issues/29) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| skip | 4.58 | 5.5 | [[Bug] Cleanup your slop, Piyush](https://github.com/blowhorn-ai/repo-template/issues/5) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.58 | 5.5 | [[Feature] Report OSC 7501 program status from Omnigent's own chat UI (polly and SDK harnesses)](https://github.com/omnigent-ai/omnigent/issues/15535) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.48 | 5.5 | [[Minor] Farms map does not clearly show farm locations or markers on first load](https://github.com/hanthonyhantano/INFO442_GroupA/issues/73) | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | 4.48 | 5.5 | [Refresh GitHub issue templates with changes from blowhorn-site](https://github.com/blowhorn-ai/blowhorn-mcp/issues/105) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| watch | 5.38 | 5.5 | [[Bug] --check-licenses labels a nested npm dependency as direct when the root declares another version](https://github.com/OWASP/cve-lite-cli/issues/1878) | Some engagement (13 comments); Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | 5.28 | 5.5 | [Receiving APRS](https://github.com/jgromes/RadioLib/issues/569) | Engagement 22 comments (log-scaled, not linear); Maintainers asked for help; Updated within 0 days |
+| watch | 5.15 | 5.5 | [🐝 Hive Advisory Report](https://github.com/hivecommons/hive/issues/2364) | Some engagement (16 comments); Maintainers asked for help; Updated within 0 days |
+| skip | 4.88 | 5.5 | [1735094535](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22691) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | 4.80 | 5.5 | [[Feature] Translations (start with Latin American Spanish)](https://github.com/brealorg/subshell/issues/299) | Some engagement (6 comments); Maintainers asked for help; Updated within 0 days |
+| skip | 4.78 | 5.5 | [1464489799](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22690) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | 4.58 | 5.5 | [logs: the builder sandbox cannot run make gate — read-only /tmp, denied module CDN and denied AF_UNIX recur on every lan](https://github.com/akleizor/ccmorph/issues/1176) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| skip | 4.33 | 5.5 | [2057389853](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22697) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | 4.33 | 5.5 | [1673880809](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22696) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | 4.33 | 5.5 | [1621131030](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22693) | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | 4.30 | 5.5 | [LaTeX: Сети и ускорение](https://github.com/romanychev-l/supercomputing-course/issues/3) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| skip | 4.30 | 5.5 | [918315833](https://github.com/AutomationSyncUser/Unit_Automation_Issues/issues/22689) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| skip | 4.03 | 5.5 | [Daily issue 20261202-1042 #60](https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5197) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| skip | 4.03 | 5.5 | [Daily issue 20261202-1042 #56](https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5193) | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| skip | 4.03 | 5.5 | [Daily issue 20261202-1042 #51](https://github.com/SCALE-TEST-R-CLOUD/Repository-1/issues/5188) | Little public engagement; Maintainers asked for help; Updated within 0 days |
 
 ## Decision policy
 
