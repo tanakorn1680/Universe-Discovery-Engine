@@ -1,16 +1,16 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T06:59:26.878447+00:00
+- Run: 2026-12-02T07:04:10.408082+00:00
 - Query: `is:issue is:open label:"help wanted"`
 - Raw issues: 30
-- Passed initial filters: 30
-- Passed content-quality filters: 6
-- Verified open: 6
+- Passed initial filters: 29
+- Passed content-quality filters: 1
+- Verified open: 1
 - GitHub verification unavailable: 0
-- Hacker News public discussions (not verified issues): 17
-- GitHub candidates after quality filters: 6
-- Hacker News Ask HN candidates: 17
-- Evaluated across sources: 23
+- Hacker News public discussions (not verified issues): 28
+- GitHub candidates after quality filters: 1
+- Hacker News Ask HN candidates: 28
+- Evaluated across sources: 29
 - Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 1/5 | 6.58 | [[JMX] ThreadMXBeanClient.findBlockedThreads uses dumpAllThreads(true, true), creating severe JMX serialization overhead ](https://github.com/oscarbol09/jvm-mcp/issues/344) | — | Little public engagement; Maintainers asked for help; Scope looks like a small tool or automation; Updated within 0 days; Problem evidence is insufficient or contains resolution signals; human validation required |
-| watch | github | open | 0/5 | 5.83 | [[Bug]: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）](https://github.com/AsterCommunity/AsterDrive/issues/718) | — | Little public engagement; Maintainers asked for help; Updated within 0 days; Labels touch reliability, speed, or security |
-| watch | github | open | 1/5 | 5.45 | [fix(storage): blob lifecycle gaps 5 and 6 from #787 (staged dedup candidates, hash-keyed derived caches)](https://github.com/AsterCommunity/AsterDrive/issues/798) | — | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| watch | github | open | 1/5 | 5.45 | [A refused target does not say what is wrong with it](https://github.com/erkamyaman/angular-anything/issues/48) | — | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| watch | github | open | 1/5 | 5.45 | [replay and gate do not say which recording file is not valid JSON](https://github.com/erkamyaman/angular-anything/issues/47) | — | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| watch | github | open | 1/5 | 5.45 | [A goto path with a tab or a line break in it leaves the page under test](https://github.com/erkamyaman/angular-anything/issues/46) | — | Little public engagement; Maintainers asked for help; Updated within 0 days |
-| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: How do you move on from an open-source project you've invested years in](https://news.ycombinator.com/item?id=50714247) | — | Little public engagement; Updated within 0 days |
-| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: Best place to find useful AI knowledge?](https://news.ycombinator.com/item?id=50691799) | — | Little public engagement; Updated within 2 days |
-| skip | hacker_news | unknown | 2/5 | 4.65 | [Ask HN: Is anyone using Gemini Live (3.8) in scaled production](https://news.ycombinator.com/item?id=50677377) | — | Little public engagement; Updated within 0 days |
-| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: Do coding harnesses not have prompt queue management features?](https://news.ycombinator.com/item?id=50662997) | — | Little public engagement; Updated within 3 days |
-| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: People who use Codex ultrafast, what workflows do you use it for?](https://news.ycombinator.com/item?id=50659983) | — | Little public engagement; Updated within 5 days |
-| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: What do you all think of Rex (Superlogical)?](https://news.ycombinator.com/item?id=50657965) | — | Little public engagement; Updated within 4 days |
-| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: Everything will get breached. How do you limit the blast radius?](https://news.ycombinator.com/item?id=50626772) | — | Some engagement (16 comments); Updated within 1 days |
-| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: Why are you (still) not running models locally? (Part N)](https://news.ycombinator.com/item?id=50712094) | — | Some engagement (6 comments); Updated within 0 days |
-| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: State of the Captcha](https://news.ycombinator.com/item?id=50601879) | — | Little public engagement; Updated within 3 days |
+| watch | hacker_news | unknown | 1/5 | 5.78 | [Ask HN: How do you maintain APIs](https://news.ycombinator.com/item?id=50676068) | — | Little public engagement; Scope looks like a small tool or automation; Updated within 3 days |
+| watch | github | open | 0/5 | 5.45 | [implement consciousness](https://github.com/sPyOpenSource/applications/issues/30) | — | Little public engagement; Maintainers asked for help; Updated within 0 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: How do you maintain depth of understanding and velocity when using AI?](https://news.ycombinator.com/item?id=49901420) | — | Some engagement (12 comments); Updated within 24 days |
+| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: Dark mode for HN please? (2026)](https://news.ycombinator.com/item?id=50160116) | — | Some engagement (14 comments); Updated within 36 days |
+| skip | hacker_news | unknown | 3/5 | 4.65 | [Ask HN: My Apple ID is locked for a week, Apple is a single point of failure](https://news.ycombinator.com/item?id=49976972) | — | Some engagement (6 comments); Updated within 53 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: GitHub won't let me sign in and it's frustrating me](https://news.ycombinator.com/item?id=50699863) | — | Little public engagement; Updated within 1 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: Anyone know someone at GitHub to help expedite a support request?](https://news.ycombinator.com/item?id=50618910) | — | Little public engagement; Updated within 8 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: How are tech recruiters assessed on their recruiting skills?](https://news.ycombinator.com/item?id=50609394) | — | Some engagement (5 comments); Updated within 4 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: Anyone else blurting?](https://news.ycombinator.com/item?id=50537272) | — | Some engagement (10 comments); Updated within 9 days |
+| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: OpenAI Astra post-launch slump?](https://news.ycombinator.com/item?id=50493498) | — | Some engagement (6 comments); Updated within 8 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: Why a Great Product Won't Succeed Without a Community](https://news.ycombinator.com/item?id=50227131) | — | Some engagement (7 comments); Updated within 36 days |
+| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: How do engineers approach startups that aren't actively hiring?](https://news.ycombinator.com/item?id=50625275) | — | Little public engagement; Updated within 2 days |
+| skip | hacker_news | unknown | 1/5 | 4.65 | [Ask HN: Can I map all the arguments in a topic to "approach the truth"?](https://news.ycombinator.com/item?id=50620275) | — | Some engagement (6 comments); Updated within 0 days |
+| skip | hacker_news | unknown | 0/5 | 4.65 | [Ask HN: Who's hiring Google Sheets wizards in 2026?](https://news.ycombinator.com/item?id=50345343) | — | Little public engagement; Updated within 23 days |
+| skip | hacker_news | unknown | 2/5 | 4.65 | [Ask HN: Who's really winning with AI-Coding?](https://news.ycombinator.com/item?id=50525329) | — | Some engagement (7 comments); Updated within 3 days |
 
 ## Similar-problem groups — human review required
 
