@@ -117,10 +117,6 @@ def evaluate_candidate(c: dict[str, Any], now: datetime | None = None) -> Evalua
         reasons.append("Labels touch reliability, speed, or security")
     if any(word in low for word in TOOLING_WORDS):
         impact += 1.0
-    if comments > 200 and not any(word in low for word in TOOLING_WORDS):
-        impact = min(impact, 5.0)
-        reasons.append("High comment count without a small-tool shape; impact capped")
-
     activity = round(max(0.0, min(10.0, activity)), 1)
     gap = round(max(0.0, min(10.0, gap)), 1)
     feasibility = round(max(0.0, min(10.0, feasibility)), 1)
