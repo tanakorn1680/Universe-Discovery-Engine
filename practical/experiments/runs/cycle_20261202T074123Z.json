@@ -1,0 +1,933 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T07:41:23.218696+00:00",
+  "query": "is:issue is:open (bug OR broken OR error OR \"feature request\")",
+  "raw_count": 30,
+  "filtered_count": 28,
+  "quality_filtered_count": 21,
+  "github_quality_filtered_count": 21,
+  "hacker_news_count": 4,
+  "hacker_news_status": "ok",
+  "hacker_news_error": null,
+  "source_counts": {
+    "github": 21,
+    "hacker_news": 4
+  },
+  "verified_open_count": 21,
+  "github_verification_unavailable_count": 0,
+  "verification_unavailable_count": 0,
+  "problem_clusters": [],
+  "problem_cluster_count": 0,
+  "evaluations": [
+    {
+      "title": "bug(lifecycle): 'Plugin cliq consumer is closed' loop (~2/s) after thinking-placeholder cleanup failures; replies stop u",
+      "url": "https://github.com/sprintberlin/openclaw-cliq/issues/351",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 8.0,
+      "impact_score": 7.0,
+      "total": 6.15,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "failed"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2883,
+        "author": "felixfinanzgewissen"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "SPEC.md cites the mail server stubs that replace the deleted mail scenarios (pair of ops #532)",
+      "url": "https://github.com/catenahq/catena-ce/issues/260",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "fails",
+            "failure"
+          ],
+          "impact": [
+            "block",
+            "blocked"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 5910,
+        "author": "ma-lalonde-bot"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "`Config` and `ConfigurableResource` constructors aren't type-checked under ty",
+      "url": "https://github.com/dagster-io/dagster/issues/34506",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1937,
+        "author": "nathanskone"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "AppShell: ignore stale board and connection responses",
+      "url": "https://github.com/vtmocanu/uzi/issues/4902",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "fails"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2380,
+        "author": "vtmocanu"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[AI 网站审查] 2026-12-02T07:39:26.326Z",
+      "url": "https://github.com/jason33333333/trading-aggregation-v2/issues/15",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1007,
+        "author": "jason33333333"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Follow-up] 成员改角色路径（UpdateMemberRole / MerchantUpdateRole）对 pending 成员仍同步角色模板 → 假 role_errors 或硬失败",
+      "url": "https://github.com/HiJohns/tuneloop/issues/2815",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1715,
+        "author": "HiJohns"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "feat: Custom font for Sofascore",
+      "url": "https://github.com/heval99/Heval-Morphe-Patches/issues/213",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 352,
+        "author": "VeXHell"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "feat(i18n): localize shared UI and app shell interfaces",
+      "url": "https://github.com/happyvertical/smrt/issues/5867",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1095,
+        "author": "willgriffin"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Add issue templates",
+      "url": "https://github.com/kavyagupta3011/vayusense/issues/5",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 91,
+        "author": "kavyagupta3011"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Fix the overlapping text in EVS Explorer: SOlat System",
+      "url": "https://github.com/nandita-dot/vaayana/issues/2",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 305,
+        "author": "nandita-dot"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Cycle 0158: the Study arranges itself from a window with no editor open",
+      "url": "https://github.com/laststance/codebook/issues/398",
+      "activity_signal_score": 5.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 22 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "error",
+            "fail",
+            "failed",
+            "fails",
+            "failure"
+          ],
+          "frequency": [
+            "every time"
+          ],
+          "impact": [
+            "block",
+            "blocks",
+            "slow"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 34018,
+        "author": "ryota-murakami"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Diagnostics][Diagram/Formula/Process] Rogowski Coil Engineering and Enclosed-Current Inference",
+      "url": "https://github.com/VEST-Tokamak/vaft/issues/2386",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 3166,
+        "author": "HongSik-Yun-Fusion"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "action describe / actions MCP: typed email target is a literal placeholder; schema regex $ accepts a trailing newline",
+      "url": "https://github.com/manaty/ameesh/issues/6908",
+      "activity_signal_score": 1.8,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fail"
+          ],
+          "workaround": [
+            "workaround"
+          ],
+          "impact": [
+            "wasted"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1035,
+        "author": "smichea"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Crew line, backup (Nov 27)",
+      "url": "https://github.com/lamontaes/Political-Game-Git/issues/10703",
+      "activity_signal_score": 8.9,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 259 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 266,
+        "author": "lamontaes"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Phase 4h — Crafting model",
+      "url": "https://github.com/WestonChan/ddo-data/issues/72",
+      "activity_signal_score": 3.3,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 7 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 6571,
+        "author": "WestonChan"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "create_dimensions --dry-run fails: handler reads dimension.Id after the rollback",
+      "url": "https://github.com/iandelivery/RevitCLI/issues/138",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "broken",
+            "error",
+            "failed",
+            "fails"
+          ],
+          "frequency": [
+            "always"
+          ],
+          "impact": [
+            "block"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2111,
+        "author": "iandelivery"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[solid2] Non-modal Popover never moves focus into content on open or back to the trigger on close",
+      "url": "https://github.com/kobaltedev/kobalte/issues/817",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1515,
+        "author": "schw3i"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Investigation] Identify magnetic diagnostic nuisance responses and fast-event tracking limits",
+      "url": "https://github.com/VEST-Tokamak/vaft/issues/1044",
+      "activity_signal_score": 0.0,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "error",
+            "fail",
+            "failure"
+          ],
+          "impact": [
+            "production",
+            "slow"
+          ]
+        },
+        "evidence_categories": 2,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 15465,
+        "author": "HongSik-Yun-Fusion"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Review findings (M5): keys",
+      "url": "https://github.com/dbabi/agentbox/issues/364",
+      "activity_signal_score": 3.3,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 7 comments (excluded from opportunity score)",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "can't",
+            "crash",
+            "error",
+            "fail",
+            "fails",
+            "failure"
+          ],
+          "impact": [
+            "production",
+            "slow"
+          ],
+          "request": [
+            "request"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 13814,
+        "author": "dbabi"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Objective: pack rules fire and their commands execute in the scenario engine (rule firing contract and goldens)",
+      "url": "https://github.com/clockgrove/clockgrove/issues/525",
+      "activity_signal_score": 5.2,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 24 comments (excluded from opportunity score)",
+        "Updated within 0 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 4404,
+        "author": "kirkmarple-clockgrove"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "[Bug]: Device-side multimodal normalization can round differently from the Hugging Face processor",
+      "url": "https://github.com/vllm-project/vllm/issues/71199",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 0 days",
+        "Text contains possible resolution or duplicate context; exclude pending manual review"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 4542,
+        "author": "iwantknow1"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: How do you maintain depth of understanding and velocity when using AI?",
+      "url": "https://news.ycombinator.com/item?id=49901420",
+      "activity_signal_score": 4.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 12 comments (excluded from opportunity score)",
+        "Updated within 24 days",
+        "Fewer than two distinct problem-evidence categories; insufficient basis for opportunity triage"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "frequency": [
+            "always",
+            "often"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: My Apple ID is locked for a week, Apple is a single point of failure",
+      "url": "https://news.ycombinator.com/item?id=49976972",
+      "activity_signal_score": 3.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Public activity context only: 6 comments (excluded from opportunity score)",
+        "Updated within 53 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failure"
+          ],
+          "workaround": [
+            "workaround"
+          ],
+          "frequency": [
+            "daily"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: Windows Signing for FOSS Projects",
+      "url": "https://news.ycombinator.com/item?id=50223730",
+      "activity_signal_score": 1.1,
+      "gap_score": 4.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.65,
+      "reasons": [
+        "Low public activity (context only; not evidence of demand)",
+        "Updated within 38 days"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failed"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "slower"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Ask HN: How would you harden AI changes to a 1M-line legacy SaaS before review?",
+      "url": "https://news.ycombinator.com/item?id=49045271",
+      "activity_signal_score": 4.5,
+      "gap_score": 4.0,
+      "feasibility_score": 5.0,
+      "impact_score": 4.5,
+      "total": 4.47,
+      "reasons": [
+        "Public activity context only: 16 comments (excluded from opportunity score)"
+      ],
+      "recommendation": "skip",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "cannot",
+            "incorrect"
+          ],
+          "workaround": [
+            "manually"
+          ],
+          "impact": [
+            "production"
+          ]
+        },
+        "evidence_categories": 3,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "hacker_news",
+      "verification": {
+        "checked": false,
+        "status": "public_discussion_not_independently_verified",
+        "is_open": null
+      },
+      "cluster_id": null
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Similarity clusters are not proof of independent corroboration.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "e8284b6bfd1a11fb6824d53ade85bf00da884232279f14004e7d3226905d6e53"
+}
