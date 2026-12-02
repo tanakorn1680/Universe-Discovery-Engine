@@ -112,6 +112,19 @@ def main() -> None:
     raw = search_issues(args.query, min(max(args.limit * 3, args.limit), 100), token)
     filtered, candidates = select_candidates(raw, args.limit)
     candidates = verify_candidates(candidates, token)
+    candidates = [
+        candidate for candidate in candidates
+        if not (
+            (candidate.get("verification") or {}).get("checked")
+            and (
+                (candidate.get("title") or "").strip().isdigit()
+                or (candidate.get("title") or "").lower().startswith("daily issue ")
+                or ((candidate.get("verification") or {}).get("author") or "").lower().endswith("[bot]")
+                or ((candidate.get("verification") or {}).get("author") or "").lower() == "automationsyncuser"
+                or (candidate.get("verification") or {}).get("body_chars") == 0
+            )
+        )
+    ]
     evaluations = evaluate_batch(candidates)
     verification_by_url = {item.get("url"): item.get("verification", {}) for item in candidates}
     for item in evaluations:
@@ -131,6 +144,7 @@ def main() -> None:
         "query": args.query,
         "raw_count": len(raw),
         "filtered_count": len(filtered),
+        "quality_filtered_count": len(candidates),
         "verified_open_count": sum(1 for item in candidates if (item.get("verification") or {}).get("is_open")),
         "verification_unavailable_count": sum(1 for item in candidates if not (item.get("verification") or {}).get("checked")),
         "evaluations": evaluations,
