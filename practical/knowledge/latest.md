@@ -1,16 +1,16 @@
 # Practical Discovery — Latest Cycle
 
-- Run: 2026-12-02T07:17:40.262163+00:00
-- Query: `is:issue is:open label:"help wanted"`
+- Run: 2026-12-02T07:29:54.982515+00:00
+- Query: `is:issue is:open (bug OR broken OR error OR "feature request")`
 - Raw issues: 30
-- Passed initial filters: 30
-- Passed content-quality filters: 19
-- Verified open: 19
+- Passed initial filters: 28
+- Passed content-quality filters: 20
+- Verified open: 20
 - GitHub verification unavailable: 0
 - Hacker News public discussions (not verified issues): 4
-- GitHub candidates after quality filters: 19
+- GitHub candidates after quality filters: 20
 - Hacker News Ask HN candidates: 4
-- Evaluated across sources: 23
+- Evaluated across sources: 24
 - Duplicate/near-duplicate groups for human review: 0
 - Hacker News fetch status: ok
 
@@ -20,21 +20,21 @@
 
 | Recommendation | Source | Verified | Evidence | Score | Candidate | Cluster | Reasons |
 |---|---|---:|---:|---:|---|---|---|
-| watch | github | open | 1/5 | 5.78 | [[Feature Request]: `mw translate export\|import`](https://github.com/tyrann0us/mw-cli/issues/47) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Scope looks like a small tool or automation; Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw abusefilter list`](https://github.com/tyrann0us/mw-cli/issues/46) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw cargo recreate`](https://github.com/tyrann0us/mw-cli/issues/45) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw search index`](https://github.com/tyrann0us/mw-cli/issues/44) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw user 2fa disable`](https://github.com/tyrann0us/mw-cli/issues/43) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw smw property list`](https://github.com/tyrann0us/mw-cli/issues/42) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw smw rebuild`](https://github.com/tyrann0us/mw-cli/issues/41) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw site stats`](https://github.com/tyrann0us/mw-cli/issues/40) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw interwiki list\|add\|remove`](https://github.com/tyrann0us/mw-cli/issues/39) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw namespace list`](https://github.com/tyrann0us/mw-cli/issues/38) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page links`](https://github.com/tyrann0us/mw-cli/issues/37) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw page undelete`](https://github.com/tyrann0us/mw-cli/issues/36) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 1/5 | 4.65 | [[Feature Request]: `mw page delete --by=<user>`](https://github.com/tyrann0us/mw-cli/issues/35) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw log list`](https://github.com/tyrann0us/mw-cli/issues/34) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
-| skip | github | open | 2/5 | 4.65 | [[Feature Request]: `mw user rename`](https://github.com/tyrann0us/mw-cli/issues/33) | — | Low public activity (context only; not evidence of demand); Repository seeks a contributor (context only; not user-demand evidence); Updated within 0 days |
+| watch | github | open | 1/5 | 5.78 | [Scheduled fetches: nightly summary (automated)](https://github.com/parvathibntglobal/Model-Information-Board/issues/505) | — | Public activity context only: 47 comments (excluded from opportunity score); Scope looks like a small tool or automation; Updated within 0 days |
+| watch | github | open | 0/5 | 5.03 | [[BUG] [DSAV] AvPagination dépasse en mobile](https://github.com/avenirs-esr/AVENIRS-Project/issues/3302) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| watch | github | open | 0/5 | 5.03 | [The Morph Ball room's power-bomb wall closes its screen to the camera, not only to the display](https://github.com/MrJackSpade/SuperMetroidDecomp/issues/4195) | — | Low public activity (context only; not evidence of demand); Updated within 0 days; Labels touch reliability, speed, or security |
+| skip | github | open | 2/5 | 4.72 | [[Legend Mod][Architecture] Native TypeScript migration: Phase 1 classic-script compiler and zero-intentional-runtime-cha](https://github.com/jimboy3100/jimboy3100.github.io/issues/82) | — | Public activity context only: 69 comments (excluded from opportunity score); Scope looks like a small tool or automation; Scope looks like a large system change; Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [分类问题](https://github.com/wzbzy/guoji-issues/issues/893) | — | Public activity context only: 22 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [[F04.02] Time-based events](https://github.com/LeafAI/apexes/issues/252) | — | Public activity context only: 43 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [Support mounted macOS SwiftUI Slider binding interaction for audio seeking](https://github.com/jwfriese/Fleet/issues/132) | — | Public activity context only: 6 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [Please "set tx 17" to have 28dBm TX - Confusion](https://github.com/IoTThinks/EasySkyMesh/issues/139) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [Antigravity live adapter (observability and acp control)](https://github.com/xchrisbailey/scroll/issues/6) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [AudioCurve: only the first 25 ms of each frame reaches the curve, and keys start one frame late](https://github.com/NatronGitHub/openfx-arena/issues/326) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 0/5 | 4.65 | [ListView port follow-ups: move remaining items controls onto the WinUI infrastructure](https://github.com/unoplatform/uno/issues/26979) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [merge-pr.sh --release-hold merges a long-held PR on checks that predate main's movement: two consumer mains went red on ](https://github.com/2AMLogic/loom/issues/16144) | — | Public activity context only: 16 comments (excluded from opportunity score); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [10-member cap can be exceeded by concurrent registrations (count-then-insert race)](https://github.com/Jeraldchen/ten/issues/4) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 2/5 | 4.65 | [[GOAL] Remote drive provider seam: interface + config-driven HTTP backend + drive UI slots](https://github.com/IstiN/flutter_agent_harness/issues/2573) | — | Low public activity (context only; not evidence of demand); Updated within 0 days |
+| skip | github | open | 1/5 | 4.65 | [Objective: world facts project into an attributed, bounded graph of entities, claims and evidence](https://github.com/clockgrove/clockgrove/issues/543) | — | Public activity context only: 16 comments (excluded from opportunity score); Updated within 0 days |
 
 ## Similar-problem groups — human review required
 
