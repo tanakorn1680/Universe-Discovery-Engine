@@ -41,8 +41,10 @@ jobs:
       - name: Discover and evaluate public issues
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCOVERY_QUERY: ${{ inputs.query || 'is:issue is:open label:"help wanted"' }}
+          DISCOVERY_LIMIT: ${{ inputs.limit || '25' }}
         run: |
-          python practical/run_cycle.py --query "${{ inputs.query || 'is:issue is:open label:"help wanted"' }}" --limit "${{ inputs.limit || '25' }}"
+          python practical/run_cycle.py --query "$DISCOVERY_QUERY" --limit "$DISCOVERY_LIMIT"
       - name: Commit knowledge and event history
         run: |
           git config user.name "discovery-bot"
