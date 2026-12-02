@@ -12,7 +12,8 @@ SIGNALS = {
     "request": (r"\b(please add|feature request|would be useful|need(?:s)? support|request(?:ing)?)\b",),
 }
 NEGATIVE = (
-    r"\b(thanks|fixed|resolved|duplicate|already implemented|closing this)\b",
+    r"\b(fixed|resolved|already implemented|closing this|this is a duplicate)\b",
+    r"\bduplicate of #\d+\b",
 )
 
 
