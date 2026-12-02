@@ -536,6 +536,28 @@ def estimate(cv):
             "edge": any(p[2] for p in peaks.values())}
 
 
+def resample_run_blocks(results, rng):
+    """Hierarchical bootstrap: resample independent runs, then blocks within each run."""
+    grouped = {}
+    for result in results:
+        spec = result["spec"]
+        key = (spec["L"], spec["T"])
+        grouped.setdefault(key, []).append(result["blocks"])
+    out = {}
+    for key, runs in grouped.items():
+        picked = rng.integers(0, len(runs), len(runs))
+        merged = {k: [] for k in ("absm", "m2", "m4", "e")}
+        for run_index in picked:
+            blocks = runs[int(run_index)]
+            n = len(blocks["m2"])
+            sample = rng.integers(0, n, n)
+            for name in merged:
+                values = np.asarray(blocks[name])
+                merged[name].extend(float(values[i]) for i in sample)
+        out[key] = merged
+    return out
+
+
 def analyze_results(results, B=100, seed=0, divT=True):
     g = pool_blocks(results)
     est = estimate(curves(g, divT=divT))
@@ -543,9 +565,17 @@ def analyze_results(results, B=100, seed=0, divT=True):
     boots = []
     for _ in range(B):
         try:
-            boots.append(estimate(curves(g, rng, divT)))
+            sample = resample_run_blocks(results, rng)
+            boots.append(estimate(curves(sample, divT=divT)))
         except (ValueError, np.linalg.LinAlgError):
             pass
+    run_counts = {}
+    for result in results:
+        spec = result["spec"]
+        key = (spec["L"], spec["T"])
+        run_counts[key] = run_counts.get(key, 0) + 1
+    est["independent_runs_min"] = min(run_counts.values(), default=0)
+    est["bootstrap_method"] = "hierarchical: runs then within-run blocks"
 
     def ci(key):
         v = np.array([b[key] for b in boots if b[key] is not None and np.isfinite(b[key])])
@@ -980,7 +1010,17 @@ def selftest(quick):
     ok2, at = verify_chain(lg.events)
     check("hash chain: valid log passes, tampered log fails", ok1 and not ok2, f"(tamper caught at seq {at})")
 
-    # 2. determinism
+    # 2. hierarchical bootstrap preserves run clusters and block counts
+    synthetic = []
+    for seed_value, offset in ((0, 0.0), (1, 100.0)):
+        blocks = {k: [offset + i for i in range(10)] for k in ("absm", "m2", "m4", "e")}
+        synthetic.append({"spec": {"L": 8, "T": 2.3, "seed": seed_value}, "blocks": blocks})
+    sampled = resample_run_blocks(synthetic, np.random.default_rng(7))
+    values = sampled[(8, 2.3)]["e"]
+    check("hierarchical bootstrap: resamples run clusters and retains block count",
+          len(values) == 20 and len(set(values)) >= 2)
+
+    # 3. determinism
     spec = make_spec(1.0, 8, 2.3, 0)
     spec.update(burn=50, sweeps=400)
     check("determinism: same spec -> identical result", canon(run_spec(spec)) == canon(run_spec(spec)))
