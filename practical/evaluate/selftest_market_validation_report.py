@@ -28,6 +28,10 @@ def test_mixed_records_and_invalid_json():
             "evidence": {
                 "problem_reproduction": "Reproduced",
                 "independent_user_reports": 2,
+                "independent_report_sources": [
+                    "https://example.com/report-a",
+                    "https://example.org/report-b",
+                ],
                 "frequency_measurement": "Daily",
                 "impact_measurement": "30 minutes",
                 "alternatives_reviewed": ["Manual workaround"],
