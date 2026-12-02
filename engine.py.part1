@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Discovery Engine V0 -- event-sourced, resumable, no LLM anywhere.
+
+Missions (env DE_MISSION): ising (default) | potts3 | pca. State lives in ./state for ising and
+./state-<mission> otherwise (override with DE_STATE). Commands:
+  plan       decide the next experiments and enqueue them (logged with a reason)
+  work       run queued jobs; safe to kill at any moment, resume by running again
+  analyze    estimate, test, write report.md
+  verify     check the hash chain and every artifact hash
+  status     queue summary
+  selftest   null / planted / known-answer / crash-resume / second-engine tests
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import platform
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+import numpy as np
+
+MISSIONS = {
+    "ising": {"label": "Ising 2D", "sub": "ising2d", "q": None,
+              "coarse": [round(1.8 + 0.1 * k, 4) for k in range(13)], "span": 0.2,
+              "r2": (1.8, 2.3, 3.0), "known": (2.0 / math.log(1.0 + math.sqrt(2.0)), 1.75, 0.125)},
+    "potts3": {"label": "Potts q=3 2D", "sub": "potts", "q": 3,
+               "coarse": [round(0.7 + 0.05 * k, 4) for k in range(13)], "span": 0.1,
+               "r2": (0.7, 1.0, 1.3), "known": (1.0 / math.log(1.0 + math.sqrt(3.0)), 26.0 / 15.0, 2.0 / 15.0)},
+}
+BIG_SIZES = (64, 128)
+RULES = list(range(32))  # symmetric totalistic noisy-CA family: 5 free bits
+MISSIONS["pca"] = {"label": "noisy CA family (32 symmetric rules)", "sub": "pca", "q": None, "multi": True,
+                   "coarse": [round(0.025 * k, 4) for k in range(1, 17)], "span": 0.06, "divT": False,
+                   "budget": {8: (200, 2000), 16: (300, 3000), 32: (400, 4000), 64: (500, 8000), 128: (800, 20000)},
+                   "known": None}
+MISSION = os.environ.get("DE_MISSION", "ising")
+M = MISSIONS[MISSION]
+STATE = os.environ.get("DE_STATE", "state" if MISSION == "ising" else f"state-{MISSION}")
+REPORT = os.environ.get("DE_REPORT", "report.md" if MISSION == "ising" else f"report-{MISSION}.md")
+
+
+def use_mission(name):
+    global MISSION, M
+    MISSION, M = name, MISSIONS[name]
+MAX_ATTEMPTS = 3
+LEASE_SECONDS = float(os.environ.get("DE_LEASE", "300"))
+ONSAGER_TC = 2.0 / math.log(1.0 + math.sqrt(2.0))  # used ONLY for after-the-fact comparison
+SIZES = (8, 16, 32)
+BUDGET = {8: (300, 4000), 16: (500, 5000), 32: (800, 6000)}  # (burn-in, measured sweeps)
+COARSE = MISSIONS["ising"]["coarse"]  # used by selftest only
+
+
+# ---------------------------------------------------------------- utilities
+def sha(x):
+    if isinstance(x, str):
+        x = x.encode()
+    return hashlib.sha256(x).hexdigest()
+
+
+def canon(o):
+    return json.dumps(o, sort_keys=True, separators=(",", ":"))
+
+
+def code_hash():
+    with open(os.path.abspath(__file__), "rb") as f:
+        return sha(f.read())[:16]
+
+
+# ---------------------------------------------------------- append-only log
+class Log:
+    """Hash-chained JSONL event log + content-addressed artifact store."""
+
+    def __init__(self, state=None):
+        self.dir = state or STATE
+        self.path = os.path.join(self.dir, "events.jsonl")
+        self.art = os.path.join(self.dir, "artifacts")
+        os.makedirs(self.art, exist_ok=True)
+        self.events = self._load()
+        self.seq = self.events[-1]["seq"] if self.events else 0
+        self.prev = self.events[-1]["hash"] if self.events else "0" * 64
+
+    def _load(self):
+        if not os.path.exists(self.path):
+            return []
+        with open(self.path, "rb") as f:
+            data = f.read()
+        lines = [ln for ln in data.split(b"\n") if ln.strip()]
+        events, torn = [], False
+        for i, ln in enumerate(lines):
+            try:
+                events.append(json.loads(ln))
+            except json.JSONDecodeError:
+                if i == len(lines) - 1:  # torn final write after a crash: drop it
+                    torn = True
+                else:
+                    raise
+        if torn or (data and not data.endswith(b"\n")):
+            with open(self.path, "wb") as f:
+                for e in events:
+                    f.write((canon(e) + "\n").encode())
+        return events
+
+    def append(self, etype, payload):
+        self.seq += 1
+        body = {"seq": self.seq, "ts": round(time.time(), 3), "type": etype,
+                "payload": payload, "prev": self.prev}
+        body["hash"] = sha(canon(body))
+        with open(self.path, "ab") as f:
+            f.write((canon(body) + "\n").encode())
+            f.flush()
+            os.fsync(f.fileno())
+        self.events.append(body)
+        self.prev = body["hash"]
+        return body
+
+    def put_artifact(self, obj):
+        data = canon(obj)
+        h = sha(data)
+        p = os.path.join(self.art, h + ".json")
+        if not os.path.exists(p):
+            tmp = p + ".tmp"
+            with open(tmp, "w") as f:
+                f.write(data)
+            os.replace(tmp, p)
+        return h
+
+    def get_artifact(self, h):
+        with open(os.path.join(self.art, h + ".json")) as f:
+            return json.load(f)
+
+
+def verify_chain(events):
+    prev = "0" * 64
+    for i, e in enumerate(events, 1):
+        rest = {k: v for k, v in e.items() if k != "hash"}
+        if e["seq"] != i or e["prev"] != prev or sha(canon(rest)) != e["hash"]:
+            return False, i
+        prev = e["hash"]
+    return True, len(events)
+
+
+def verify_artifacts(log):
+    bad = []
+    for e in log.events:
+        if e["type"] == "JobCompleted":
+            h = e["payload"]["artifact"]
+            p = os.path.join(log.art, h + ".json")
+            if not os.path.exists(p):
+                bad.append((h, "missing"))
+            else:
+                with open(p) as f:
+                    if sha(f.read()) != h:
+                        bad.append((h, "hash mismatch"))
+    return bad
+
+
+# ------------------------------------------------------------- job queue
+def project(events):
+    """Current job table, rebuilt from the log. No other state exists."""
+    jobs = {}
+    for e in events:
+        t, p = e["type"], e["payload"]
+        if t == "JobEnqueued":
+            jobs.setdefault(p["job_id"], {"spec": p["spec"], "state": "queued", "attempt": 0,
+                                          "expiry": 0.0, "artifact": None})
+        elif t == "JobLeased":
+            j = jobs[p["job_id"]]
+            j.update(state="leased", expiry=p["expiry"], attempt=j["attempt"] + 1)
+        elif t == "JobCompleted":
+            jobs[p["job_id"]].update(state="done", artifact=p["artifact"])
+        elif t == "JobFailed":
+            jobs[p["job_id"]].update(state="queued", error=p["error"])
+    return jobs
+
+
+def make_spec(J, L, T, seed, engine="fast", rule=None):
+    burn, sweeps = M.get("budget", BUDGET).get(L, (500, 5000))
+    spec = {"sub": M["sub"], "engine": engine, "J": J, "L": L, "T": round(float(T), 4),
+            "seed": seed, "burn": burn, "sweeps": sweeps}
+    if M["q"]:
+        spec["q"] = M["q"]
+    if rule is not None:
+        spec["rule"] = rule
+    return spec
+
+
+def enqueue(log, specs):
+    jobs = project(log.events)
+    n = 0
+    for spec in specs:
+        jid = sha(canon(spec))[:16]
+        if jid not in jobs:
+            log.append("JobEnqueued", {"job_id": jid, "spec": spec})
+            jobs[jid] = None
+            n += 1
+    return n
+
+
+def runnable(log, reclaim, limit):
+    now = time.time()
+    out = []
+    for jid, j in project(log.events).items():
+        if j["attempt"] >= MAX_ATTEMPTS:
+            continue
+        if j["state"] == "queued" or (j["state"] == "leased" and (reclaim or j["expiry"] < now)):
+            out.append((jid, j["spec"]))
+            if len(out) >= limit:
+                break
+    return out
+
+
+def work(log, budget, parallel, reclaim, owner="worker"):
+    t0, done = time.time(), 0
+    with ProcessPoolExecutor(max_workers=parallel) as ex:
+        while time.time() - t0 < budget:
+            batch = runnable(log, reclaim, parallel)
+            if not batch:
+                break
+            futs = {}
+            for jid, spec in batch:
+                log.append("JobLeased", {"job_id": jid, "owner": owner,
+                                         "expiry": time.time() + LEASE_SECONDS})
+                futs[ex.submit(run_spec, spec)] = jid
+            for fut in as_completed(futs):
+                jid = futs[fut]
+                try:
+                    h = log.put_artifact(fut.result())
+                    log.append("JobCompleted", {"job_id": jid, "artifact": h})
+                    done += 1
+                except Exception as err:  # recorded, never hidden
+                    log.append("JobFailed", {"job_id": jid, "error": repr(err)[:300]})
+    return done
+
+
+# ------------------------------------------------------------ simulators
+def _observe(s):
+    n = s.size
+    e = -float((s * (np.roll(s, -1, 0) + np.roll(s, -1, 1))).sum()) / n
+    return e, float(s.sum()) / n
+
+
+def sim_fast(L, T, J, burn, sweeps, rng):
+    """Checkerboard Metropolis, vectorised. Needs even L, periodic boundary."""
+    s = np.ones((L, L), dtype=np.int8)
+    ii, jj = np.indices((L, L))
+    masks = [((ii + jj) % 2) == 0, ((ii + jj) % 2) == 1]
+    bJ = J / T
+    e, m = np.empty(sweeps), np.empty(sweeps)
+    for t in range(burn + sweeps):
+        for mk in masks:
+            nb = np.roll(s, 1, 0) + np.roll(s, -1, 0) + np.roll(s, 1, 1) + np.roll(s, -1, 1)
+            dE = 2 * s * nb
+            flip = mk & (rng.random((L, L)) < np.exp(-bJ * dE))
+            s = np.where(flip, -s, s)
+        if t >= burn:
+            e[t - burn], m[t - burn] = _observe(s)
+    return e, m
+
+
+def sim_ref(L, T, J, burn, sweeps, rng):
+    """Reference engine: plain single-spin Metropolis, typewriter order. Slow, readable."""
+    s = [[1] * L for _ in range(L)]
+    bJ = J / T
+    acc = {4: math.exp(-4 * bJ), 8: math.exp(-8 * bJ)}
+    n = L * L
+    e, m = np.empty(sweeps), np.empty(sweeps)
+    for t in range(burn + sweeps):
+        u = rng.random(n
