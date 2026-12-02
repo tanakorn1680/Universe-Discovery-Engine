@@ -8,6 +8,17 @@ import urllib.request
 from typing import Any
 
 BASE = "https://hn.algolia.com/api/v1/search_by_date"
+PROBLEM_TERMS = (
+    "problem", "broken", "pain", "manual", "repetitive", "tedious",
+    "workaround", "expensive", "slow", "missing", "frustrating", "hours",
+    "automate", "automation", "workflow", "spreadsheet", "bottleneck",
+    "unreliable", "struggle", "waste", "time-consuming",
+)
+
+
+def has_problem_signal(title: str, body: str) -> bool:
+    text = f"{title} {body}".lower()
+    return any(term in text for term in PROBLEM_TERMS)
 
 
 def search_ask_hn(query: str, limit: int = 10) -> list[dict[str, Any]]:
@@ -29,7 +40,9 @@ def to_candidate(hit: dict[str, Any]) -> dict[str, Any] | None:
     title = (hit.get("title") or "").strip()
     story = (hit.get("story_text") or "").strip()
     object_id = str(hit.get("objectID") or "").strip()
-    if not title.lower().startswith("ask hn:") or not object_id or hit.get("story_deleted") or hit.get("deleted"): 
+    if not title.lower().startswith("ask hn:") or not object_id or hit.get("story_deleted") or hit.get("deleted"):
+        return None
+    if not has_problem_signal(title, story):
         return None
     return {
         "title": title[:300],
@@ -51,7 +64,8 @@ def to_candidate(hit: dict[str, Any]) -> dict[str, Any] | None:
 
 def discover(limit_per_query: int = 10) -> list[dict[str, Any]]:
     candidates: dict[str, dict[str, Any]] = {}
-    for query in ("workflow", "automation", "manual process"):
+    # Search problem-oriented language rather than broad Ask HN discussions.
+    for query in ("manual process", "workaround", "frustrating", "repetitive task", "spreadsheet", "time consuming", "expensive workflow"):
         for hit in search_ask_hn(query, limit_per_query):
             candidate = to_candidate(hit)
             if candidate:

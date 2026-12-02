@@ -19,6 +19,8 @@ def main() -> None:
     assert to_candidate({"objectID": "9", "title": "[deleted]", "deleted": True}) is None
     assert to_candidate({"objectID": "11", "title": "Tell HN: This is not a user question"}) is None
     assert to_candidate({"objectID": "10", "title": ""}) is None
+    assert to_candidate({"objectID": "12", "title": "Ask HN: What are your favorite books?"}) is None
+    assert to_candidate({"objectID": "13", "title": "Ask HN: What is your workaround for repetitive spreadsheet exports?"}) is not None
     print("ok: Hacker News normalization and unverified-source handling")
 
 
