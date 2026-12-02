@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "timestamp": "2026-12-02T04:46:01.401290+00:00",
+  "query": "is:issue is:open label:\"help wanted\"",
+  "raw_count": 30,
+  "filtered_count": 29,
+  "evaluations": [
+    {
+      "title": "[$250] mWeb-Login- Switch accounts modal contains 2 blue lines on the top",
+      "url": "https://github.com/Expensify/App/issues/107818",
+      "demand_score": 6.6,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.98,
+      "reasons": [
+        "Engagement 62 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "Judge parser takes the first JSON object: an echoed format example beats the real verdict (fails open)",
+      "url": "https://github.com/tonydzi/verbatim-citation-gate/issues/15",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 7.0,
+      "total": 5.68,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "[Proposal] Antigravity (and Antigravity IDE) – Sandbox toolchain support",
+      "url": "https://github.com/flatpark/flatpark/issues/1704",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 5.5,
+      "total": 5.55,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "Curation of downstream projects, adding optional dependencies on passagemath distributions",
+      "url": "https://github.com/passagemath/passagemath/issues/248",
+      "demand_score": 6.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.53,
+      "reasons": [
+        "Engagement 42 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "core: a very long expression crashes the oxc-parser process in checkMod",
+      "url": "https://github.com/kwitsch/claude-code-plugin-tooling/issues/83",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 8.0,
+      "impact_score": 7.0,
+      "total": 5.4,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Scope looks like a small tool or automation",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "Prison cell: the same objects are textured in one run and black in another (G-buffer albedo differs run to run)",
+      "url": "https://github.com/BareMetalVI/BareMetalVI/issues/230",
+      "demand_score": 5.2,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.33,
+      "reasons": [
+        "Engagement 25 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "Russian language support",
+      "url": "https://github.com/Avithegod2010/TV-Tools/issues/11",
+      "demand_score": 4.2,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.08,
+      "reasons": [
+        "Some engagement (13 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "Add examples in lumen",
+      "url": "https://github.com/holoviz/lumen/issues/2146",
+      "demand_score": 4.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.03,
+      "reasons": [
+        "Some engagement (11 comments)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch"
+    },
+    {
+      "title": "perf: let a partial aggregate skip aggregation when it computes AVG",
+      "url": "https://github.com/apache/datafusion-comet/issues/7791",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.78,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Feature: Version-Aware Infrastructure Change Impact Analysis",
+      "url": "https://github.com/WhatBreaks/WhatBreaks/issues/17",
+      "demand_score": 2.6,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.67,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "truncated flag is set for any role that returns exactly --limit even when dedup keeps results under the cap",
+      "url": "https://github.com/nyx60002/gh-pr-audit/issues/29",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.6,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "[Bug] Cleanup your slop, Piyush",
+      "url": "https://github.com/blowhorn-ai/repo-template/issues/5",
+      "demand_score": 2.2,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.58,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "[Feature] Report OSC 7501 program status from Omnigent's own chat UI (polly and SDK harnesses)",
+      "url": "https://github.com/omnigent-ai/omnigent/issues/15535",
+      "demand_score": 2.2,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.58,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "[Minor] Farms map does not clearly show farm locations or markers on first load",
+      "url": "https://github.com/hanthonyhantano/INFO442_GroupA/issues/73",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.48,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Refresh GitHub issue templates with changes from blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-mcp/issues/105",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.48,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Windows, Git cola contextual actions",
+      "url": "https://github.com/git-cola/git-cola/issues/1659",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.48,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Implement DELEX value-based conditional deletion",
+      "url": "https://github.com/mansiverma897993/ReRu/issues/205",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.48,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "[Audit][P0] Crash causes, effect lifetimes and repeated-match stability",
+      "url": "https://github.com/AlexSVR123/robot-duel/issues/5",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.48,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "jitllm: follow-ups from the review of #108",
+      "url": "https://github.com/liberation-data/fornax4j/issues/190",
+      "demand_score": 1.8,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.48,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "respond-comment drops untouched outside PR comments without triage-outside",
+      "url": "https://github.com/neomjs/neo-agent-brain/issues/2004",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.33,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Rotation wakes stick on silent dark-but-reachable seats",
+      "url": "https://github.com/neomjs/neo-agent-brain/issues/2003",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 4.33,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "[Refactor♻️] Rename execution drill Outcome to ReportedDrillCaseStatus",
+      "url": "https://github.com/mxsm/rocketmq-rust/issues/13419",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.3,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Review the beginner onboarding with a first-time contributor",
+      "url": "https://github.com/gsel001/one-meal-forward/issues/10",
+      "demand_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.3,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "Roadmap: CI capacity backlog (contributions welcome)",
+      "url": "https://github.com/coherera/quelor/issues/61",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    },
+    {
+      "title": "way of yhe Qilin",
+      "url": "https://github.com/suchat932/wild/issues/2",
+      "demand_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 4.03,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "skip"
+    }
+  ],
+  "assumptions": [
+    "GitHub issue activity is a proxy signal, not proof of demand.",
+    "Scoring uses transparent heuristics and requires human review.",
+    "No code is generated, deployed, or merged by this discovery cycle."
+  ],
+  "event_hash": "e1a85daaf3102e0289fc538ed37e8c78c3d0593aa5f6fed917d3cff808e20001"
+}
