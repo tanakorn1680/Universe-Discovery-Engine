@@ -1,24 +1,56 @@
 {
   "schema": 1,
-  "timestamp": "2026-12-02T07:04:10.408082+00:00",
+  "timestamp": "2026-12-02T07:06:07.784506+00:00",
   "query": "is:issue is:open label:\"help wanted\"",
   "raw_count": 30,
-  "filtered_count": 29,
-  "quality_filtered_count": 1,
-  "github_quality_filtered_count": 1,
+  "filtered_count": 30,
+  "quality_filtered_count": 6,
+  "github_quality_filtered_count": 6,
   "hacker_news_count": 28,
   "hacker_news_status": "ok",
   "hacker_news_error": null,
   "source_counts": {
-    "github": 1,
+    "github": 6,
     "hacker_news": 28
   },
-  "verified_open_count": 1,
+  "verified_open_count": 6,
   "github_verification_unavailable_count": 0,
   "verification_unavailable_count": 0,
   "problem_clusters": [],
   "problem_cluster_count": 0,
   "evaluations": [
+    {
+      "title": "kle7rx v. trip5 discussion - (partition tables, audio isolation, audio curve, VS1053 fixes, more)",
+      "url": "https://github.com/trip5/ehRadio/issues/94",
+      "activity_signal_score": 9.9,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 6.0,
+      "total": 5.83,
+      "reasons": [
+        "Engagement 479 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days",
+        "Labels touch reliability, speed, or security"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 1085,
+        "author": "kle7rx"
+      },
+      "cluster_id": null
+    },
     {
       "title": "Ask HN: How do you maintain APIs",
       "url": "https://news.ycombinator.com/item?id=50676068",
@@ -49,6 +81,139 @@
         "checked": false,
         "status": "public_discussion_not_independently_verified",
         "is_open": null
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "test integrity: completion should depend on tests surviving",
+      "url": "https://github.com/PranavMishra28/kryn/issues/269",
+      "activity_signal_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "failed",
+            "failure"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": true,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2058,
+        "author": "PranavMishra28"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Printer not detected",
+      "url": "https://github.com/projectbluefin/hplip-printer-app/issues/228",
+      "activity_signal_score": 5.2,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Engagement 25 comments (log-scaled, not linear)",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 700,
+        "author": "jfmongrain"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "Unpolished Writings",
+      "url": "https://github.com/abdullahreed4/Islamic-Information-Science/issues/1",
+      "activity_signal_score": 0.0,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {},
+        "evidence_categories": 0,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 989,
+        "author": "abdullahreed4"
+      },
+      "cluster_id": null
+    },
+    {
+      "title": "app record --float-tolerance takes 0.5 without --allow-large-tolerance",
+      "url": "https://github.com/erkamyaman/rust-anything/issues/1203",
+      "activity_signal_score": 1.1,
+      "gap_score": 6.0,
+      "feasibility_score": 5.5,
+      "impact_score": 4.5,
+      "total": 5.45,
+      "reasons": [
+        "Little public engagement",
+        "Maintainers asked for help",
+        "Updated within 0 days"
+      ],
+      "recommendation": "watch",
+      "problem_evidence": {
+        "signals": {
+          "symptom": [
+            "fails"
+          ]
+        },
+        "evidence_categories": 1,
+        "has_negative_context": false,
+        "needs_human_validation": true,
+        "interpretation": "textual clues only; verify affected users, frequency, cost, and existing alternatives manually"
+      },
+      "source": "github",
+      "verification": {
+        "checked": true,
+        "status": "verified",
+        "is_open": true,
+        "body_chars": 2745,
+        "author": "erkamyaman"
       },
       "cluster_id": null
     },
@@ -931,5 +1096,5 @@
     "Scoring uses transparent heuristics and requires human review.",
     "No code is generated, deployed, or merged by this discovery cycle."
   ],
-  "event_hash": "5f69e06e811c94693743226fb2e63141a39c8bea825b10e2cbef2b8e9010cf42"
+  "event_hash": "4d7a1bfcfcb951018f8f1ad7722808518ea77e34cc78be71791940f5ade61e9b"
 }
