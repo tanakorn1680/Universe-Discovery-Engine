@@ -14,7 +14,7 @@
 - สกัดสัญญาณปัญหาและจัดกลุ่มรายการที่อาจซ้ำกัน เพื่อให้มนุษย์ตรวจสอบ
 - บันทึกผลรอบการค้นหา รายงาน และ hash-chained event history
 
-เริ่มดูผลล่าสุดที่ [`practical/knowledge/latest.md`](practical/knowledge/latest.md) และเกณฑ์ตรวจสอบโอกาสที่ [`practical/knowledge/OPPORTUNITY_VALIDATION.md`](practical/knowledge/OPPORTUNITY_VALIDATION.md)
+เริ่มดูผลล่าสุดที่ [`practical/knowledge/latest.md`](practical/knowledge/latest.md) เกณฑ์ตรวจสอบโอกาสที่ [`practical/knowledge/OPPORTUNITY_VALIDATION.md`](practical/knowledge/OPPORTUNITY_VALIDATION.md) และแบบบันทึกหลักฐานตลาดที่ [`practical/knowledge/MARKET_VALIDATION.md`](practical/knowledge/MARKET_VALIDATION.md)
 
 ### Scientific Discovery Core — งานวิจัย/การทดลองเดิม
 
@@ -36,6 +36,7 @@ GitHub Actions workflow: **practical-discovery** (ทำงานตามกำ
 
 ```bash
 python -m py_compile practical/discover/*.py practical/evaluate/*.py practical/run_cycle.py
+python practical/evaluate/selftest_market_validation.py
 python practical/discover/selftest_verify.py
 python practical/discover/selftest_hackernews.py
 python practical/evaluate/selftest_score.py
