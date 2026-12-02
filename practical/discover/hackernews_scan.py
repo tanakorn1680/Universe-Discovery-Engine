@@ -11,7 +11,7 @@ from typing import Any
 BASE = "https://hn.algolia.com/api/v1/search_by_date"
 # Topic terms alone are not enough: require a concrete friction statement too.
 PROBLEM_TERMS = (
-    "broken", "pain", "repetitive", "tedious", "workaround", "expensive",
+    "broken", "pain", "manual", "repetitive", "tedious", "workaround", "expensive",
     "slow", "missing", "frustrating", "bottleneck", "unreliable",
     "time-consuming", "error-prone", "painful",
 )
