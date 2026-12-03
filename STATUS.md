@@ -32,6 +32,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - Earlier CI run #16 (`47104180620`) validated the first adapter version with 17 tests; superseded by the latest full validation below.
 
 ## Latest verified CI
+- Commit `2224f39`: workflow run #68 (`47131434255`) succeeded; compile passed and all 50 tests passed, including three new earthquake-summary tests.
 - Commit `2e16b03`: workflow run #53 (`47129281519`) succeeded; compile passed and all 44 tests passed. Coverage includes conservative entity matching, persisted offline linking, evidence and transformation lineage, repeat-run idempotency, new record versions, corrupt-record fail-closed behavior, and existing ingestion/claims/change-detection tests.
 - Commit `6f0ce9e`: workflow run #36 (`47125877439`) succeeded; all 32 tests passed, including five change-detection tests covering first-seen items, revisions, duplicate versions, successive changes, and missing provenance.
 - Commit `7d61c07`: workflow run #33 (`47125118951`) succeeded; all 27 tests passed, including six new claim-validation and storage tests. The workflow also runs Python compile checks.
@@ -43,7 +44,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - These are planned capabilities, not completed features.
 
 ## Next engineering step
-1. Add a persistent scheduled ingestion workflow and a compact run-health report; the manual live smoke test currently verifies the provider and idempotent storage but does not run on a schedule.
+1. Design persistent scheduled ingestion storage and a compact run-health report. GitHub-hosted runners are ephemeral, so a schedule must explicitly restore/persist the evidence store before it can claim continuity.
 2. Keep `config/entities.json` curated and empty until real source coverage justifies reviewed aliases; do not seed speculative entities.
 3. Evaluate entity-linking precision and false positives on a reviewed real corpus before using mentions for cross-source analysis.
 2. Obtain the downloadable official OpenAPI specification from the BOT portal (the public product page exposes a DOWNLOAD SPEC button but not its file URL in the accessible page text), then verify the provisional endpoint, parameters, response schema, and currency-unit conventions.
