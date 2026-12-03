@@ -8,7 +8,6 @@ import json
 import re
 from pathlib import Path
 
-
 _ID_PATTERN = re.compile(r"[A-Za-z0-9._-]+")
 _SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
 
@@ -35,7 +34,6 @@ class EntitySpec:
 
     def all_names(self):
         self.validate()
-        # Preserve the first spelling while removing case-insensitive duplicates.
         result, seen = [], set()
         for value in (self.name, *self.aliases):
             key = value.casefold()
@@ -45,12 +43,8 @@ class EntitySpec:
         return tuple(result)
 
     def to_dict(self):
-        return {
-            "entity_id": self.entity_id,
-            "entity_type": self.entity_type,
-            "name": self.name,
-            "aliases": list(self.aliases),
-        }
+        return {"entity_id": self.entity_id, "entity_type": self.entity_type,
+                "name": self.name, "aliases": list(self.aliases)}
 
 
 class EntityCatalog:
@@ -58,8 +52,7 @@ class EntityCatalog:
 
     def __init__(self, entities):
         self.entities = tuple(entities)
-        ids = set()
-        names = {}
+        ids, names = set(), {}
         for entity in self.entities:
             entity.validate()
             if entity.entity_id in ids:
@@ -74,14 +67,17 @@ class EntityCatalog:
         self._patterns = []
         for entity in self.entities:
             for alias in entity.all_names():
-                # Longest-first ordering makes overlapping aliases deterministic.
-                # ASCII abbreviations need ASCII token boundaries (BOT must not
-                # match BOTanical or XBOT). Thai names are often concatenated
-                # without spaces, so match curated Thai phrases as substrings.
-                self._patterns.append((entity, alias, re.compile(
-                    re.escape(alias), re.IGNORECASE
-                )))
-        self._patterns.sort(key=lambda item: (-len(item[1]), item[0].entity_id, item[1].casefold()))
+                # Latin abbreviations use ASCII word boundaries; Thai phrases do not
+                # have whitespace-delimited word boundaries, so match the phrase itself.
+                if alias.isascii() and re.fullmatch(r"[A-Za-z0-9_]+", alias):
+                    pattern = re.compile(
+                        r"(?<![A-Za-z0-9_])" + re.escape(alias) + r"(?![A-Za-z0-9_])",
+                        re.IGNORECASE,
+                    )
+                else:
+                    pattern = re.compile(re.escape(alias), re.IGNORECASE)
+                self._patterns.append((entity, alias, pattern))
+        self._patterns.sort(key=lambda row: (-len(row[1]), row[0].entity_id, row[1].casefold()))
 
     @classmethod
     def from_file(cls, path):
@@ -95,12 +91,11 @@ class EntityCatalog:
         for item in payload["entities"]:
             if not isinstance(item, dict):
                 raise ValueError("each entity must be an object")
-            entities.append(EntitySpec(
-                entity_id=item.get("entity_id"),
-                entity_type=item.get("entity_type"),
-                name=item.get("name"),
-                aliases=tuple(item.get("aliases", [])),
-            ))
+            aliases = item.get("aliases", [])
+            if not isinstance(aliases, list):
+                raise ValueError("aliases must be a list of strings")
+            entities.append(EntitySpec(item.get("entity_id"), item.get("entity_type"),
+                                       item.get("name"), tuple(aliases)))
         return cls(entities)
 
     def link_records(self, records):
@@ -121,7 +116,6 @@ class EntityCatalog:
                 raise ValueError("record_id must be a non-empty string when provided")
             if not isinstance(item, dict):
                 raise ValueError("record item must be an object")
-
             for field in ("title", "description"):
                 value = item.get(field)
                 if value is None:
@@ -130,27 +124,16 @@ class EntityCatalog:
                     raise ValueError(f"record item {field} must be text")
                 for entity, alias, pattern in self._patterns:
                     for match in pattern.finditer(value):
-                        if alias.isascii():
-                            left = value[match.start() - 1] if match.start() else ""
-                            right = value[match.end()] if match.end() < len(value) else ""
-                            if ((left and left.isascii() and (left.isalnum() or left == "_")) or
-                                    (right and right.isascii() and (right.isalnum() or right == "_"))):
-                                continue
                         mentions.append({
-                            "entity_id": entity.entity_id,
-                            "entity_type": entity.entity_type,
-                            "entity_name": entity.name,
-                            "matched_alias": alias,
-                            "field": field,
-                            "start": match.start(),
-                            "end": match.end(),
-                            "text": match.group(0),
-                            "source_id": source_id,
-                            "external_id": external_id,
-                            "record_id": record_id,
+                            "entity_id": entity.entity_id, "entity_type": entity.entity_type,
+                            "entity_name": entity.name, "matched_alias": alias,
+                            "field": field, "start": match.start(), "end": match.end(),
+                            "text": match.group(0), "source_id": source_id,
+                            "external_id": external_id, "record_id": record_id,
                             "evidence_sha256": snapshot,
                         })
         return sorted(mentions, key=lambda row: (
             row["source_id"], row["external_id"],
-            row["start"], row["entity_id"], row["matched_alias"].casefold()
+            0 if row["field"] == "title" else 1, row["start"],
+            row["entity_id"], row["matched_alias"].casefold()
         ))
