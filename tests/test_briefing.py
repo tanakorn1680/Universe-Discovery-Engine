@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-from world_intelligence.briefing import build_daily_brief, render_markdown
+from world_intelligence.briefing import build_daily_brief, render_markdown, summarize_thailand_macro
 from world_intelligence.models import SourceSpec
 from world_intelligence.store import EvidenceStore
 
@@ -79,6 +79,31 @@ class DailyBriefTests(unittest.TestCase):
         self.assertFalse(brief["source_health"]["operational"])
         self.assertEqual(brief["earthquakes"]["records_analyzed"], 0)
         self.assertEqual(brief["recent_source_revisions"], [])
+
+    def test_macro_summary_selects_latest_non_null_observation_per_indicator(self):
+        records = self.store_path / "records"
+        records.mkdir(parents=True)
+        base = {
+            "record_type": "indicator_observation",
+            "source_id": "world-bank-thailand-macro-indicators",
+            "raw_snapshot_sha256": "a" * 64,
+            "item": {
+                "indicator_code": "FP.CPI.TOTL.ZG",
+                "indicator": "Inflation, consumer prices (annual %)",
+                "year": "2023", "value": 1.2, "unit": "",
+                "source_url": "https://api.worldbank.org/example",
+            },
+        }
+        (records / "old.json").write_text(json.dumps(base))
+        newer = json.loads(json.dumps(base))
+        newer["item"]["year"] = "2024"
+        newer["item"]["value"] = 0.4
+        newer["raw_snapshot_sha256"] = "b" * 64
+        (records / "new.json").write_text(json.dumps(newer))
+        result = summarize_thailand_macro(self.store_path)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["year"], "2024")
+        self.assertEqual(result[0]["value"], 0.4)
 
     def test_rejects_naive_report_time(self):
         with self.assertRaises(ValueError):
