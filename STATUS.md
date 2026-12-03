@@ -16,6 +16,8 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - `world_intelligence/claims.py` defines typed epistemic statuses: observed, reported, inferred, hypothesis, and forecast. Claims require at least one SHA-256 evidence-snapshot reference and a timezone-aware creation timestamp.
 - Forecast claims alone may carry a probability/confidence value, constrained to 0–1, and must declare a horizon and resolution criteria. This prevents unsupported probability fields on ordinary observations and makes forecasts resolvable.
 - `EvidenceStore.save_claim()` stores claims append-only and content-addressed; identical claim+evidence payloads are idempotent. Claim storage is a schema foundation, not yet an automated claim-extraction or reasoning pipeline.
+- `world_intelligence/entities.py` adds a curated entity catalog and conservative exact-alias matching over normalized titles/descriptions. Each mention records entity ID/type, matched alias, field and text offsets, source/item identity, record ID when available, and raw snapshot SHA-256. Duplicate IDs and aliases ambiguous across entities are rejected; matching is case-insensitive and respects word boundaries. A mention means only that text names an entity—not that the entity caused or is materially connected to the reported event. The catalog starts empty in `config/entities.json`; no real-world entity set is enabled by default.
+- Entity linking is currently an explicit library operation; it is not yet wired into the ingestion runner, persisted as a derived dataset, or evaluated on a real multi-source corpus.
 - Change detection currently operates on normalized feed records already stored locally. It does not yet run as an automated scheduled job or create higher-level claims/alerts.
 
 ## Ingestion foundation
@@ -29,6 +31,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - Earlier CI run #16 (`47104180620`) validated the first adapter version with 17 tests; superseded by the latest full validation below.
 
 ## Latest verified CI
+- Commit `dcdbe3a`: workflow run #39 (`47128776450`) succeeded; all 38 tests passed, including six entity-linking tests for alias matching, word boundaries, ambiguous aliases, duplicate IDs, provenance validation, and JSON catalog loading.
 - Commit `6f0ce9e`: workflow run #36 (`47125877439`) succeeded; all 32 tests passed, including five change-detection tests covering first-seen items, revisions, duplicate versions, successive changes, and missing provenance.
 - Commit `7d61c07`: workflow run #33 (`47125118951`) succeeded; all 27 tests passed, including six new claim-validation and storage tests. The workflow also runs Python compile checks.
 - Commit `cd8fd36`: workflow run #30 (`47124386946`) succeeded; compile passed and all 21 tests passed. Coverage includes raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, blank no-data rows, and stable original retrieval timestamps for identical snapshots. The subsequent documentation-only status update is commit `6f905e4`.
@@ -39,7 +42,9 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - These are planned capabilities, not completed features.
 
 ## Next engineering step
-1. Compare the provisional BOT adapter against the portal's downloadable OpenAPI specification; correct endpoint, parameters, and response mapping.
+1. Wire entity linking into a bounded offline analysis command and persist derived mentions with transformation/version metadata; test repeatability and lineage.
+2. Add a small reviewed entity catalog only after the first source's official contract and real ingestion are verified; do not seed speculative aliases.
+3. Compare the provisional BOT adapter against the portal's downloadable OpenAPI specification; correct endpoint, parameters, and response mapping.
 2. Obtain the downloadable official OpenAPI specification from the BOT portal (the public product page exposes a DOWNLOAD SPEC button but not its file URL in the accessible page text), then verify the provisional endpoint, parameters, response schema, and currency-unit conventions.
 3. After the official contract is verified, update the adapter and add fixtures from the official schema; then run full CI.
 4. Only after the official contract is verified and the user provides a BOT API key through a secure GitHub Actions secret, perform one bounded read-only live request and verify the raw response and normalized records.
