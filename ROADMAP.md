@@ -51,18 +51,17 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Feed item content is now versioned by normalized-content hash, preserving publisher corrections even when an item keeps the same external ID. A deterministic change detector compares successive versions and cites both evidence snapshots; it reports field-level differences without guessing why the source changed.
 - A first typed claim model distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
 - A first typed claim model now distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
-- A conservative entity-linking library now matches curated names/aliases in feed titles and descriptions, rejects ambiguous aliases, and emits mentions tied to raw evidence hashes. It identifies textual mentions only; it does not infer causation or semantic relationships. The catalog is empty by default, and linking is not yet integrated into ingestion or persisted.
+- Conservative entity linking now matches curated aliases in stored feed titles/descriptions and rejects ambiguous aliases. An explicit offline command (`python -m world_intelligence.linking`) persists deterministic mentions with raw-evidence hashes and transformation/version lineage; repeated runs are idempotent. It identifies textual mentions only—not causation or semantic relationships. The catalog remains empty by default, and linking is intentionally separate from ingestion.
 - A bounded RSS/RDF/Atom ingestion foundation exists. The old BOT RSS endpoint returned HTTP 404 and remains retired.
 - Generic BOT JSON transport exists with secret-only Authorization, strict host allowlist, size/time bounds, and redirect denial.
 - A provisional BOT daily exchange-rate adapter and mocked schema tests now exist. The operation path/response shape are based on a third-party example because the official downloadable OpenAPI specification could not be extracted in this environment. This adapter is not production-verified and has not made a live request.
 - CI now discovers all `tests/test_*.py` modules.
 
 ## Next steps
-1. Integrate entity linking as a bounded offline analysis step and persist its derived mentions with lineage/version metadata.
-2. Verify the provisional BOT adapter against the official downloadable OpenAPI specification and correct mismatches.
-3. Run all tests and compile checks.
-4. If the user chooses to activate BOT, configure the key as a GitHub Actions secret and perform one bounded read-only request.
-5. Verify raw snapshot provenance and normalized records.
-6. Only then add another official source and build a traceable daily briefing.
+1. Verify the provisional BOT adapter against the official downloadable OpenAPI specification and correct mismatches.
+2. Evaluate entity-linking precision on a reviewed corpus; keep catalog entries curated and avoid fuzzy matching until measured.
+3. If the user chooses to activate BOT, configure the key as a GitHub Actions secret and perform one bounded read-only request after contract verification.
+4. Verify raw snapshot provenance and normalized records.
+5. Only then add another official source and build a traceable daily briefing.
 
 Do not build dashboards, agent swarms, or hourly alerts before the first real-source workflow works.
