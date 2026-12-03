@@ -41,7 +41,7 @@ class BotExchangeTests(unittest.TestCase):
 
     def test_skips_empty_period_rows_from_no_data_windows(self):
         payload = {"result": {"data": {"data_detail": [
-            {"period": "", "currency_id": "USD", "buying_sight": "", "mid_rate": ""},
+            {"period": "", "currency_id": "", "buying_sight": "", "mid_rate": ""},
             {"period": "2026-12-01", "currency_id": "USD", "mid_rate": "33.9925000"},
         ]}}}
         rows = normalize_daily_exchange_response(payload)
