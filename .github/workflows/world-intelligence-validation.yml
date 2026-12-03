@@ -5,13 +5,13 @@ on:
     branches: [main]
     paths:
       - 'world_intelligence/**'
-      - 'tests/test_world_intelligence.py'
+      - 'tests/test_*.py'
       - 'config/sources.json'
       - '.github/workflows/world-intelligence-validation.yml'
   pull_request:
     paths:
       - 'world_intelligence/**'
-      - 'tests/test_world_intelligence.py'
+      - 'tests/test_*.py'
       - 'config/sources.json'
       - '.github/workflows/world-intelligence-validation.yml'
   workflow_dispatch:
@@ -28,6 +28,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile
-        run: python -m compileall -q world_intelligence tests/test_world_intelligence.py
+        run: python -m compileall -q world_intelligence tests
       - name: Unit tests
-        run: python -m unittest discover -s tests -p 'test_world_intelligence.py' -v
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
