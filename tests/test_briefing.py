@@ -1,0 +1,89 @@
+import hashlib
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from world_intelligence.briefing import build_daily_brief, render_markdown
+from world_intelligence.models import SourceSpec
+from world_intelligence.store import EvidenceStore
+
+
+class DailyBriefTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        self.store_path = self.root / "store"
+        self.registry_path = self.root / "sources.json"
+        self.source = SourceSpec(
+            source_id="usgs-earthquakes-past-day",
+            url="https://example.org/feed",
+            publisher="Example",
+            domain="earth-science",
+            license="public domain",
+            terms_url="https://example.org/terms",
+            enabled=True,
+            update_interval_minutes=60,
+        )
+        self.registry_path.write_text(json.dumps({"sources": [self.source.to_dict()]}))
+        self.now = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def _add_record(self, store, external_id, title, observed_at, snapshot):
+        metadata = store.save_snapshot(self.source, snapshot)
+        item = {
+            "title": title,
+            "link": "https://example.org/event/" + external_id,
+            "guid": external_id,
+            "description": "test event",
+            "published_at": observed_at.isoformat(),
+        }
+        version = hashlib.sha256(json.dumps(item, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        store.save_record({
+            "record_type": "source_item",
+            "source_id": self.source.source_id,
+            "external_id": external_id,
+            "version": version,
+            "item": item,
+            "raw_snapshot_sha256": metadata["sha256"],
+            "snapshot_retrieved_at": metadata["retrieved_at"],
+            "raw_snapshot_path": metadata["raw_path"],
+        })
+
+    def test_brief_contains_health_events_and_evidence_linked_revisions(self):
+        store = EvidenceStore(self.store_path)
+        old = self.now - timedelta(minutes=20)
+        self._add_record(store, "quake-1", "M 4.1 - Test region", old, b"snapshot one")
+        self._add_record(store, "quake-1", "M 4.2 - Test region", old + timedelta(minutes=2), b"snapshot two")
+        brief = build_daily_brief(self.registry_path, self.store_path, now=self.now)
+        self.assertTrue(brief["source_health"]["operational"])
+        self.assertEqual(len(brief["recent_source_revisions"]), 1)
+        self.assertEqual(brief["earthquakes"]["records_analyzed"], 2)
+        self.assertIn("before_evidence", brief["recent_source_revisions"][0])
+        markdown = render_markdown(brief)
+        self.assertIn("Daily Intelligence Brief", markdown)
+        self.assertIn("Interpretation limits", markdown)
+        self.assertIn("M4.2", markdown)
+
+    def test_first_seen_items_are_not_reported_as_revisions(self):
+        store = EvidenceStore(self.store_path)
+        self._add_record(store, "quake-1", "M 3.2 - Test region", self.now, b"snapshot one")
+        brief = build_daily_brief(self.registry_path, self.store_path, now=self.now)
+        self.assertEqual(brief["recent_source_revisions"], [])
+
+    def test_empty_store_is_explicitly_not_operational(self):
+        brief = build_daily_brief(self.registry_path, self.store_path, now=self.now)
+        self.assertFalse(brief["source_health"]["operational"])
+        self.assertEqual(brief["earthquakes"]["records_analyzed"], 0)
+        self.assertEqual(brief["recent_source_revisions"], [])
+
+    def test_rejects_naive_report_time(self):
+        with self.assertRaises(ValueError):
+            build_daily_brief(self.registry_path, self.store_path, now=datetime(2026, 12, 3, 12))
+
+
+if __name__ == "__main__":
+    unittest.main()
