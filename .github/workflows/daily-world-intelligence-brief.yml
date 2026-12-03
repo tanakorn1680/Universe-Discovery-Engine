@@ -1,0 +1,62 @@
+name: daily-world-intelligence-brief
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 22:00 Thailand time (UTC+7)
+    - cron: "0 15 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-world-intelligence-brief
+  cancel-in-progress: false
+
+jobs:
+  daily-brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source registry
+        run: python -m world_intelligence.run --check
+      - name: Collect enabled public sources
+        run: |
+          python -m world_intelligence.run \
+            --sources config/sources.json \
+            --store state-world-intelligence
+      - name: Check evidence health
+        run: |
+          python -m world_intelligence.health \
+            --sources config/sources.json \
+            --store state-world-intelligence
+      - name: Generate daily brief
+        run: |
+          mkdir -p output
+          python -m world_intelligence.briefing \
+            --sources config/sources.json \
+            --store state-world-intelligence \
+            --format markdown \
+            --output output/daily-brief.md
+          python -m world_intelligence.briefing \
+            --sources config/sources.json \
+            --store state-world-intelligence \
+            --format json \
+            --output output/daily-brief.json
+          cat output/daily-brief.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Create integrity-checked evidence backup
+        run: |
+          python -m world_intelligence.backup create \
+            --store state-world-intelligence \
+            --output output/evidence-store.zip
+      - name: Publish brief and evidence snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-intelligence-brief-${{ github.run_id }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
