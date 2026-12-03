@@ -48,6 +48,7 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Never label correlation as causation or invent confidence/probabilities.
 
 ## Immediate implementation status
+- A local source-readiness diagnostic (`python -m world_intelligence.run --check`) reports enabled and disabled registry entries without network access. It explicitly does not claim endpoint health; the first live end-to-end source remains the M1 exit gate.
 - Feed item content is now versioned by normalized-content hash, preserving publisher corrections even when an item keeps the same external ID. A deterministic change detector compares successive versions and cites both evidence snapshots; it reports field-level differences without guessing why the source changed.
 - A first typed claim model distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
 - A first typed claim model now distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.

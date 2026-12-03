@@ -6,7 +6,7 @@ from pathlib import Path
 from world_intelligence.models import SourceSpec
 from world_intelligence.registry import load_sources
 from world_intelligence.rss import ingest_rss, parse_rss
-from world_intelligence.run import run_once
+from world_intelligence.run import inspect_sources, run_once
 from world_intelligence.store import EvidenceStore
 
 
@@ -117,6 +117,15 @@ class WorldIntelligenceTests(unittest.TestCase):
         results = run_once(path, Path(self.temp.name) / "run-store", fetcher)
         self.assertEqual([x["status"] for x in results], ["ok", "error"])
         self.assertEqual(len(calls), 2)
+
+    def test_source_readiness_reports_no_operational_source_without_network(self):
+        registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
+        report = inspect_sources(registry)
+        self.assertFalse(report["operational"])
+        self.assertEqual(report["ready_count"], 0)
+        self.assertEqual(report["disabled_count"], 1)
+        self.assertFalse(report["network_checked"])
+        self.assertEqual(report["sources"][0]["status"], "disabled")
 
     def test_bot_candidate_is_valid_but_disabled(self):
         registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"

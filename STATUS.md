@@ -21,6 +21,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - Change detection currently operates on normalized feed records already stored locally. It does not yet run as an automated scheduled job or create higher-level claims/alerts.
 
 ## Ingestion foundation
+- `python -m world_intelligence.run --check` now reports source-registry readiness without making network requests. It distinguishes enabled/disabled entries and exits with status 2 when no source is enabled. This is a configuration check, not proof that a provider endpoint is reachable or that its data is fresh.
 - `world_intelligence/` supports RSS 2.0, RSS 1.0 RDF, Atom, source registry validation, bounded fetching, immutable content-addressed raw snapshots, provenance metadata, normalized records, deduplication, and per-source failure isolation.
 - The legacy BOT FX RSS endpoint is retired/disabled after a live GitHub Actions check returned HTTP 404 on 2026-12-03.
 - BOT's current Exchange Rates portal documents the gateway `https://gateway.api.bot.or.th/Stat-ExchangeRate/v2`, Authorization API-key header, and a plan rate limit of 200 calls/hour. The official page lists daily/monthly/quarterly/annual operations. See [official product page](https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1) and [terms](https://portal.api.bot.or.th/terms).
