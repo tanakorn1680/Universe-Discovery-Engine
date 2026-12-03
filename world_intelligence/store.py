@@ -46,8 +46,17 @@ class EvidenceStore:
         }
         metadata_path = source_dir / (digest + ".json")
         metadata_bytes = (json.dumps(metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
-        self._write_once(metadata_path, metadata_bytes)
-        return metadata
+        if self._write_once(metadata_path, metadata_bytes):
+            return metadata
+        # Repeated retrieval of identical bytes is the same evidence snapshot;
+        # return its original retrieval metadata rather than a fresh timestamp.
+        try:
+            existing = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            raise RuntimeError("existing snapshot metadata is unreadable") from None
+        if existing.get("sha256") != digest or existing.get("raw_path") != metadata["raw_path"]:
+            raise RuntimeError("existing snapshot metadata does not match content")
+        return existing
 
     def save_record(self, record: dict) -> bool:
         identity = record["source_id"] + "\n" + record["external_id"]
