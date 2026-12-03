@@ -7,6 +7,7 @@
       "domain": "thai-economy-and-currency",
       "license": "Public RSS endpoint identified in the Thai Government Website Standard; review current BOT reuse terms before enabling production ingestion",
       "terms_url": "https://www.bot.or.th/",
+      "documentation_url": "https://standard.dga.or.th/wp-content/uploads/2023/07/Final_PRD_0.1_DGA-6-4-256X_Gov.-Website-1.pdf",
       "enabled": false,
       "update_interval_minutes": 1440
     }

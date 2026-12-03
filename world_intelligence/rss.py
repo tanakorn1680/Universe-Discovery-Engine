@@ -122,6 +122,7 @@ def ingest_rss(source: SourceSpec, store, fetcher=fetch_feed) -> dict:
             "source_url": source.url,
             "license": source.license,
             "terms_url": source.terms_url,
+            "documentation_url": source.documentation_url,
             "external_id": external_id,
             "item": item,
             "raw_snapshot_sha256": snapshot["sha256"],

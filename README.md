@@ -29,6 +29,10 @@ The scientific engine remains a specialist experiment backend. It is not the wor
 ## Delivery model
 The intended assistant checks supported sources on a schedule, processes changed information, and sends a concise daily brief, urgent alerts only when justified, and weekly trend reviews. Hourly checks are a monitoring cadence, not a promise of hourly messages. Source update frequency, terms, reliability, and cost determine polling.
 
+## First ingestion pilot
+
+A bounded RSS/RDF/Atom ingestion foundation now exists under `world_intelligence/`. The initial source registry includes the Bank of Thailand daily FX RSS endpoint as a **disabled candidate**. A Thai government website-standard document identifies the BOT RSS endpoint, but the live feed and current reuse terms have not yet been verified by this project. Keep it disabled until both are checked. Run a local cycle with `python -m world_intelligence.run --sources config/sources.json --store state-world-intelligence` after enabling only a reviewed source.
+
 ## Engineering standards
 - Preserve raw evidence immutably; version normalized records and transformations.
 - Record source identity, retrieval time, event/publication time, license/terms, checksum, and lineage.

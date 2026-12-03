@@ -89,11 +89,12 @@ A milestone is complete only when a real end-to-end use case runs on legally usa
 Operational counts such as sources scanned, records ingested, reports generated, and workflow runs are diagnostics, not success criteria.
 
 ## Immediate next implementation task
-Build M1's smallest vertical slice:
-1. Source registry contract.
-2. One reliable public source connector.
-3. Immutable snapshot and provenance record.
-4. Normalized record with deduplication.
-5. Integration tests for repeated ingestion and source failure.
+The first ingestion foundation is implemented: source registry, RSS/RDF/Atom parsing, content-addressed raw snapshots, provenance metadata, normalized records, deduplication, and per-source failure isolation. Eight automated tests pass on commit `6c0711f`.
 
-Do not build the full folder tree, dashboard, agent swarm, or hourly alerting before this slice works.
+Next:
+1. Verify the Bank of Thailand FX feed is reachable and its current reuse terms permit the intended use; keep it disabled until confirmed.
+2. Run one real ingestion cycle and inspect the stored raw snapshot and normalized records.
+3. Add a second independent official source only after the first source is stable.
+4. Build a traceable daily briefing from ingested records.
+
+Do not build the full folder tree, dashboard, agent swarm, or hourly alerting before the first real-source slice works.

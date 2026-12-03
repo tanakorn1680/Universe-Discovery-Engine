@@ -11,6 +11,7 @@ class SourceSpec:
     domain: str
     license: str
     terms_url: str = ""
+    documentation_url: str = ""
     enabled: bool = True
     update_interval_minutes: int = 60
 

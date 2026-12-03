@@ -19,8 +19,13 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - PRODUCT_SPEC defines daily briefs, urgent alerts, weekly reviews, monitoring, and success metrics.
 - ROADMAP defines staged delivery and acceptance gates.
 
+## Ingestion foundation implemented
+- `world_intelligence/` now contains source validation, RSS 2.0/RSS 1.0 RDF/Atom parsing, source registry loading, bounded fetches, content-addressed raw snapshots, snapshot metadata, normalized records, deduplication, and per-source failure isolation.
+- `config/sources.json` records the Bank of Thailand daily FX RSS endpoint as a disabled candidate. The endpoint is documented in a Thai Government Website Standard, but live reachability and current reuse terms have not been verified; it remains disabled.
+- Validation workflow run #5 (`47102898238`) completed successfully on commit `6c0711f`: compile passed and all 8 world-intelligence tests passed.
+
 ## Not yet implemented
-- No general-purpose public-data ingestion pipeline.
+- No production-ready public-data ingestion pipeline; the current foundation has not yet completed a real-source ingestion cycle.
 - No production knowledge graph or evidence database.
 - No real-world forecasting engine or calibrated forecast ledger.
 - No scheduled daily/hourly monitoring bot or notification integration.

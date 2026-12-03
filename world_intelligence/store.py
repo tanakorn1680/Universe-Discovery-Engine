@@ -39,6 +39,7 @@ class EvidenceStore:
             "publisher": source.publisher,
             "license": source.license,
             "terms_url": source.terms_url,
+            "documentation_url": source.documentation_url,
             "retrieved_at": datetime.now(timezone.utc).isoformat(),
             "sha256": digest,
             "raw_path": str(raw_path.relative_to(self.root)),
