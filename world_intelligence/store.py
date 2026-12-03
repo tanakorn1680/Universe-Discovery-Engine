@@ -30,7 +30,8 @@ class EvidenceStore:
 
     def save_snapshot(self, source, payload: bytes) -> dict:
         digest = hashlib.sha256(payload).hexdigest()
-        raw_path = self.raw_dir / (digest + ".bin")
+        source_dir = self.raw_dir / source.source_id
+        raw_path = source_dir / (digest + ".bin")
         self._write_once(raw_path, payload)
         metadata = {
             "source_id": source.source_id,
@@ -42,6 +43,9 @@ class EvidenceStore:
             "sha256": digest,
             "raw_path": str(raw_path.relative_to(self.root)),
         }
+        metadata_path = source_dir / (digest + ".json")
+        metadata_bytes = (json.dumps(metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+        self._write_once(metadata_path, metadata_bytes)
         return metadata
 
     def save_record(self, record: dict) -> bool:

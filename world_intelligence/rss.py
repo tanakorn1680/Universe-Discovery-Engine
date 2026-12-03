@@ -76,6 +76,8 @@ def ingest_rss(source: SourceSpec, store, fetcher=fetch_feed) -> dict:
             "external_id": external_id,
             "item": item,
             "raw_snapshot_sha256": snapshot["sha256"],
+            "snapshot_retrieved_at": snapshot["retrieved_at"],
+            "raw_snapshot_path": snapshot["raw_path"],
         }
         if store.save_record(normalized):
             added += 1

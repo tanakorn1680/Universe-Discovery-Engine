@@ -49,9 +49,11 @@ class WorldIntelligenceTests(unittest.TestCase):
         self.assertEqual(first["items_added"], 1)
         self.assertEqual(second["items_added"], 0)
         self.assertEqual(first["snapshot_sha256"], second["snapshot_sha256"])
-        raw_files = list((Path(self.temp.name) / "raw").glob("*.bin"))
+        raw_files = list((Path(self.temp.name) / "raw").rglob("*.bin"))
+        metadata_files = list((Path(self.temp.name) / "raw").rglob("*.json"))
         record_files = list((Path(self.temp.name) / "records").glob("*.json"))
         self.assertEqual(len(raw_files), 1)
+        self.assertEqual(len(metadata_files), 1)
         self.assertEqual(len(record_files), 1)
 
     def test_disabled_source_is_not_fetched(self):

@@ -1,4 +1,5 @@
 from dataclasses import asdict, dataclass
+import re
 from urllib.parse import urlparse
 
 
@@ -14,8 +15,10 @@ class SourceSpec:
     update_interval_minutes: int = 60
 
     def validate(self) -> None:
-        if not self.source_id or not self.publisher or not self.domain:
-            raise ValueError("source_id, publisher, and domain are required")
+        if not self.source_id or not re.fullmatch(r"[A-Za-z0-9._-]+", self.source_id):
+            raise ValueError("source_id must use only letters, numbers, dot, underscore, or hyphen")
+        if not self.publisher or not self.domain:
+            raise ValueError("publisher and domain are required")
         parsed = urlparse(self.url)
         if parsed.scheme != "https" or not parsed.netloc:
             raise ValueError("source URL must be an absolute HTTPS URL")
