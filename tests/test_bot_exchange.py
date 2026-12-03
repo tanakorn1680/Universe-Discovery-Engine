@@ -53,6 +53,12 @@ class BotExchangeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "result.data.data_detail"):
             normalize_daily_exchange_response({"unexpected": []})
 
+    def test_unverified_official_contract_blocks_default_live_transport(self):
+        with self.assertRaisesRegex(RuntimeError, "OpenAPI contract is unverified"):
+            fetch_daily_exchange_rates(
+                "2026-12-01", "2026-12-01", api_key="dummy",
+            )
+
     def test_request_is_bounded_and_passes_parameters(self):
         captured = {}
         def fake_fetcher(url, **kwargs):
