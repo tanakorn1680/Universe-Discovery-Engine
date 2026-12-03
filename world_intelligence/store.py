@@ -14,10 +14,12 @@ class EvidenceStore:
         self.records_dir = self.root / "records"
         self.claims_dir = self.root / "claims"
         self.mentions_dir = self.root / "entity_mentions"
+        self.candidates_dir = self.root / "signal_candidates"
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.records_dir.mkdir(parents=True, exist_ok=True)
         self.claims_dir.mkdir(parents=True, exist_ok=True)
         self.mentions_dir.mkdir(parents=True, exist_ok=True)
+        self.candidates_dir.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
     def _write_once(path: Path, content: bytes) -> bool:
@@ -82,6 +84,29 @@ class EvidenceStore:
             if existing != envelope:
                 raise RuntimeError("existing claim does not match its content identifier")
         return {"claim_id": claim_id, "created": created, "path": str(path.relative_to(self.root))}
+
+    def save_signal_candidate(self, candidate) -> dict:
+        """Persist a human-reviewed opportunity/risk candidate idempotently."""
+        from .triage import SignalCandidate, triage_candidate
+
+        if not isinstance(candidate, SignalCandidate):
+            raise TypeError("candidate must be a SignalCandidate instance")
+        payload = candidate.to_dict()
+        triage = triage_candidate(candidate)
+        canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        candidate_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        envelope = {"candidate_id": candidate_id, **payload, "triage": triage}
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+        path = self.candidates_dir / (candidate_id + ".json")
+        created = self._write_once(path, encoded)
+        if not created:
+            try:
+                existing = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                raise RuntimeError("existing signal candidate is unreadable") from None
+            if existing != envelope:
+                raise RuntimeError("existing signal candidate does not match its content identifier")
+        return {"candidate_id": candidate_id, "created": created, "priority": triage["priority"], "path": str(path.relative_to(self.root))}
 
     def save_entity_mention(self, mention: dict) -> dict:
         """Persist one evidence-linked textual entity mention idempotently."""
