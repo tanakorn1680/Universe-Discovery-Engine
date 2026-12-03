@@ -14,14 +14,13 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - The legacy BOT FX RSS endpoint is retired/disabled after a live GitHub Actions check returned HTTP 404 on 2026-12-03.
 - BOT's current Exchange Rates portal documents the gateway `https://gateway.api.bot.or.th/Stat-ExchangeRate/v2`, Authorization API-key header, and a plan rate limit of 200 calls/hour. The official page lists daily/monthly/quarterly/annual operations. See [official product page](https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1) and [terms](https://portal.api.bot.or.th/terms).
 - `world_intelligence/http_json.py` provides read-only JSON transport restricted to the official BOT gateway host, HTTPS only, `BOT_API_KEY` environment-secret loading, response-size and timeout bounds, JSON validation, sanitized errors, and redirect denial.
-- `world_intelligence/bot_exchange.py` adds a provisional daily exchange-rate request and normalizer. It validates dates/currency, limits each request to 31 calendar days, and preserves decimal values as strings. Its endpoint path/response envelope are based on a third-party implementation example because the portal's downloadable OpenAPI specification could not be extracted in this environment. Do not enable live use until compared with the official downloadable spec.
-- Mocked tests cover HTTP transport and BOT response normalization. CI was updated to discover every `tests/test_*.py` file, preventing newly added test modules from being skipped.
+- `world_intelligence/bot_exchange.py` adds a provisional daily exchange-rate request, normalizer, and `ingest_daily_exchange_rates()` integration with `EvidenceStore`. Each run stores a deterministic raw JSON snapshot, SHA-256 and source metadata, then writes normalized records linked to that snapshot. Corrected provider responses create a new immutable record version; identical snapshots are idempotent. Endpoint path/response envelope remain based on a third-party example because the official downloadable OpenAPI spec has not yet been verified. Do not enable live use until checked against that spec.
+- Mocked tests cover HTTP transport, BOT response normalization, raw snapshot/provenance storage, idempotent ingestion, and corrected-response versioning. CI discovers every `tests/test_*.py` file.
 - No BOT API key is configured and no live API request has been made. Never commit credentials.
 - CI run #16 (`47104180620`) completed successfully on adapter commit `bbc4343`: compile passed and all 17 tests passed (4 adapter + 4 transport + 9 ingestion).
 
 ## Latest verified CI
-- Commit `1c54668`: workflow run #15 (`47103933982`) succeeded; compile passed and all 13 tests passed (9 ingestion + 4 transport).
-- BOT adapter tests were added after that run and are awaiting CI.
+- Commit `3e9d637`: workflow run #17 (`47104263302`) succeeded; compile passed and all 17 tests passed before the evidence-store integration changes.
 
 ## Not yet implemented
 - No real BOT API ingestion run; no production-ready public-data ingestion cycle yet.
@@ -30,7 +29,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 
 ## Next engineering step
 1. Compare the provisional BOT adapter against the portal's downloadable OpenAPI specification; correct endpoint, parameters, and response mapping.
-2. Run full CI including all adapter tests.
-3. Only after the user provides a BOT API key through a secure GitHub Actions secret, perform one bounded read-only live request.
-4. Preserve raw response provenance and verify normalized records before adding another source.
+2. Run full CI including the new storage integration tests.
+3. Only after the official contract is verified and the user provides a BOT API key through a secure GitHub Actions secret, perform one bounded read-only live request.
+4. Verify the real response and normalized records before adding another source.
 5. Build a traceable daily briefing only after a real source ingestion works.
