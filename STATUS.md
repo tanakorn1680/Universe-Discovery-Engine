@@ -20,7 +20,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - CI run #16 (`47104180620`) completed successfully on adapter commit `bbc4343`: compile passed and all 17 tests passed (4 adapter + 4 transport + 9 ingestion).
 
 ## Latest verified CI
-- Commit `d818fd9`: workflow run #20 (`47106943890`) succeeded; compile passed and all 19 tests passed, including raw snapshot/provenance storage, idempotent ingestion, and corrected-response versioning.
+- Commit `a606895`: workflow run #26 (`47107319794`) succeeded; compile passed and all 21 tests passed, including raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, and blank no-data rows.
 
 ## Not yet implemented
 - No real BOT API ingestion run; no production-ready public-data ingestion cycle yet.
