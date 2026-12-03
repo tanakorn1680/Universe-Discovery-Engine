@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 SOURCE_ID = "usgs-earthquakes-past-day"
-MAGNITUDE_RE = re.compile(r"^M\\s*(-?\\d+(?:\\.\\d+)?)\\s*[-–—:]\\s*(.+)$")
+MAGNITUDE_RE = re.compile(r"^M\s*(-?\d+(?:\.\d+)?)\s*[-–—:]\s*(.+)$")
 
 
 def summarize_earthquakes(store_path, limit=10):
