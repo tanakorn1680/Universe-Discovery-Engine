@@ -34,8 +34,14 @@ def normalize_daily_exchange_response(payload: dict, source_id: str = "bot-excha
             raise ValueError("BOT data_detail rows must be objects")
         period = row.get("period")
         currency = row.get("currency_id")
-        if not isinstance(period, str) or not isinstance(currency, str):
-            raise ValueError("BOT row is missing period or currency_id")
+        if not isinstance(currency, str) or not currency:
+            raise ValueError("BOT row is missing currency_id")
+        # BOT may return placeholder rows with empty periods/rates when the
+        # requested range has no published observations (e.g. holidays).
+        if period in (None, ""):
+            continue
+        if not isinstance(period, str):
+            raise ValueError("BOT period must be an ISO date")
         try:
             date.fromisoformat(period)
         except ValueError:
@@ -50,13 +56,15 @@ def normalize_daily_exchange_response(payload: dict, source_id: str = "bot-excha
                 rates[field] = format(Decimal(str(value)), "f")
             except InvalidOperation:
                 raise ValueError(f"BOT {field} must be a decimal value") from None
+        quote_units = {"JPY": 100, "IDR": 1000}.get(currency.upper(), 1)
         records.append({
             "source_id": source_id,
-            "external_id": f"{period}:{currency}",
+            "external_id": f"{period}:{currency.upper()}",
             "record_type": "daily_exchange_rate",
             "event_time": period,
-            "currency": currency,
-            "unit": "THB per 1 unit of foreign currency",
+            "currency": currency.upper(),
+            "quote_units": quote_units,
+            "unit": f"THB per {quote_units} {currency.upper()}",
             "rates": rates,
         })
     return records
