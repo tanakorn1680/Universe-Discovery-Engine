@@ -142,6 +142,6 @@ class EntityCatalog:
                             "evidence_sha256": snapshot,
                         })
         return sorted(mentions, key=lambda row: (
-            row["source_id"], row["external_id"], row["field"],
+            row["source_id"], row["external_id"],
             row["start"], row["entity_id"], row["matched_alias"].casefold()
         ))
