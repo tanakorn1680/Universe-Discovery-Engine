@@ -17,10 +17,10 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - `world_intelligence/bot_exchange.py` adds a provisional daily exchange-rate request, normalizer, and `ingest_daily_exchange_rates()` integration with `EvidenceStore`. Each run stores a deterministic raw JSON snapshot, SHA-256 and source metadata, then writes normalized records linked to that snapshot. Corrected provider responses create a new immutable record version; identical snapshots are idempotent. The normalizer records quote units (JPY per 100, IDR per 1,000, others per 1) and skips completely blank placeholder rows returned for no-data periods. Endpoint path/response envelope remain based on observed third-party examples; the official downloadable OpenAPI spec has not yet been verified. Do not enable live use until checked against that spec.
 - Mocked tests cover HTTP transport, BOT response normalization, raw snapshot/provenance storage, idempotent ingestion, and corrected-response versioning. CI discovers every `tests/test_*.py` file.
 - No BOT API key is configured and no live API request has been made. Never commit credentials.
-- CI run #16 (`47104180620`) completed successfully on adapter commit `bbc4343`: compile passed and all 17 tests passed (4 adapter + 4 transport + 9 ingestion).
+- Earlier CI run #16 (`47104180620`) validated the first adapter version with 17 tests; superseded by the latest full validation below.
 
 ## Latest verified CI
-- Commit `a606895`: workflow run #26 (`47107319794`) succeeded; compile passed and all 21 tests passed, including raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, and blank no-data rows.
+- Commit `cd8fd36`: workflow run #30 (`47124386946`) succeeded; compile passed and all 21 tests passed. Coverage includes raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, blank no-data rows, and stable original retrieval timestamps for identical snapshots.
 
 ## Not yet implemented
 - No real BOT API ingestion run; no production-ready public-data ingestion cycle yet.
@@ -29,7 +29,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 
 ## Next engineering step
 1. Compare the provisional BOT adapter against the portal's downloadable OpenAPI specification; correct endpoint, parameters, and response mapping.
-2. Run full CI including the new storage integration tests.
-3. Only after the official contract is verified and the user provides a BOT API key through a secure GitHub Actions secret, perform one bounded read-only live request.
-4. Verify the real response and normalized records before adding another source.
+2. Obtain the downloadable official OpenAPI specification from the BOT portal (the public product page exposes a DOWNLOAD SPEC button but not its file URL in the accessible page text), then verify the provisional endpoint, parameters, response schema, and currency-unit conventions.
+3. After the official contract is verified, update the adapter and add fixtures from the official schema; then run full CI.
+4. Only after the official contract is verified and the user provides a BOT API key through a secure GitHub Actions secret, perform one bounded read-only live request and verify the raw response and normalized records.
 5. Build a traceable daily briefing only after a real source ingestion works.
