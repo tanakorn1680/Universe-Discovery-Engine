@@ -27,6 +27,27 @@ class BotExchangeTests(unittest.TestCase):
         self.assertEqual(Decimal(rows[0]["rates"]["mid_rate"]), Decimal("33.9925000"))
         self.assertEqual(rows[0]["unit"], "THB per 1 unit of foreign currency")
 
+    def test_normalizes_currency_quote_units(self):
+        payload = {"result": {"data": {"data_detail": [
+            {"period": "2026-12-01", "currency_id": "JPY", "mid_rate": "21.3603000"},
+            {"period": "2026-12-01", "currency_id": "IDR", "mid_rate": "0.0021000"},
+            {"period": "2026-12-01", "currency_id": "USD", "mid_rate": "33.9925000"},
+        ]}}}
+        rows = normalize_daily_exchange_response(payload)
+        self.assertEqual([row["quote_units"] for row in rows], [100, 1000, 1])
+        self.assertEqual(rows[0]["unit"], "THB per 100 JPY")
+        self.assertEqual(rows[1]["unit"], "THB per 1000 IDR")
+        self.assertEqual(rows[2]["unit"], "THB per 1 USD")
+
+    def test_skips_empty_period_rows_from_no_data_windows(self):
+        payload = {"result": {"data": {"data_detail": [
+            {"period": "", "currency_id": "USD", "buying_sight": "", "mid_rate": ""},
+            {"period": "2026-12-01", "currency_id": "USD", "mid_rate": "33.9925000"},
+        ]}}}
+        rows = normalize_daily_exchange_response(payload)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["event_time"], "2026-12-01")
+
     def test_rejects_unexpected_response_shape(self):
         with self.assertRaisesRegex(ValueError, "result.data.data_detail"):
             normalize_daily_exchange_response({"unexpected": []})
