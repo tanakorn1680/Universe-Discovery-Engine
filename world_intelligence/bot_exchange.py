@@ -14,6 +14,15 @@ from .models import SourceSpec
 
 BASE_URL = "https://gateway.api.bot.or.th/Stat-ExchangeRate/v2"
 DAILY_PATH = "/DAILY_AVG_EXG_RATE/"
+# The portal confirms the product and listen path, but the downloadable OpenAPI
+# contract (query parameters and response schema) has not been verified yet.
+# Keep real network calls blocked until that contract is reviewed.
+OFFICIAL_SPEC_VERIFIED = False
+
+
+def _require_verified_contract(fetcher):
+    if fetcher is fetch_json and not OFFICIAL_SPEC_VERIFIED:
+        raise RuntimeError("BOT OpenAPI contract is unverified; live requests are disabled")
 
 
 def normalize_daily_exchange_response(payload: dict, source_id: str = "bot-exchange-rates") -> list[dict]:
@@ -88,6 +97,7 @@ def _request_params(start_period: str, end_period: str, currency: str | None) ->
 def fetch_daily_exchange_rates(start_period: str, end_period: str, currency: str | None = None,
                                api_key: str | None = None, environ=None, fetcher=fetch_json) -> list[dict]:
     """Fetch and normalize one bounded daily range; adapter schema is provisional."""
+    _require_verified_contract(fetcher)
     params = _request_params(start_period, end_period, currency)
     payload = fetcher(BASE_URL + DAILY_PATH, params=params, api_key=api_key, environ=environ)
     return normalize_daily_exchange_response(payload)
@@ -100,6 +110,7 @@ def ingest_daily_exchange_rates(start_period: str, end_period: str, store, curre
     This adapter remains disabled for production until its request/response contract
     is checked against the official BOT OpenAPI specification.
     """
+    _require_verified_contract(fetcher)
     params = _request_params(start_period, end_period, currency)
     source = SourceSpec(
         source_id="bot-exchange-rates",
