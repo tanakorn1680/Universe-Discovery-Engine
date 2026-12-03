@@ -1,0 +1,48 @@
+name: world-intelligence-live-smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  usgs-live-ingestion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ingest the official USGS past-day Atom feed
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          result = subprocess.run(
+              [
+                  sys.executable, "-m", "world_intelligence.run",
+                  "--sources", "config/sources.json",
+                  "--store", "/tmp/universe-usgs-live-smoke",
+              ],
+              check=False,
+              capture_output=True,
+              text=True,
+          )
+          print(result.stdout)
+          if result.stderr:
+              print(result.stderr, file=sys.stderr)
+          if result.returncode:
+              raise SystemExit(result.returncode)
+
+          rows = json.loads(result.stdout)
+          usgs = next((row for row in rows if row.get("source_id") == "usgs-earthquakes-past-day"), None)
+          if not usgs or usgs.get("status") != "ok":
+              raise SystemExit("USGS live ingestion did not complete successfully")
+          if usgs.get("items_seen", 0) < 1 or not usgs.get("snapshot_sha256"):
+              raise SystemExit("USGS feed returned no items or snapshot evidence")
+          print(f"Verified {usgs['items_seen']} feed items; {usgs['items_added']} newly stored.")
+          PY
