@@ -65,6 +65,16 @@ class StoreHealthTests(unittest.TestCase):
         self.assertEqual(report["sources"][0]["status"], "disabled")
         self.assertTrue(report["operational"])
 
+    def test_rejects_snapshot_metadata_path_escape(self):
+        store = EvidenceStore(self.store_path)
+        metadata = store.save_snapshot(self.source, b"<feed/>")
+        metadata_path = self.store_path / "raw" / "demo" / (metadata["sha256"] + ".json")
+        saved = json.loads(metadata_path.read_text())
+        saved["raw_path"] = "../../outside.bin"
+        metadata_path.write_text(json.dumps(saved))
+        report = inspect_store(self.registry_path, self.store_path)
+        self.assertEqual(report["sources"][0]["status"], "integrity_error")
+
     def test_rejects_naive_check_time(self):
         with self.assertRaises(ValueError):
             inspect_store(self.registry_path, self.store_path, now=datetime(2026, 1, 1))
