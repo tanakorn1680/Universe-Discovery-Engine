@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from world_intelligence.entities import EntityCatalog, EntitySpec
+from world_intelligence.entities import EntityCatalog, EntitySpec, link_store_records
+from world_intelligence.store import EvidenceStore
 
 
 class EntityLinkingTests(unittest.TestCase):
@@ -56,6 +57,28 @@ class EntityLinkingTests(unittest.TestCase):
         record["raw_snapshot_sha256"] = "not-a-hash"
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             self.catalog.link_records([record])
+
+    def test_links_stored_records_and_persists_mentions_idempotently(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = EvidenceStore(folder)
+            store.save_record({
+                "source_id": "source-a", "external_id": "item-1",
+                "raw_snapshot_sha256": self.snapshot,
+                "item": {"title": "BOT updates USD reference data", "description": ""},
+            })
+            first = link_store_records(store, self.catalog)
+            second = link_store_records(store, self.catalog)
+        self.assertEqual(first, {"records_scanned": 1, "mentions_found": 2, "mentions_added": 2})
+        self.assertEqual(second, {"records_scanned": 1, "mentions_found": 2, "mentions_added": 0})
+
+    def test_mention_store_rejects_bad_evidence_hash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = EvidenceStore(folder)
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                store.save_entity_mention({
+                    "entity_id": "bot", "source_id": "source-a",
+                    "external_id": "item-1", "evidence_sha256": "bad",
+                })
 
     def test_loads_catalog_from_json(self):
         with tempfile.TemporaryDirectory() as folder:
