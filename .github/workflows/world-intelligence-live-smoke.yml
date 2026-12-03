@@ -22,27 +22,35 @@ jobs:
           import subprocess
           import sys
 
-          result = subprocess.run(
-              [
-                  sys.executable, "-m", "world_intelligence.run",
-                  "--sources", "config/sources.json",
-                  "--store", "/tmp/universe-usgs-live-smoke",
-              ],
-              check=False,
-              capture_output=True,
-              text=True,
-          )
-          print(result.stdout)
-          if result.stderr:
-              print(result.stderr, file=sys.stderr)
-          if result.returncode:
-              raise SystemExit(result.returncode)
+          command = [
+              sys.executable, "-m", "world_intelligence.run",
+              "--sources", "config/sources.json",
+              "--store", "/tmp/universe-usgs-live-smoke",
+          ]
 
-          rows = json.loads(result.stdout)
-          usgs = next((row for row in rows if row.get("source_id") == "usgs-earthquakes-past-day"), None)
-          if not usgs or usgs.get("status") != "ok":
-              raise SystemExit("USGS live ingestion did not complete successfully")
-          if usgs.get("items_seen", 0) < 1 or not usgs.get("snapshot_sha256"):
-              raise SystemExit("USGS feed returned no items or snapshot evidence")
-          print(f"Verified {usgs['items_seen']} feed items; {usgs['items_added']} newly stored.")
+          def ingest():
+              result = subprocess.run(command, check=False, capture_output=True, text=True)
+              print(result.stdout)
+              if result.stderr:
+                  print(result.stderr, file=sys.stderr)
+              if result.returncode:
+                  raise SystemExit(result.returncode)
+              rows = json.loads(result.stdout)
+              row = next((item for item in rows if item.get("source_id") == "usgs-earthquakes-past-day"), None)
+              if not row or row.get("status") != "ok":
+                  raise SystemExit("USGS live ingestion did not complete successfully")
+              if row.get("items_seen", 0) < 1 or not row.get("snapshot_sha256"):
+                  raise SystemExit("USGS feed returned no items or snapshot evidence")
+              return row
+
+          first = ingest()
+          second = ingest()
+          if second["items_added"] != 0:
+              raise SystemExit("Repeated ingestion created duplicate normalized records")
+          if first["snapshot_sha256"] != second["snapshot_sha256"]:
+              raise SystemExit("Identical feed response did not reuse the same raw snapshot")
+          print(
+              f"Verified {first['items_seen']} live feed items; "
+              f"{first['items_added']} initially stored and {second['items_added']} added on repeat."
+          )
           PY
