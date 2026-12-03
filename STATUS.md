@@ -20,7 +20,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - Earlier CI run #16 (`47104180620`) validated the first adapter version with 17 tests; superseded by the latest full validation below.
 
 ## Latest verified CI
-- Commit `cd8fd36`: workflow run #30 (`47124386946`) succeeded; compile passed and all 21 tests passed. Coverage includes raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, blank no-data rows, and stable original retrieval timestamps for identical snapshots.
+- Commit `cd8fd36`: workflow run #30 (`47124386946`) succeeded; compile passed and all 21 tests passed. Coverage includes raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, blank no-data rows, and stable original retrieval timestamps for identical snapshots. The subsequent documentation-only status update is commit `6f905e4`.
 
 ## Not yet implemented
 - No real BOT API ingestion run; no production-ready public-data ingestion cycle yet.
