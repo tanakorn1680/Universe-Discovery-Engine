@@ -1,7 +1,13 @@
+import json
+import tempfile
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
-from world_intelligence.bot_exchange import fetch_daily_exchange_rates, normalize_daily_exchange_response
+from world_intelligence.bot_exchange import (
+    fetch_daily_exchange_rates, ingest_daily_exchange_rates, normalize_daily_exchange_response,
+)
+from world_intelligence.store import EvidenceStore
 
 
 SAMPLE = {
@@ -43,6 +49,41 @@ class BotExchangeTests(unittest.TestCase):
             fetch_daily_exchange_rates("2026-01-01", "2026-02-01", fetcher=lambda *a, **k: self.fail())
         with self.assertRaises(ValueError):
             fetch_daily_exchange_rates("2026-12-01", "2026-12-01", "US", fetcher=lambda *a, **k: self.fail())
+
+    def test_ingestion_stores_raw_snapshot_and_provenance_idempotently(self):
+        with tempfile.TemporaryDirectory() as root:
+            store = EvidenceStore(root)
+            calls = []
+            def fake_fetcher(url, **kwargs):
+                calls.append((url, kwargs))
+                return SAMPLE
+            first = ingest_daily_exchange_rates("2026-12-01", "2026-12-01", store, "USD", fetcher=fake_fetcher)
+            second = ingest_daily_exchange_rates("2026-12-01", "2026-12-01", store, "USD", fetcher=fake_fetcher)
+            self.assertEqual(first["records_received"], 1)
+            self.assertEqual(first["records_added"], 1)
+            self.assertEqual(second["records_added"], 0)
+            self.assertEqual(first["snapshot_sha256"], second["snapshot_sha256"])
+            self.assertEqual(len(calls), 2)
+            raw = Path(root, first["raw_path"]).read_bytes()
+            self.assertEqual(json.loads(raw), SAMPLE)
+            record_files = list(Path(root, "records").glob("*.json"))
+            self.assertEqual(len(record_files), 1)
+            saved = json.loads(record_files[0].read_text(encoding="utf-8"))
+            self.assertEqual(saved["snapshot_sha256"], first["snapshot_sha256"])
+            self.assertEqual(saved["publisher"], "Bank of Thailand")
+            self.assertEqual(saved["terms_url"], "https://portal.api.bot.or.th/terms")
+
+    def test_corrected_snapshot_creates_new_record_version(self):
+        with tempfile.TemporaryDirectory() as root:
+            store = EvidenceStore(root)
+            changed = json.loads(json.dumps(SAMPLE))
+            changed["result"]["data"]["data_detail"][0]["mid_rate"] = "34.0000000"
+            responses = iter([SAMPLE, changed])
+            first = ingest_daily_exchange_rates("2026-12-01", "2026-12-01", store, fetcher=lambda *a, **k: next(responses))
+            second = ingest_daily_exchange_rates("2026-12-01", "2026-12-01", store, fetcher=lambda *a, **k: next(responses))
+            self.assertNotEqual(first["snapshot_sha256"], second["snapshot_sha256"])
+            self.assertEqual(second["records_added"], 1)
+            self.assertEqual(len(list(Path(root, "records").glob("*.json"))), 2)
 
 
 if __name__ == "__main__":
