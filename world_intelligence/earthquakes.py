@@ -2,6 +2,7 @@
 
 Magnitude bands are descriptive filters, not estimates of damage or personal risk.
 """
+import argparse
 import json
 import re
 from pathlib import Path
@@ -56,3 +57,15 @@ def summarize_earthquakes(store_path, limit=10):
             "damage, shaking at a location, tsunami risk, or personal safety."
         ),
     }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Summarize stored USGS earthquake feed records")
+    parser.add_argument("--store", default="state-world-intelligence")
+    parser.add_argument("--limit", type=int, default=10)
+    args = parser.parse_args()
+    print(json.dumps(summarize_earthquakes(args.store, args.limit), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
