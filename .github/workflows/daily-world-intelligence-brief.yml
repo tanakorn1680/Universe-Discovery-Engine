@@ -50,9 +50,9 @@ jobs:
           cat output/daily-brief.md >> "$GITHUB_STEP_SUMMARY"
       - name: Create integrity-checked evidence backup
         run: |
-          python -m world_intelligence.backup create \
-            --store state-world-intelligence \
-            --output output/evidence-store.zip
+          python -m world_intelligence.backup export \\
+            --store state-world-intelligence \\
+            --archive output/evidence-store.zip
       - name: Publish brief and evidence snapshot
         uses: actions/upload-artifact@v4
         with:
