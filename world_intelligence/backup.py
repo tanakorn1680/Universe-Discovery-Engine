@@ -111,9 +111,12 @@ def restore_backup(archive_path, store_path):
             staged.append((root.joinpath(*parts), data))
 
     # Validate every conflict before writing any file.
+    already_present = 0
     for destination, data in staged:
-        if destination.exists() and destination.read_bytes() != data:
-            raise RuntimeError("restore conflict: existing store file differs")
+        if destination.exists():
+            if destination.read_bytes() != data:
+                raise RuntimeError("restore conflict: existing store file differs")
+            already_present += 1
     for destination, data in staged:
         if destination.exists():
             continue
@@ -128,7 +131,7 @@ def restore_backup(archive_path, store_path):
         finally:
             if os.path.exists(temporary):
                 os.unlink(temporary)
-    return {"restored_files": len(staged), "already_present": sum(path.exists() for path, _ in staged) - sum(not path.exists() for path, _ in staged)}
+    return {"restored_files": len(staged), "already_present": already_present}
 
 
 def main():
