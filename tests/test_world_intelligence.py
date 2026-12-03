@@ -18,6 +18,10 @@ FEED = b"""<?xml version='1.0' encoding='UTF-8'?>
 RDF_FEED = b"""<?xml version='1.0' encoding='UTF-8'?>
 <rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'
  xmlns='http://purl.org/rss/1.0/' xmlns:dc='http://purl.org/dc/elements/1.1/'>
+ <channel><title>Daily rates</title><items><rdf:Seq>
+ <rdf:li rdf:resource='https://example.org/rates/usd'/>
+ <rdf:li rdf:resource='https://example.org/rates/eur'/>
+ </rdf:Seq></items></channel>
  <item rdf:about='https://example.org/rates/usd'><title>USD rate</title>
  <link>https://example.org/rates/usd</link><description>Daily rate</description>
  <dc:date>2026-12-02T08:00:00Z</dc:date></item>
@@ -110,6 +114,14 @@ class WorldIntelligenceTests(unittest.TestCase):
         results = run_once(path, Path(self.temp.name) / "run-store", fetcher)
         self.assertEqual([x["status"] for x in results], ["ok", "error"])
         self.assertEqual(len(calls), 2)
+
+    def test_bot_candidate_is_valid_but_disabled(self):
+        registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
+        candidates = load_sources(registry)
+        bot = [source for source in candidates if source.source_id == "bot-daily-fx-rates"]
+        self.assertEqual(len(bot), 1)
+        self.assertFalse(bot[0].enabled)
+        self.assertEqual(bot[0].url, "https://www.bot.or.th/App/RSS/fxrate-all.xml")
 
 
 if __name__ == "__main__":
