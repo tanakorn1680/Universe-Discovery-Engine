@@ -18,7 +18,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - `EvidenceStore.save_claim()` stores claims append-only and content-addressed; identical claim+evidence payloads are idempotent. Claim storage is a schema foundation, not yet an automated claim-extraction or reasoning pipeline.
 - `world_intelligence/entities.py` adds a curated entity catalog and conservative exact-alias matching over normalized titles/descriptions. Each mention records entity ID/type, matched alias, field and text offsets, source/item identity, record ID when available, and raw snapshot SHA-256. Duplicate IDs and aliases ambiguous across entities are rejected; matching is case-insensitive and respects word boundaries. A mention means only that text names an entity—not that the entity caused or is materially connected to the reported event. The catalog starts empty in `config/entities.json`; no real-world entity set is enabled by default.
 - `python -m world_intelligence.linking --store state-world-intelligence --entities config/entities.json` runs an explicit offline linking pass over stored records. It persists deterministic mentions under `entity_mentions/`, keyed by content hash and annotated with transformation name/version. Repeated runs are idempotent; new record versions produce new evidence-linked mentions. This is deliberately separate from ingestion-time enrichment.
-- Change detection currently operates on normalized feed records already stored locally. It does not yet run as an automated scheduled job or create higher-level claims/alerts.
+- `world_intelligence/earthquakes.py` summarizes stored USGS records into magnitude bands and a latest-event list, preserving each event's source URL, record ID, and raw snapshot hash. It deliberately does not infer damage, local shaking, tsunami risk, or personal safety from magnitude alone. Run it with `python -m world_intelligence.earthquakes --store state-world-intelligence`.
 
 ## Ingestion foundation
 - `python -m world_intelligence.run --check` now reports source-registry readiness without making network requests. It distinguishes enabled/disabled entries and exits with status 2 when no source is enabled. This is a configuration check, not proof that a provider endpoint is reachable or that its data is fresh.
@@ -39,7 +39,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 
 ## Not yet implemented
 - The first USGS live ingestion and repeat-run idempotency check are confirmed in GitHub Actions run #2 (`47130779355`). No real BOT API ingestion run has been made.
-- No production knowledge graph/evidence database, automated claim extraction, cross-source contradiction analysis, real-world forecast ledger/backtesting, scheduled briefing/notification bot, or personalized decision engine.
+- No production knowledge graph/evidence database, automated claim extraction, cross-source contradiction analysis, real-world forecast ledger/backtesting, scheduled briefing/notification bot, or personalized decision engine. The earthquake summary is a deterministic first-domain report, not a general intelligence conclusion.
 - These are planned capabilities, not completed features.
 
 ## Next engineering step
