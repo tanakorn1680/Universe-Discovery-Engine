@@ -28,7 +28,7 @@ class EntityLinkingTests(unittest.TestCase):
             self.record("BOT updates USD reference data", "ธนาคารแห่งประเทศไทยเผยแพร่ข้อมูล")
         ])
         self.assertEqual({row["entity_id"] for row in mentions}, {"bot", "usd"})
-        bot = next(row for row in mentions if row["entity_id"] == "bot")
+        bot = next(row for row in mentions if row["entity_id"] == "bot" and row["field"] == "title")
         self.assertEqual(bot["matched_alias"], "BOT")
         self.assertEqual(bot["evidence_sha256"], self.snapshot)
         self.assertEqual(bot["record_id"], "record-1")

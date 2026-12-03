@@ -76,7 +76,7 @@ class EntityCatalog:
             for alias in entity.all_names():
                 # Longest-first ordering makes overlapping aliases deterministic.
                 self._patterns.append((entity, alias, re.compile(
-                    r"(?<!\\w)" + re.escape(alias) + r"(?!\\w)", re.IGNORECASE
+                    r"(?<!\w)" + re.escape(alias) + r"(?!\w)", re.IGNORECASE
                 )))
         self._patterns.sort(key=lambda item: (-len(item[1]), item[0].entity_id, item[1].casefold()))
 
