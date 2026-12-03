@@ -1,0 +1,56 @@
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+class EvidenceStore:
+    """Append-only, content-addressed evidence storage for the first pilot."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.raw_dir = self.root / "raw"
+        self.records_dir = self.root / "records"
+        self.raw_dir.mkdir(parents=True, exist_ok=True)
+        self.records_dir.mkdir(parents=True, exist_ok=True)
+
+    @staticmethod
+    def _write_once(path: Path, content: bytes) -> bool:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            return False
+        with os.fdopen(descriptor, "wb") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        return True
+
+    def save_snapshot(self, source, payload: bytes) -> dict:
+        digest = hashlib.sha256(payload).hexdigest()
+        raw_path = self.raw_dir / (digest + ".bin")
+        self._write_once(raw_path, payload)
+        metadata = {
+            "source_id": source.source_id,
+            "source_url": source.url,
+            "publisher": source.publisher,
+            "license": source.license,
+            "terms_url": source.terms_url,
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "sha256": digest,
+            "raw_path": str(raw_path.relative_to(self.root)),
+        }
+        return metadata
+
+    def save_record(self, record: dict) -> bool:
+        identity = record["source_id"] + "\n" + record["external_id"]
+        record_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+        envelope = {
+            "record_id": record_id,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            **record,
+        }
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+        return self._write_once(self.records_dir / (record_id + ".json"), encoded)

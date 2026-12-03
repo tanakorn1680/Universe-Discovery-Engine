@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "source_id": "replace-with-reviewed-official-source",
+      "url": "https://example.org/feed.xml",
+      "publisher": "Replace with publisher name",
+      "domain": "public-information",
+      "license": "Review and record applicable license or terms before enabling",
+      "terms_url": "https://example.org/terms",
+      "enabled": false,
+      "update_interval_minutes": 60
+    }
+  ]
+}
