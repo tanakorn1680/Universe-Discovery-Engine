@@ -122,12 +122,12 @@ class WorldIntelligenceTests(unittest.TestCase):
         registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
         report = inspect_sources(registry)
         self.assertTrue(report["operational"])
-        self.assertEqual(report["ready_count"], 2)
-        self.assertEqual(report["disabled_count"], 1)
+        self.assertEqual(report["ready_count"], 1)
+        self.assertEqual(report["disabled_count"], 2)
         self.assertFalse(report["network_checked"])
         statuses = {item["source_id"]: item["status"] for item in report["sources"]}
         self.assertEqual(statuses["usgs-earthquakes-past-day"], "ready")
-        self.assertEqual(statuses["world-bank-thailand-macro-indicators"], "ready")
+        self.assertEqual(statuses["world-bank-thailand-macro-indicators"], "disabled")
         self.assertEqual(statuses["bot-daily-fx-rates-legacy-rss"], "disabled")
 
     def test_usgs_atom_source_is_enabled_and_uses_official_feed(self):
