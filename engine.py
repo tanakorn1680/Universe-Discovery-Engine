@@ -754,7 +754,7 @@ def plan_pca(log):
     plans = [e["payload"] for e in log.events if e["type"] == "Plan"]
     stage = max((p["stage"] for p in plans), default=0)
     co, span = M["coarse"], M["span"]
-    flagged, temps, seed_max, big_seed_max, zoom_round = [], {}, 1, -1, 0
+    flagged, temps, seed_max, big_seed_max, zoom_round, replication_round = [], {}, 1, -1, 0, 0
     if stage == 0:
         specs = [make_spec(1.0, L, p, s, rule=r) for r in RULES for L in SIZES for p in co for s in range(2)]
         reason = (f"stage 1 [{M['label']}]: no data yet -> screen all {len(RULES)} rules on a coarse noise grid "
@@ -799,16 +799,32 @@ def plan_pca(log):
                               f"noise grid at large sizes ({len(notes)} rule/size pairs, e.g. {notes[0]}); "
                               f"finer grid around each peak")
                 else:
-                    specs, notes = replication_specs(log, flagged, extra_seeds=5)
+                    estimates = pca_estimates(log, flagged, B=100, sizes="top")
+                    unresolved = []
+                    for rule, estimate_result in estimates.items():
+                        if estimate_result is None:
+                            unresolved.append(rule)
+                            continue
+                        (gl, gh) = estimate_result["ci"]["g_nu"]
+                        (bl, bh) = estimate_result["ci"]["b_nu"]
+                        if None in (gl, gh, bl, bh) or (gh - gl) > 0.5 or (bh - bl) > 0.4:
+                            unresolved.append(rule)
+                    replication_round = max((p.get("replication_round", 0) for p in plans), default=0)
+                    if not unresolved or replication_round >= 4:
+                        return (f"replication stopped: unresolved rules={unresolved}; "
+                                f"campaigns={replication_round}; remaining cases stay inconclusive")
+                    specs, notes = replication_specs(log, unresolved, extra_seeds=5)
                     if not specs:
-                        return f"converged for this mission (zoom rounds done: {zr}); nothing to add"
+                        return f"no eligible replication jobs; remaining cases stay inconclusive"
+                    replication_round += 1
                     zoom_round = zr
-                    reason = (f"stage {stage + 1} [{M['label']}]: replication campaign -> add 5 independent seeds "
-                              f"near each candidate peak at the three largest sizes ({len(specs)} jobs; {notes[0]})")
+                    reason = (f"stage {stage + 1} [{M['label']}]: replication campaign {replication_round}/4 -> "
+                              f"add 5 independent seeds near peaks for unresolved rules {unresolved} "
+                              f"at the three largest sizes ({len(specs)} jobs; {notes[0]})")
     n = enqueue(log, specs)
     log.append("Plan", {"stage": stage + 1, "reason": reason, "n_jobs": n, "flagged": flagged,
                          "temps": temps, "seed_max": seed_max, "big_seed_max": big_seed_max,
-                         "zoom_round": zoom_round})
+                         "zoom_round": zoom_round, "replication_round": replication_round})
     return f"{reason} [{n} jobs enqueued]"
 
 
