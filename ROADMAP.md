@@ -1,103 +1,63 @@
 # Roadmap — Universe Intelligence
 
 ## Strategic direction
-Evolve Universe Discovery Engine into a Personal World Intelligence and Decision Support System: observe the world, preserve evidence, connect knowledge, detect meaningful changes, forecast testable outcomes, compare actions, and learn from real outcomes.
+Evolve Universe Discovery Engine into a practical world-intelligence and decision-support system: observe the world, preserve evidence, connect knowledge, detect meaningful changes, forecast testable outcomes, compare actions, and learn from outcomes.
 
-The product is a useful personal intelligence assistant, not a high-volume news feed or unrestricted autonomous agent.
+The product should be a useful personal intelligence assistant, not a high-volume news feed or unrestricted autonomous agent.
 
 ## Preserve existing assets
-- Keep engine.py, Ising/Potts/PCA simulations, event sourcing, deterministic artifacts, resumability, hash verification, and self-tests.
-- Keep scientific reports and state directories.
-- Keep practical/ as optional legacy research functionality, not the central workflow.
+- Keep the Ising/Potts/PCA scientific engine, event sourcing, deterministic artifacts, resumability, hash verification, reports, and state directories.
+- Keep `practical/` as optional legacy functionality.
 - Do not rewrite the scientific engine as part of this transition.
 
-## M0 — Product and architecture alignment
-- Align README, VISION, technical architecture, product specification, and roadmap.
-- Define daily brief, urgent alert, weekly review, and on-demand query contracts.
-- Set privacy, autonomy, source licensing, and resource-budget rules.
-- Define measurable end-to-end acceptance criteria.
+## Milestones
+### M0 — Product and architecture
+Align product docs; define briefing, urgent alert, weekly review, privacy, autonomy, source terms, budgets, and measurable acceptance criteria.
 
-Exit gate: core docs agree on one mission and distinguish implemented capabilities from planned capabilities.
+### M1 — Evidence foundation
+Version schemas for sources, snapshots, observations, claims, entities, events, relations, and transformations. Preserve immutable raw evidence, timestamps, terms, checksums, and lineage. Add normalization, deduplication, freshness, and quality checks.
 
-## M1 — Evidence foundation
-- Define versioned schemas for sources, snapshots, observations, claims, entities, events, relations, and transformations.
-- Preserve immutable raw snapshots with canonical source ID, retrieval/publication/event timestamps, license/terms, checksum, and lineage.
-- Add normalization, deduplication, freshness, and quality checks.
-- Start with a small source registry and a limited set of reliable public sources.
-- Test provenance, idempotency, deduplication, malformed data, source failure, and schema migration.
+Exit gate: a real public source can be ingested twice without duplicate records; every normalized item traces to its original snapshot and terms metadata.
 
-Exit gate: a real public source can be ingested twice without duplicate records; every normalized item traces to its original snapshot and license metadata.
+### M2 — Knowledge and intelligence
+Build typed claims/entities/events and temporal relationships; detect changes, trends, anomalies, contradictions, and knowledge gaps. Track corroboration and counter-evidence.
 
-## M2 — Knowledge and intelligence
-- Build typed entities/events/claims and temporal relationships.
-- Detect event clusters, changes, trends, anomalies, contradictions, and knowledge gaps.
-- Add source corroboration and counter-evidence tracking.
-- Generate risk and opportunity candidates with transparent reasons.
-- Begin with interpretable statistical methods and simple baselines.
+Exit gate: demonstrate cross-source analysis on real data with traceable evidence and reviewed false positives.
 
-Exit gate: demonstrate cross-source analysis on real data, with traceable evidence, deduplication, limitations, and reviewed false positives.
+### M3 — First useful assistant
+Build a concise daily brief with source links, timestamps, data-age warnings, and practical implications. Add duplicate suppression, feedback, quiet hours, and one approved delivery channel.
 
-## M3 — First useful bot
-- Build a daily briefing from the evidence and intelligence ledger.
-- Add source links, timestamps, data-age warnings, and concise action implications.
-- Add duplicate suppression and a user feedback path.
-- Deliver to one approved test channel.
-- Add quiet-hours and urgent-alert policy; do not send hourly noise.
+Exit gate: reliable scheduled end-to-end delivery over a pilot period with useful feedback.
 
-Exit gate: a scheduled end-to-end report is delivered reliably over a defined pilot period and receives useful user feedback.
+### M4 — Forecasting
+Store resolvable forecast questions, horizons, probabilities, assumptions, evidence cutoff, and resolution criteria. Backtest against naive baselines and publish uncertainty and misses.
 
-## M4 — Forecasting
-- Define resolvable forecast questions and explicit horizons.
-- Store forecast versions, probabilities, assumptions, evidence cutoff, and resolution criteria.
-- Establish naive and domain-specific baselines.
-- Add temporal backtesting, calibration, and proper scoring.
-- Begin with a narrow domain where enough historical data exists.
+### M5 — Decision intelligence
+Compare realistic alternatives including no action; assess benefits, downside, reversibility, opportunity cost, and sensitivity. Require approval for consequential actions.
 
-Exit gate: demonstrate forecasts evaluated against a baseline on a temporally valid holdout; publish misses and uncertainty.
-
-## M5 — Decision intelligence
-- Represent user-approved objectives, constraints, and resources.
-- Compare realistic alternatives including wait/no action.
-- Evaluate expected benefit, downside, reversibility, opportunity cost, and sensitivity to assumptions.
-- Generate practical next steps and explain trade-offs.
-- Require human approval for consequential actions.
-
-Exit gate: complete a documented decision case where the recommendation is traceable, useful, and evaluated against user feedback/outcome.
-
-## M6 — Cross-domain expansion and continuous learning
-- Add domains based on demonstrated user value and source quality.
-- Connect events and drivers across domains.
-- Track forecast quality, alert precision, source reliability, and recommendation usefulness.
-- Reprioritize monitoring based on measured value, not volume.
-- Turn validated findings into tools, models, datasets, or products when utility is demonstrated.
-
-Exit gate: multiple domains contribute to one coherent analysis without collapsing evidence quality or creating unmanageable alert noise.
+### M6 — Cross-domain learning
+Expand only when source quality and user value justify it. Track forecast quality, alert precision, source reliability, and recommendation usefulness.
 
 ## Architecture principles
 - Modular monolith first; split services only when justified.
-- PostgreSQL-first; add graph/vector/queue infrastructure only when evaluated need exists.
+- PostgreSQL-first; add graph/vector/queue infrastructure only after demonstrated need.
 - Immutable raw evidence; versioned derived data.
-- One shared evidence and event ledger across domains.
+- Shared evidence and event ledger across domains.
 - Human approval for external side effects, payments, trades, and irreversible operations.
 - No uncontrolled self-modifying code or arbitrary external code execution.
-- Never label correlation as causation.
-- Never invent confidence or probabilities.
+- Never label correlation as causation or invent confidence/probabilities.
 
-## Definition of done
-A milestone is complete only when a real end-to-end use case runs on legally usable data, automated tests pass, provenance and repeatability are demonstrated, failure modes and resource costs are known, and output provides measurable user utility.
+## Immediate implementation status
+- A bounded RSS/RDF/Atom ingestion foundation exists. The old BOT RSS endpoint returned HTTP 404 and remains retired.
+- Generic BOT JSON transport exists with secret-only Authorization, strict host allowlist, size/time bounds, and redirect denial.
+- A provisional BOT daily exchange-rate adapter and mocked schema tests now exist. The operation path/response shape are based on a third-party example because the official downloadable OpenAPI specification could not be extracted in this environment. This adapter is not production-verified and has not made a live request.
+- CI now discovers all `tests/test_*.py` modules.
 
-Operational counts such as sources scanned, records ingested, reports generated, and workflow runs are diagnostics, not success criteria.
+## Next steps
+1. Compare the provisional adapter with the official downloadable BOT OpenAPI specification and correct mismatches.
+2. Run all tests and compile checks.
+3. If the user chooses to activate BOT, configure the key as a GitHub Actions secret and perform one bounded read-only request.
+4. Verify raw snapshot provenance and normalized records.
+5. Only then add another official source and build a traceable daily briefing.
 
-## Immediate next implementation task
-The first ingestion foundation is implemented and passes nine automated tests on commit `3494829`. A manual live check found that the documented legacy BOT RSS endpoint returns HTTP 404, so it is retired and must remain disabled. BOT's current Exchange Rates API is the replacement candidate; its portal documents an API-key Authorization header and a 200-calls/hour plan quota, but a credential-backed request and exact response contract remain unverified.
-
-Progress: added a generic read-only JSON transport restricted to `gateway.api.bot.or.th`, with `BOT_API_KEY` environment-secret loading, bounded response size, timeouts, strict JSON validation, and redirect denial. Mocked transport tests are in place. This is not yet a BOT-specific endpoint adapter and has not contacted the live API.
-
-Next:
-1. Obtain and inspect the portal's downloadable OpenAPI spec; confirm exact operation path, query parameters, response envelope, and terms.
-2. Implement the BOT-specific response mapper and mocked schema contract tests.
-3. After the user supplies an API key through GitHub repository secrets, run one bounded live read-only request and inspect provenance and normalized records.
-4. Add a second independent official source only after the first is stable.
-5. Build a traceable daily briefing from ingested records.
-
-Do not build the full folder tree, dashboard, agent swarm, or hourly alerting before the first real-source slice works.
+Do not build dashboards, agent swarms, or hourly alerts before the first real-source workflow works.
