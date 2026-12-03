@@ -6,6 +6,7 @@ The target bucket must be private and created in Supabase beforehand.
 import argparse
 import json
 import os
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -69,8 +70,13 @@ class SupabaseStorage:
                 "apikey": self.service_key,
             },
         )
-        with self.opener(request, timeout=30) as response:
-            payload = response.read(MAX_BACKUP_BYTES + 1)
+        try:
+            with self.opener(request, timeout=30) as response:
+                payload = response.read(MAX_BACKUP_BYTES + 1)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return {"downloaded": False, "not_found": True, "object_path": object_path}
+            raise RuntimeError(f"Supabase Storage download failed with HTTP {exc.code}") from None
         if not payload or len(payload) > MAX_BACKUP_BYTES:
             raise ValueError("remote backup is empty or exceeds 100 MiB")
         destination = Path(archive_path)
@@ -88,9 +94,22 @@ def main():
     download = sub.add_parser("download")
     download.add_argument("--archive", required=True)
     download.add_argument("--object", default="evidence-store/latest.zip")
+    restore = sub.add_parser("restore")
+    restore.add_argument("--store", required=True)
+    restore.add_argument("--object", default="evidence-store/latest.zip")
     args = parser.parse_args()
     client = SupabaseStorage()
-    result = client.upload(args.archive, args.object) if args.command == "upload" else client.download(args.archive, args.object)
+    if args.command == "upload":
+        result = client.upload(args.archive, args.object)
+    elif args.command == "download":
+        result = client.download(args.archive, args.object)
+    else:
+        from .backup import restore_backup
+        with tempfile.TemporaryDirectory() as temporary:
+            archive = Path(temporary) / "latest.zip"
+            result = client.download(archive, args.object)
+            if result.get("downloaded"):
+                result["restore"] = restore_backup(archive, args.store)
     print(json.dumps(result, indent=2))
 
 
