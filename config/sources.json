@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "source_id": "bot-daily-fx-rates",
+      "url": "https://www.bot.or.th/App/RSS/fxrate-all.xml",
+      "publisher": "Bank of Thailand",
+      "domain": "thai-economy-and-currency",
+      "license": "Public RSS endpoint identified in the Thai Government Website Standard; review current BOT reuse terms before enabling production ingestion",
+      "terms_url": "https://www.bot.or.th/",
+      "enabled": false,
+      "update_interval_minutes": 1440
+    }
+  ]
+}
