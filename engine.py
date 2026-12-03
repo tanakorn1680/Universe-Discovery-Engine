@@ -956,6 +956,10 @@ def trend_verdict(wins):
     return "ช่วงความไม่แน่นอนไม่ครอบค่า Ising ที่ขนาดใหญ่สุด: ผู้สมัครที่ควรให้ผู้เชี่ยวชาญตรวจ"
 
 
+def is_inconclusive_classification(label):
+    return any(token in label for token in ("ยังสรุปไม่ได้", "ข้อมูลยังไม่พอ", "รอการซูม"))
+
+
 def write_report_pca(log):
     jobs = project(log.events)
     states = {}
@@ -981,7 +985,7 @@ def write_report_pca(log):
         e = est[r]
         cls = classify_ising(e) if (final or not (e and e["detected"])) else "พบสัญญาณ รอการซูมเพิ่ม"
         r2ok, _ = r2_check(log, r)
-        validated = bool(e and e["detected"] and not cls.startswith("ยังสรุปไม่ได้"))
+        validated = bool(e and e["detected"] and not is_inconclusive_classification(cls))
         lvl = ("L2 ชั่วคราว" if r2ok else "L1") if validated else "-"
         counts[cls] = counts.get(cls, 0) + 1
         win = "/".join(str(L) for L in e["sizes"]) if e else "-"
@@ -1218,6 +1222,12 @@ def selftest(quick):
           classify_ising(broad_candidate) == "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป")
     check("PCA report verdict: broad intervals remain inconclusive",
           trend_verdict([( (32, 64, 128), broad_candidate )]) == "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป")
+    check("PCA validation level: all inconclusive labels suppress L1/L2",
+          all(is_inconclusive_classification(label) for label in (
+              "ยังสรุปไม่ได้: ช่วงความไม่แน่นอนกว้างเกินไป",
+              "พบสัญญาณ แต่ข้อมูลยังไม่พอจัดกลุ่ม",
+              "พบสัญญาณ รอการซูมเพิ่ม"))
+          and not is_inconclusive_classification("ไม่ขัดแย้งกับ Ising ที่ขนาดใหญ่สุด"))
 
     # 10. controls: rules with no possible ordering must not be flagged, the majority rule must
     det = {}
