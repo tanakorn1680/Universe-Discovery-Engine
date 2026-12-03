@@ -7,7 +7,7 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
-STORE_DIRS = ("raw", "records", "claims", "entity_mentions")
+STORE_DIRS = ("raw", "records", "claims", "entity_mentions", "signal_candidates")
 MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
 MAX_ENTRIES = 100_000
 
