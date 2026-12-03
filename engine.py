@@ -934,7 +934,8 @@ def write_report_pca(log):
         e = est[r]
         cls = classify_ising(e) if (final or not (e and e["detected"])) else "พบสัญญาณ รอการซูมเพิ่ม"
         r2ok, _ = r2_check(log, r)
-        lvl = ("L2 ชั่วคราว" if r2ok else "L1") if (e and e["detected"]) else "-"
+        validated = bool(e and e["detected"] and not cls.startswith("ยังสรุปไม่ได้"))
+        lvl = ("L2 ชั่วคราว" if r2ok else "L1") if validated else "-"
         counts[cls] = counts.get(cls, 0) + 1
         win = "/".join(str(L) for L in e["sizes"]) if e else "-"
         rows.append(f"| {r} | {rule_text(r)} | {f3(e and e['tc'])} | {f3(e and e['g_nu'])} | "
