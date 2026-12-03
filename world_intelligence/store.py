@@ -51,6 +51,10 @@ class EvidenceStore:
 
     def save_record(self, record: dict) -> bool:
         identity = record["source_id"] + "\n" + record["external_id"]
+        # Optional content version preserves corrections while keeping ordinary
+        # source/external-id records idempotent.
+        if record.get("version"):
+            identity += "\n" + str(record["version"])
         record_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         envelope = {
             "record_id": record_id,

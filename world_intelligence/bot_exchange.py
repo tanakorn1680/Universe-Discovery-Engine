@@ -7,7 +7,10 @@ No network request is made at import time.
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
+import json
+
 from .http_json import fetch_json
+from .models import SourceSpec
 
 BASE_URL = "https://gateway.api.bot.or.th/Stat-ExchangeRate/v2"
 DAILY_PATH = "/DAILY_AVG_EXG_RATE/"
@@ -59,9 +62,7 @@ def normalize_daily_exchange_response(payload: dict, source_id: str = "bot-excha
     return records
 
 
-def fetch_daily_exchange_rates(start_period: str, end_period: str, currency: str | None = None,
-                               api_key: str | None = None, environ=None, fetcher=fetch_json) -> list[dict]:
-    """Fetch one bounded daily range. Provider currently limits range per request."""
+def _request_params(start_period: str, end_period: str, currency: str | None) -> dict:
     start = date.fromisoformat(start_period)
     end = date.fromisoformat(end_period)
     if end < start:
@@ -73,5 +74,60 @@ def fetch_daily_exchange_rates(start_period: str, end_period: str, currency: str
         if len(currency) != 3 or not currency.isalpha():
             raise ValueError("currency must be a three-letter code")
         params["currency"] = currency.upper()
+    return params
+
+
+def fetch_daily_exchange_rates(start_period: str, end_period: str, currency: str | None = None,
+                               api_key: str | None = None, environ=None, fetcher=fetch_json) -> list[dict]:
+    """Fetch and normalize one bounded daily range; adapter schema is provisional."""
+    params = _request_params(start_period, end_period, currency)
     payload = fetcher(BASE_URL + DAILY_PATH, params=params, api_key=api_key, environ=environ)
     return normalize_daily_exchange_response(payload)
+
+
+def ingest_daily_exchange_rates(start_period: str, end_period: str, store, currency: str | None = None,
+                                api_key: str | None = None, environ=None, fetcher=fetch_json) -> dict:
+    """Fetch once, retain immutable raw evidence, then save provenance-linked records.
+
+    This adapter remains disabled for production until its request/response contract
+    is checked against the official BOT OpenAPI specification.
+    """
+    params = _request_params(start_period, end_period, currency)
+    source = SourceSpec(
+        source_id="bot-exchange-rates",
+        url=BASE_URL + DAILY_PATH,
+        publisher="Bank of Thailand",
+        domain="thai-economy-and-currency",
+        license="BOT API terms apply; review permitted use and redistribution before production",
+        terms_url="https://portal.api.bot.or.th/terms",
+        documentation_url="https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1",
+        enabled=False,
+        update_interval_minutes=1440,
+    )
+    source.validate()
+    payload = fetcher(BASE_URL + DAILY_PATH, params=params, api_key=api_key, environ=environ)
+    raw_bytes = (json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    snapshot = store.save_snapshot(source, raw_bytes)
+    records = normalize_daily_exchange_response(payload, source.source_id)
+    added = 0
+    for record in records:
+        record.update({
+            "version": snapshot["sha256"],
+            "snapshot_sha256": snapshot["sha256"],
+            "raw_path": snapshot["raw_path"],
+            "source_url": snapshot["source_url"],
+            "publisher": snapshot["publisher"],
+            "license": snapshot["license"],
+            "terms_url": snapshot["terms_url"],
+            "documentation_url": snapshot["documentation_url"],
+            "retrieved_at": snapshot["retrieved_at"],
+        })
+        added += int(store.save_record(record))
+    return {
+        "source_id": source.source_id,
+        "records_received": len(records),
+        "records_added": added,
+        "snapshot_sha256": snapshot["sha256"],
+        "raw_path": snapshot["raw_path"],
+        "retrieved_at": snapshot["retrieved_at"],
+    }
