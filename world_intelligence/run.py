@@ -42,7 +42,11 @@ def run_once(registry_path, store_path, fetcher=None):
             continue
         try:
             kwargs = {"fetcher": fetcher} if fetcher is not None else {}
-            result = ingest_rss(source, store, **kwargs)
+            if source.source_id == "world-bank-thailand-macro-indicators":
+                from .world_bank import ingest_world_bank
+                result = ingest_world_bank(source, store, **kwargs)
+            else:
+                result = ingest_rss(source, store, **kwargs)
             results.append({"status": "ok", **result})
         except Exception as exc:
             # A failed source must not prevent other registered sources from running.
