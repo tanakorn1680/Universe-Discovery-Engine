@@ -95,7 +95,7 @@ class EvidenceStore:
         canonical = json.dumps(mention, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         mention_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
         envelope = {"mention_id": mention_id, **mention}
-        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
         path = self.mentions_dir / (mention_id + ".json")
         created = self._write_once(path, encoded)
         if not created:
