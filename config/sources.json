@@ -16,10 +16,10 @@
       "url": "https://api.worldbank.org/v2/country/TH/indicator/NY.GDP.MKTP.KD.ZG;FP.CPI.TOTL.ZG;SL.UEM.TOTL.ZS",
       "publisher": "World Bank",
       "domain": "thai-economy-and-labor",
-      "license": "World Bank datasets have dataset-specific terms; review the World Bank Terms of Use and dataset metadata before redistribution. Attribution required where applicable.",
+      "license": "World Bank datasets have dataset-specific terms; review the World Bank Terms of Use and dataset metadata before redistribution. Attribution required where applicable. Live API requests timed out from GitHub Actions on 2026-12-03; keep disabled until connectivity is verified.",
       "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
       "documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api",
-      "enabled": true,
+      "enabled": false,
       "update_interval_minutes": 1440
     },
     {
