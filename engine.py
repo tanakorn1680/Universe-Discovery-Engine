@@ -720,6 +720,31 @@ def zoom_specs(log, flagged):
     return specs, notes
 
 
+def replication_specs(log, flagged, extra_seeds=5):
+    """Add independent runs near each candidate's susceptibility peak at the three largest sizes."""
+    specs, notes = [], []
+    for r in flagged:
+        res = load_results(log, "fast", 1.0, rule=r)
+        sizes = top_window(x["spec"]["L"] for x in res)
+        cv = curves(pool_blocks(res), divT=False)
+        for L in sizes:
+            if L not in cv:
+                continue
+            arr = cv[L]
+            temps = arr[:, 0]
+            peak = int(np.argmax(arr[:, 1]))
+            chosen = range(max(0, peak - 4), min(len(temps), peak + 5))
+            for i in chosen:
+                T = float(temps[i])
+                matching = [x["spec"]["seed"] for x in res
+                            if x["spec"]["L"] == L and abs(x["spec"]["T"] - T) < 1e-10]
+                first_seed = max(matching, default=-1) + 1
+                for seed in range(first_seed, first_seed + extra_seeds):
+                    specs.append(make_spec(1.0, L, T, seed, rule=r))
+            notes.append(f"rule {r} L={L}: {extra_seeds} additional seeds near p={temps[peak]:.5f}")
+    return specs, notes
+
+
 def plan_pca(log):
     """Selector for the rule-family mission: screen every rule, spend effort only where a transition
     candidate appears, then test whether odd-looking exponents survive much larger systems."""
@@ -768,12 +793,18 @@ def plan_pca(log):
             else:
                 zr = max((p.get("zoom_round", 0) for p in plans), default=0)
                 specs, notes = zoom_specs(log, flagged) if zr < 3 else ([], [])
-                if not specs:
-                    return f"converged for this mission (zoom rounds done: {zr}); nothing to add"
-                zoom_round = zr + 1
-                reason = (f"stage {stage + 1} [{M['label']}]: zoom round {zoom_round} -> the peak is narrower than the "
-                          f"noise grid at large sizes ({len(notes)} rule/size pairs, e.g. {notes[0]}); "
-                          f"finer grid around each peak")
+                if specs:
+                    zoom_round = zr + 1
+                    reason = (f"stage {stage + 1} [{M['label']}]: zoom round {zoom_round} -> the peak is narrower than the "
+                              f"noise grid at large sizes ({len(notes)} rule/size pairs, e.g. {notes[0]}); "
+                              f"finer grid around each peak")
+                else:
+                    specs, notes = replication_specs(log, flagged, extra_seeds=5)
+                    if not specs:
+                        return f"converged for this mission (zoom rounds done: {zr}); nothing to add"
+                    zoom_round = zr
+                    reason = (f"stage {stage + 1} [{M['label']}]: replication campaign -> add 5 independent seeds "
+                              f"near each candidate peak at the three largest sizes ({len(specs)} jobs; {notes[0]})")
     n = enqueue(log, specs)
     log.append("Plan", {"stage": stage + 1, "reason": reason, "n_jobs": n, "flagged": flagged,
                          "temps": temps, "seed_max": seed_max, "big_seed_max": big_seed_max,
