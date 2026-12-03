@@ -124,6 +124,11 @@ def ingest_rss(source: SourceSpec, store, fetcher=fetch_feed) -> dict:
             "terms_url": source.terms_url,
             "documentation_url": source.documentation_url,
             "external_id": external_id,
+            # A changed item with the same publisher GUID is a correction, not a duplicate.
+            # Hash normalized content so each distinct version remains immutable.
+            "version": hashlib.sha256(
+                json.dumps(item, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            ).hexdigest(),
             "item": item,
             "raw_snapshot_sha256": snapshot["sha256"],
             "snapshot_retrieved_at": snapshot["retrieved_at"],
