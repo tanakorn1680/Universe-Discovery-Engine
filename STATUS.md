@@ -9,6 +9,11 @@
 Personal World Intelligence and Decision Support:
 World Observation → Evidence & Knowledge → Intelligence & Discovery → Forecasting → Decision Intelligence → Personal Assistant → Feedback & Learning.
 
+## Evidence and claim foundation
+- `world_intelligence/claims.py` defines typed epistemic statuses: observed, reported, inferred, hypothesis, and forecast. Claims require at least one SHA-256 evidence-snapshot reference and a timezone-aware creation timestamp.
+- Forecast claims alone may carry a probability/confidence value, constrained to 0–1, and must declare a horizon and resolution criteria. This prevents unsupported probability fields on ordinary observations and makes forecasts resolvable.
+- `EvidenceStore.save_claim()` stores claims append-only and content-addressed; identical claim+evidence payloads are idempotent. Claim storage is a schema foundation, not yet an automated claim-extraction or reasoning pipeline.
+
 ## Ingestion foundation
 - `world_intelligence/` supports RSS 2.0, RSS 1.0 RDF, Atom, source registry validation, bounded fetching, immutable content-addressed raw snapshots, provenance metadata, normalized records, deduplication, and per-source failure isolation.
 - The legacy BOT FX RSS endpoint is retired/disabled after a live GitHub Actions check returned HTTP 404 on 2026-12-03.
@@ -20,11 +25,12 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - Earlier CI run #16 (`47104180620`) validated the first adapter version with 17 tests; superseded by the latest full validation below.
 
 ## Latest verified CI
+- Commit `7d61c07`: workflow run #33 (`47125118951`) succeeded; all 27 tests passed, including six new claim-validation and storage tests. The workflow also runs Python compile checks.
 - Commit `cd8fd36`: workflow run #30 (`47124386946`) succeeded; compile passed and all 21 tests passed. Coverage includes raw snapshot/provenance storage, idempotent ingestion, corrected-response versioning, JPY/IDR quote units, blank no-data rows, and stable original retrieval timestamps for identical snapshots. The subsequent documentation-only status update is commit `6f905e4`.
 
 ## Not yet implemented
 - No real BOT API ingestion run; no production-ready public-data ingestion cycle yet.
-- No production knowledge graph/evidence database, real-world forecast ledger, scheduled briefing/notification bot, or personalized decision engine.
+- No production knowledge graph/evidence database, automated claim extraction, cross-source contradiction analysis, real-world forecast ledger/backtesting, scheduled briefing/notification bot, or personalized decision engine.
 - These are planned capabilities, not completed features.
 
 ## Next engineering step

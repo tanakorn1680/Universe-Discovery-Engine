@@ -48,6 +48,7 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Never label correlation as causation or invent confidence/probabilities.
 
 ## Immediate implementation status
+- A first typed claim model now distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
 - A bounded RSS/RDF/Atom ingestion foundation exists. The old BOT RSS endpoint returned HTTP 404 and remains retired.
 - Generic BOT JSON transport exists with secret-only Authorization, strict host allowlist, size/time bounds, and redirect denial.
 - A provisional BOT daily exchange-rate adapter and mocked schema tests now exist. The operation path/response shape are based on a third-party example because the official downloadable OpenAPI specification could not be extracted in this environment. This adapter is not production-verified and has not made a live request.
