@@ -17,6 +17,7 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 - `world_intelligence/bot_exchange.py` adds a provisional daily exchange-rate request and normalizer. It validates dates/currency, limits each request to 31 calendar days, and preserves decimal values as strings. Its endpoint path/response envelope are based on a third-party implementation example because the portal's downloadable OpenAPI specification could not be extracted in this environment. Do not enable live use until compared with the official downloadable spec.
 - Mocked tests cover HTTP transport and BOT response normalization. CI was updated to discover every `tests/test_*.py` file, preventing newly added test modules from being skipped.
 - No BOT API key is configured and no live API request has been made. Never commit credentials.
+- CI run #16 (`47104180620`) completed successfully on adapter commit `bbc4343`: compile passed and all 17 tests passed (4 adapter + 4 transport + 9 ingestion).
 
 ## Latest verified CI
 - Commit `1c54668`: workflow run #15 (`47103933982`) succeeded; compile passed and all 13 tests passed (9 ingestion + 4 transport).
