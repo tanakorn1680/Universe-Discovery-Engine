@@ -59,7 +59,7 @@ class SupabaseBackupTests(unittest.TestCase):
             result = self.client.download(target)
             self.assertEqual(target.read_bytes(), b"archive-data")
         self.assertTrue(result["downloaded"])
-        self.assertEqual(self.calls[-1][0].method, "GET")
+        self.assertEqual(self.calls[-1][0].get_method(), "GET")
 
     def test_object_path_traversal_is_rejected(self):
         with self.assertRaises(ValueError):
