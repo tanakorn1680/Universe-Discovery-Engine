@@ -91,10 +91,12 @@ Operational counts such as sources scanned, records ingested, reports generated,
 ## Immediate next implementation task
 The first ingestion foundation is implemented and passes nine automated tests on commit `3494829`. A manual live check found that the documented legacy BOT RSS endpoint returns HTTP 404, so it is retired and must remain disabled. BOT's current Exchange Rates API is the replacement candidate; its portal documents an API-key Authorization header and a 200-calls/hour plan quota, but a credential-backed request and exact response contract remain unverified.
 
+Progress: added a generic read-only JSON transport restricted to `gateway.api.bot.or.th`, with `BOT_API_KEY` environment-secret loading, bounded response size, timeouts, strict JSON validation, and redirect denial. Mocked transport tests are in place. This is not yet a BOT-specific endpoint adapter and has not contacted the live API.
+
 Next:
-1. Verify the BOT API endpoint path, required query parameters, and response schema from its OpenAPI specification.
-2. Add a read-only API adapter that reads its key only from an environment secret, with mocked contract tests.
-3. After the user supplies an API key through GitHub repository secrets, run one bounded live request and inspect provenance and normalized records.
+1. Obtain and inspect the portal's downloadable OpenAPI spec; confirm exact operation path, query parameters, response envelope, and terms.
+2. Implement the BOT-specific response mapper and mocked schema contract tests.
+3. After the user supplies an API key through GitHub repository secrets, run one bounded live read-only request and inspect provenance and normalized records.
 4. Add a second independent official source only after the first is stable.
 5. Build a traceable daily briefing from ingested records.
 

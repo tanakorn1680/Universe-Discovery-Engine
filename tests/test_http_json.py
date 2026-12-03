@@ -26,7 +26,7 @@ class HttpJsonTests(unittest.TestCase):
             captured["timeout"] = timeout
             return FakeResponse(b'{"result": {"ok": true}}')
         result = fetch_json(
-            "https://gateway.api.bot.or.th/Stat-ExchangeRate/v2/DAILY_AVG_EXG_RATE/get",
+            "https://gateway.api.bot.or.th/contract-test",
             {"start_period": "2026-12-01", "end_period": "2026-12-02"},
             environ={"BOT_API_KEY": "test-secret"}, opener=opener,
         )
