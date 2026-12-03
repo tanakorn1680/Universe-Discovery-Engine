@@ -118,14 +118,25 @@ class WorldIntelligenceTests(unittest.TestCase):
         self.assertEqual([x["status"] for x in results], ["ok", "error"])
         self.assertEqual(len(calls), 2)
 
-    def test_source_readiness_reports_no_operational_source_without_network(self):
+    def test_source_readiness_reports_configured_sources_without_network(self):
         registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
         report = inspect_sources(registry)
-        self.assertFalse(report["operational"])
-        self.assertEqual(report["ready_count"], 0)
+        self.assertTrue(report["operational"])
+        self.assertEqual(report["ready_count"], 1)
         self.assertEqual(report["disabled_count"], 1)
         self.assertFalse(report["network_checked"])
-        self.assertEqual(report["sources"][0]["status"], "disabled")
+        statuses = {item["source_id"]: item["status"] for item in report["sources"]}
+        self.assertEqual(statuses["usgs-earthquakes-past-day"], "ready")
+        self.assertEqual(statuses["bot-daily-fx-rates-legacy-rss"], "disabled")
+
+    def test_usgs_atom_source_is_enabled_and_uses_official_feed(self):
+        registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
+        sources = load_sources(registry)
+        usgs = [source for source in sources if source.source_id == "usgs-earthquakes-past-day"]
+        self.assertEqual(len(usgs), 1)
+        self.assertTrue(usgs[0].enabled)
+        self.assertTrue(usgs[0].url.endswith("/summary/all_day.atom"))
+        self.assertEqual(usgs[0].update_interval_minutes, 5)
 
     def test_bot_candidate_is_valid_but_disabled(self):
         registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
