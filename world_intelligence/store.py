@@ -12,8 +12,10 @@ class EvidenceStore:
         self.root = Path(root)
         self.raw_dir = self.root / "raw"
         self.records_dir = self.root / "records"
+        self.claims_dir = self.root / "claims"
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.records_dir.mkdir(parents=True, exist_ok=True)
+        self.claims_dir.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
     def _write_once(path: Path, content: bytes) -> bool:
@@ -29,6 +31,7 @@ class EvidenceStore:
         return True
 
     def save_snapshot(self, source, payload: bytes) -> dict:
+        source.validate()
         digest = hashlib.sha256(payload).hexdigest()
         source_dir = self.raw_dir / source.source_id
         raw_path = source_dir / (digest + ".bin")
@@ -48,8 +51,6 @@ class EvidenceStore:
         metadata_bytes = (json.dumps(metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
         if self._write_once(metadata_path, metadata_bytes):
             return metadata
-        # Repeated retrieval of identical bytes is the same evidence snapshot;
-        # return its original retrieval metadata rather than a fresh timestamp.
         try:
             existing = json.loads(metadata_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
@@ -58,10 +59,30 @@ class EvidenceStore:
             raise RuntimeError("existing snapshot metadata does not match content")
         return existing
 
+    def save_claim(self, claim) -> dict:
+        """Store a validated claim once, keyed by its content and evidence."""
+        from .claims import Claim
+
+        if not isinstance(claim, Claim):
+            raise TypeError("claim must be a Claim instance")
+        payload = claim.to_dict()
+        canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        claim_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        envelope = {"claim_id": claim_id, **payload}
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+        path = self.claims_dir / (claim_id + ".json")
+        created = self._write_once(path, encoded)
+        if not created:
+            try:
+                existing = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                raise RuntimeError("existing claim is unreadable") from None
+            if existing != envelope:
+                raise RuntimeError("existing claim does not match its content identifier")
+        return {"claim_id": claim_id, "created": created, "path": str(path.relative_to(self.root))}
+
     def save_record(self, record: dict) -> bool:
         identity = record["source_id"] + "\n" + record["external_id"]
-        # Optional content version preserves corrections while keeping ordinary
-        # source/external-id records idempotent.
         if record.get("version"):
             identity += "\n" + str(record["version"])
         record_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
