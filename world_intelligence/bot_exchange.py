@@ -34,12 +34,12 @@ def normalize_daily_exchange_response(payload: dict, source_id: str = "bot-excha
             raise ValueError("BOT data_detail rows must be objects")
         period = row.get("period")
         currency = row.get("currency_id")
-        if not isinstance(currency, str) or not currency:
-            raise ValueError("BOT row is missing currency_id")
-        # BOT may return placeholder rows with empty periods/rates when the
+        # BOT may return placeholder rows with every field empty when the
         # requested range has no published observations (e.g. holidays).
         if period in (None, ""):
             continue
+        if not isinstance(currency, str) or not currency:
+            raise ValueError("BOT row is missing currency_id")
         if not isinstance(period, str):
             raise ValueError("BOT period must be an ISO date")
         try:
