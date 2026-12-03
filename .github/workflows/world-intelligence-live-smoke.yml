@@ -49,9 +49,16 @@ jobs:
               raise SystemExit("Repeated ingestion created duplicate normalized records")
           if first["snapshot_sha256"] != second["snapshot_sha256"]:
               raise SystemExit("Identical feed response did not reuse the same raw snapshot")
+          world_bank = next((item for item in json.loads(subprocess.run(
+              command, check=True, capture_output=True, text=True
+          ).stdout) if item.get("source_id") == "world-bank-thailand-macro-indicators"), None)
+          if not world_bank or world_bank.get("status") != "ok":
+              raise SystemExit("World Bank live ingestion did not complete successfully")
+          if world_bank.get("items_seen", 0) < 1 or not world_bank.get("snapshot_sha256"):
+              raise SystemExit("World Bank API returned no observations or snapshot evidence")
           print(
-              f"Verified {first['items_seen']} live feed items; "
-              f"{first['items_added']} initially stored and {second['items_added']} added on repeat."
+              f"Verified USGS {first['items_seen']} live feed items and "
+              f"World Bank {world_bank['items_seen']} Thailand macro observations."
           )
           PY
       - name: Generate and validate the daily brief from live evidence
