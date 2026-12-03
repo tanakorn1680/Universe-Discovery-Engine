@@ -10,6 +10,35 @@ from .health import inspect_store
 from .store import EvidenceStore
 
 
+def summarize_thailand_macro(store_path):
+    records_dir = Path(store_path) / "records"
+    latest = {}
+    if not records_dir.exists():
+        return []
+    for path in records_dir.glob("*.json"):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record.get("record_type") != "indicator_observation" or record.get("source_id") != "world-bank-thailand-macro-indicators":
+                continue
+            item = record.get("item") or {}
+            code = item.get("indicator_code")
+            year = item.get("year")
+            if not isinstance(code, str) or not isinstance(year, str) or not year.isdigit() or item.get("value") is None:
+                continue
+            previous = latest.get(code)
+            if previous is None or year > previous["year"]:
+                latest[code] = {
+                    "indicator_code": code, "indicator": item.get("indicator"),
+                    "year": year, "value": item["value"], "unit": item.get("unit", ""),
+                    "source_url": item.get("source_url"),
+                    "evidence_sha256": record.get("raw_snapshot_sha256"),
+                    "observation_status": item.get("observation_status", ""),
+                }
+        except (OSError, json.JSONDecodeError):
+            continue
+    return [latest[key] for key in sorted(latest)]
+
+
 def build_daily_brief(registry_path, store_path, now=None, earthquake_limit=5):
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -39,6 +68,7 @@ def build_daily_brief(registry_path, store_path, now=None, earthquake_limit=5):
         "source_health": health,
         "recent_source_revisions": recent_changes,
         "earthquakes": earthquake_summary,
+        "thailand_macro_indicators": summarize_thailand_macro(store_path),
         "interpretation_policy": (
             "This is a deterministic digest of stored source observations, not an AI-generated "
             "assessment of global significance, causality, forecast, or personal risk."
@@ -78,6 +108,21 @@ def render_markdown(brief):
             )
     else:
         lines.append("- No source-item revisions detected in stored records.")
+
+    macro = brief["thailand_macro_indicators"]
+    lines.extend(["", "## Thailand macroeconomic indicators (World Bank)", ""])
+    if macro:
+        for observation in macro:
+            value = observation["value"]
+            unit = observation["unit"]
+            lines.append(
+                f"- **{observation['indicator']}** — {value}{(' ' + unit) if unit else ''} "
+                f"({observation['year']}); evidence {observation['evidence_sha256']}; "
+                f"{observation['source_url']}"
+            )
+        lines.append("These are the latest stored non-null annual observations, not real-time readings or forecasts.")
+    else:
+        lines.append("- No World Bank Thailand macro observations are stored.")
 
     eq = brief["earthquakes"]
     lines.extend(["", "## USGS earthquake feed", ""])
