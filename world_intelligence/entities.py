@@ -137,3 +137,21 @@ class EntityCatalog:
             0 if row["field"] == "title" else 1, row["start"],
             row["entity_id"], row["matched_alias"].casefold()
         ))
+
+
+def link_store_records(store, catalog):
+    """Link all stored normalized records and persist mentions idempotently."""
+    records = []
+    for path in sorted(store.records_dir.glob("*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            raise RuntimeError(f"stored record is unreadable: {path.name}") from None
+        records.append(record)
+    mentions = catalog.link_records(records)
+    created = 0
+    for mention in mentions:
+        result = store.save_entity_mention(mention)
+        created += int(result["created"])
+    return {"records_scanned": len(records), "mentions_found": len(mentions),
+            "mentions_added": created}

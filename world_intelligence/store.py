@@ -13,9 +13,11 @@ class EvidenceStore:
         self.raw_dir = self.root / "raw"
         self.records_dir = self.root / "records"
         self.claims_dir = self.root / "claims"
+        self.mentions_dir = self.root / "entity_mentions"
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.records_dir.mkdir(parents=True, exist_ok=True)
         self.claims_dir.mkdir(parents=True, exist_ok=True)
+        self.mentions_dir.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
     def _write_once(path: Path, content: bytes) -> bool:
@@ -80,6 +82,30 @@ class EvidenceStore:
             if existing != envelope:
                 raise RuntimeError("existing claim does not match its content identifier")
         return {"claim_id": claim_id, "created": created, "path": str(path.relative_to(self.root))}
+
+    def save_entity_mention(self, mention: dict) -> dict:
+        """Persist one evidence-linked textual entity mention idempotently."""
+        required = ("entity_id", "source_id", "external_id", "evidence_sha256")
+        if not isinstance(mention, dict) or any(
+                not isinstance(mention.get(key), str) or not mention[key] for key in required):
+            raise ValueError("entity mention is missing required identity or evidence")
+        digest = mention["evidence_sha256"]
+        if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            raise ValueError("entity mention evidence must be a lowercase SHA-256 hash")
+        canonical = json.dumps(mention, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        mention_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        envelope = {"mention_id": mention_id, **mention}
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+        path = self.mentions_dir / (mention_id + ".json")
+        created = self._write_once(path, encoded)
+        if not created:
+            try:
+                existing = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                raise RuntimeError("existing entity mention is unreadable") from None
+            if existing != envelope:
+                raise RuntimeError("existing entity mention does not match its content identifier")
+        return {"mention_id": mention_id, "created": created, "path": str(path.relative_to(self.root))}
 
     def save_record(self, record: dict) -> bool:
         identity = record["source_id"] + "\n" + record["external_id"]
