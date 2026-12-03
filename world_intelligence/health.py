@@ -23,7 +23,10 @@ def inspect_store(registry_path, store_path, now=None, stale_after_intervals=3):
             for metadata_path in sorted(source_dir.glob("*.json")):
                 try:
                     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-                    raw_path = root / metadata["raw_path"]
+                    expected_relative = Path("raw") / source.source_id / (metadata_path.stem + ".bin")
+                    if metadata.get("source_id") != source.source_id or metadata.get("raw_path") != expected_relative.as_posix():
+                        raise ValueError("snapshot metadata path or source identity mismatch")
+                    raw_path = root / expected_relative
                     payload = raw_path.read_bytes()
                     digest = hashlib.sha256(payload).hexdigest()
                     if digest != metadata.get("sha256") or digest != metadata_path.stem:

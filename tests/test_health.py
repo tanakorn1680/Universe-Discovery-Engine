@@ -27,7 +27,7 @@ class StoreHealthTests(unittest.TestCase):
 
     def _write_registry(self, source=None):
         source = source or self.source
-        self.registry_path.write_text(json.dumps([source.to_dict()]))
+        self.registry_path.write_text(json.dumps({"sources": [source.to_dict()]}))
 
     def test_never_ingested_source_is_reported(self):
         report = inspect_store(self.registry_path, self.store_path)
