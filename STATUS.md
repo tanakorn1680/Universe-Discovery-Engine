@@ -21,8 +21,10 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 
 ## Ingestion foundation implemented
 - `world_intelligence/` now contains source validation, RSS 2.0/RSS 1.0 RDF/Atom parsing, source registry loading, bounded fetches, content-addressed raw snapshots, snapshot metadata, normalized records, deduplication, and per-source failure isolation.
-- `config/sources.json` records the Bank of Thailand daily FX RSS endpoint as a disabled candidate. The endpoint is documented in a Thai Government Website Standard, but live reachability and current reuse terms have not been verified; it remains disabled.
-- Validation workflow run #5 (`47102898238`) completed successfully on commit `6c0711f`: compile passed and all 8 world-intelligence tests passed.
+- `config/sources.json` records the legacy Bank of Thailand FX RSS endpoint as retired/disabled. A manual GitHub Actions live check on 2026-12-03 returned HTTP 404, so this endpoint must not be enabled.
+- BOT's current Exchange Rates API product documents REST endpoints, an Authorization API-key header, and a plan quota of 200 calls/hour. The API terms are published separately. No API key is configured, and no API connector or real API ingestion has been implemented. The API is the replacement candidate, pending account/subscription and endpoint-schema verification.
+- Validation workflow run #8 (`47103343039`) completed successfully on commit `3494829`: compile passed and all 9 world-intelligence tests passed.
+- Manual legacy BOT RSS probe run #1 (`47103349522`) completed with failure because the endpoint returned HTTP 404. This is a source availability failure, not a unit-test failure.
 
 ## Not yet implemented
 - No production-ready public-data ingestion pipeline; the current foundation has not yet completed a real-source ingestion cycle.
@@ -34,4 +36,4 @@ World Observation → Evidence & Knowledge → Intelligence & Discovery → Fore
 These are planned capabilities, not completed features.
 
 ## Next engineering step
-Implement M1's smallest vertical slice: source registry, one reliable public source connector, immutable snapshot with provenance, normalized record/deduplication, and integration tests. Preserve the scientific engine unchanged.
+Replace the retired RSS candidate with a credential-backed BOT API connector only after the API product's exact endpoint parameters and response schema are verified. Keep credentials in GitHub Actions secrets/environment variables, never in the repository. Add mocked contract tests first, then run a live read-only check after an API key is supplied. Preserve the scientific engine unchanged.

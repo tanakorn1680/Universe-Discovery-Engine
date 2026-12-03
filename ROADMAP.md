@@ -89,12 +89,13 @@ A milestone is complete only when a real end-to-end use case runs on legally usa
 Operational counts such as sources scanned, records ingested, reports generated, and workflow runs are diagnostics, not success criteria.
 
 ## Immediate next implementation task
-The first ingestion foundation is implemented: source registry, RSS/RDF/Atom parsing, content-addressed raw snapshots, provenance metadata, normalized records, deduplication, and per-source failure isolation. Eight automated tests pass on commit `6c0711f`.
+The first ingestion foundation is implemented and passes nine automated tests on commit `3494829`. A manual live check found that the documented legacy BOT RSS endpoint returns HTTP 404, so it is retired and must remain disabled. BOT's current Exchange Rates API is the replacement candidate; its portal documents an API-key Authorization header and a 200-calls/hour plan quota, but a credential-backed request and exact response contract remain unverified.
 
 Next:
-1. Verify the Bank of Thailand FX feed is reachable and its current reuse terms permit the intended use; keep it disabled until confirmed.
-2. Run one real ingestion cycle and inspect the stored raw snapshot and normalized records.
-3. Add a second independent official source only after the first source is stable.
-4. Build a traceable daily briefing from ingested records.
+1. Verify the BOT API endpoint path, required query parameters, and response schema from its OpenAPI specification.
+2. Add a read-only API adapter that reads its key only from an environment secret, with mocked contract tests.
+3. After the user supplies an API key through GitHub repository secrets, run one bounded live request and inspect provenance and normalized records.
+4. Add a second independent official source only after the first is stable.
+5. Build a traceable daily briefing from ingested records.
 
 Do not build the full folder tree, dashboard, agent swarm, or hourly alerting before the first real-source slice works.

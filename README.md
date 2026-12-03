@@ -31,7 +31,7 @@ The intended assistant checks supported sources on a schedule, processes changed
 
 ## First ingestion pilot
 
-A bounded RSS/RDF/Atom ingestion foundation now exists under `world_intelligence/`. The initial source registry includes the Bank of Thailand daily FX RSS endpoint as a **disabled candidate**. A Thai government website-standard document identifies the BOT RSS endpoint, but the live feed and current reuse terms have not yet been verified by this project. Keep it disabled until both are checked. Run a local cycle with `python -m world_intelligence.run --sources config/sources.json --store state-world-intelligence` after enabling only a reviewed source.
+A bounded RSS/RDF/Atom ingestion foundation now exists under `world_intelligence/`. The initial registry records the legacy Bank of Thailand FX RSS endpoint as retired/disabled: a live GitHub Actions check returned HTTP 404 on 2026-12-03. BOT now documents an Exchange Rates API product that requires an account, subscription, and API key; this is the preferred replacement candidate, but no credential-backed API ingestion has been implemented or tested. See `STATUS.md` before enabling any source.
 
 ## Engineering standards
 - Preserve raw evidence immutably; version normalized records and transformations.
