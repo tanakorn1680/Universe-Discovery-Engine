@@ -27,7 +27,7 @@ class DailyBriefTests(unittest.TestCase):
             update_interval_minutes=60,
         )
         self.registry_path.write_text(json.dumps({"sources": [self.source.to_dict()]}))
-        self.now = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+        self.now = datetime.now(timezone.utc) + timedelta(minutes=1)
 
     def tearDown(self):
         self.temporary.cleanup()
