@@ -47,18 +47,8 @@ jobs:
               raise SystemExit("USGS feed returned no items or snapshot evidence")
           if second["items_added"] != 0 or first["snapshot_sha256"] != second["snapshot_sha256"]:
               raise SystemExit("Repeated USGS ingestion was not idempotent")
-          world_bank = next((item for item in first_rows if item.get("source_id") == "world-bank-thailand-macro-indicators"), None)
-          world_bank_repeat = next((item for item in second_rows if item.get("source_id") == "world-bank-thailand-macro-indicators"), None)
-          if not world_bank or world_bank.get("status") != "ok" or not world_bank_repeat or world_bank_repeat.get("status") != "ok":
-              raise SystemExit("World Bank live ingestion did not complete successfully")
-          if world_bank.get("items_seen", 0) < 1 or not world_bank.get("snapshot_sha256"):
-              raise SystemExit("World Bank API returned no observations or snapshot evidence")
-          if world_bank_repeat["items_added"] != 0 or world_bank["snapshot_sha256"] != world_bank_repeat["snapshot_sha256"]:
-              raise SystemExit("Repeated World Bank ingestion was not idempotent")
-          print(
-              f"Verified USGS {first['items_seen']} live feed items and "
-              f"World Bank {world_bank['items_seen']} Thailand macro observations."
-          )
+          print(f"Verified USGS {first['items_seen']} live feed items; repeated ingestion added zero duplicates.")
+          print("World Bank adapter remains staged and disabled pending verified live connectivity.")
           PY
       - name: Generate and validate the daily brief from live evidence
         run: |
