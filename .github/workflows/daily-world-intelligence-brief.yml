@@ -24,6 +24,16 @@ jobs:
           python-version: "3.12"
       - name: Validate source registry
         run: python -m world_intelligence.run --check
+      - name: Restore previous evidence store from private Supabase Storage
+        if: ${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != '' && secrets.SUPABASE_BACKUP_BUCKET != '' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_BACKUP_BUCKET: ${{ secrets.SUPABASE_BACKUP_BUCKET }}
+        run: python -m world_intelligence.supabase_backup restore --store state-world-intelligence
+      - name: Note persistence configuration
+        if: ${{ secrets.SUPABASE_URL == '' || secrets.SUPABASE_SERVICE_ROLE_KEY == '' || secrets.SUPABASE_BACKUP_BUCKET == '' }}
+        run: echo "Supabase persistence is not configured; this run will only publish a 14-day GitHub artifact."
       - name: Collect enabled public sources
         run: |
           python -m world_intelligence.run \
@@ -51,6 +61,13 @@ jobs:
       - name: Create integrity-checked evidence backup
         run: |
           python -m world_intelligence.backup export --store state-world-intelligence --archive output/evidence-store.zip
+      - name: Persist latest evidence backup to private Supabase Storage
+        if: ${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != '' && secrets.SUPABASE_BACKUP_BUCKET != '' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_BACKUP_BUCKET: ${{ secrets.SUPABASE_BACKUP_BUCKET }}
+        run: python -m world_intelligence.supabase_backup upload --archive output/evidence-store.zip
       - name: Publish brief and evidence snapshot
         uses: actions/upload-artifact@v4
         with:
