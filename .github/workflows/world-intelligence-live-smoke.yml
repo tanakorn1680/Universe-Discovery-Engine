@@ -54,3 +54,7 @@ jobs:
               f"{first['items_added']} initially stored and {second['items_added']} added on repeat."
           )
           PY
+      - name: Generate and validate the daily brief from live evidence
+        run: |
+          python -m world_intelligence.health --store /tmp/universe-usgs-live-smoke
+          python -m world_intelligence.briefing --store /tmp/universe-usgs-live-smoke
