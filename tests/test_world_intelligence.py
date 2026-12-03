@@ -118,7 +118,7 @@ class WorldIntelligenceTests(unittest.TestCase):
     def test_bot_candidate_is_valid_but_disabled(self):
         registry = Path(__file__).resolve().parents[1] / "config" / "sources.json"
         candidates = load_sources(registry)
-        bot = [source for source in candidates if source.source_id == "bot-daily-fx-rates"]
+        bot = [source for source in candidates if source.source_id == "bot-daily-fx-rates-legacy-rss"]
         self.assertEqual(len(bot), 1)
         self.assertFalse(bot[0].enabled)
         self.assertEqual(bot[0].url, "https://www.bot.or.th/App/RSS/fxrate-all.xml")

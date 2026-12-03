@@ -6,11 +6,13 @@ on:
     paths:
       - 'world_intelligence/**'
       - 'tests/test_world_intelligence.py'
+      - 'config/sources.json'
       - '.github/workflows/world-intelligence-validation.yml'
   pull_request:
     paths:
       - 'world_intelligence/**'
       - 'tests/test_world_intelligence.py'
+      - 'config/sources.json'
       - '.github/workflows/world-intelligence-validation.yml'
   workflow_dispatch:
 
