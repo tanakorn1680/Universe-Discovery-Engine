@@ -7,15 +7,24 @@ import json
 import os
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 API_HOSTS = {"gateway.api.bot.or.th"}
 MAX_JSON_BYTES = 5 * 1024 * 1024
 USER_AGENT = "UniverseIntelligenceBot/0.3 (read-only public-data client)"
 
 
+class _DenyRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _open_no_redirect(request, timeout):
+    return build_opener(_DenyRedirects()).open(request, timeout=timeout)
+
+
 def fetch_json(url: str, params: dict | None = None, api_key: str | None = None,
-               environ=None, timeout: int = 15, opener=urlopen) -> dict | list:
+               environ=None, timeout: int = 15, opener=_open_no_redirect) -> dict | list:
     """Fetch JSON over HTTPS using a secret Authorization header.
 
     The allowlist prevents accidental credential disclosure to arbitrary hosts.
