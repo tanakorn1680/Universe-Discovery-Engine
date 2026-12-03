@@ -25,7 +25,8 @@ class BotExchangeTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["external_id"], "2026-12-01:USD")
         self.assertEqual(Decimal(rows[0]["rates"]["mid_rate"]), Decimal("33.9925000"))
-        self.assertEqual(rows[0]["unit"], "THB per 1 unit of foreign currency")
+        self.assertEqual(rows[0]["unit"], "THB per 1 USD")
+        self.assertEqual(rows[0]["quote_units"], 1)
 
     def test_normalizes_currency_quote_units(self):
         payload = {"result": {"data": {"data_detail": [
