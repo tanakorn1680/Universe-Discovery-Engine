@@ -12,6 +12,17 @@
       "update_interval_minutes": 5
     },
     {
+      "source_id": "world-bank-thailand-macro-indicators",
+      "url": "https://api.worldbank.org/v2/country/TH/indicator/NY.GDP.MKTP.KD.ZG;FP.CPI.TOTL.ZG;SL.UEM.TOTL.ZS",
+      "publisher": "World Bank",
+      "domain": "thai-economy-and-labor",
+      "license": "World Bank datasets have dataset-specific terms; review the World Bank Terms of Use and dataset metadata before redistribution. Attribution required where applicable.",
+      "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api",
+      "enabled": true,
+      "update_interval_minutes": 1440
+    },
+    {
       "source_id": "bot-daily-fx-rates-legacy-rss",
       "url": "https://www.bot.or.th/App/RSS/fxrate-all.xml",
       "publisher": "Bank of Thailand",
