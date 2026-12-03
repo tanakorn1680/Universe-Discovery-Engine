@@ -54,7 +54,7 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Conservative entity linking now matches curated aliases in stored feed titles/descriptions and rejects ambiguous aliases. An explicit offline command (`python -m world_intelligence.linking`) persists deterministic mentions with raw-evidence hashes and transformation/version lineage; repeated runs are idempotent. It identifies textual mentions only—not causation or semantic relationships. The catalog remains empty by default, and linking is intentionally separate from ingestion.
 - A bounded RSS/RDF/Atom ingestion foundation exists. The old BOT RSS endpoint returned HTTP 404 and remains retired.
 - Generic BOT JSON transport exists with secret-only Authorization, strict host allowlist, size/time bounds, and redirect denial.
-- A provisional BOT daily exchange-rate adapter and mocked schema tests now exist. The operation path/response shape are based on a third-party example because the official downloadable OpenAPI specification could not be extracted in this environment. This adapter is not production-verified and has not made a live request.
+- A provisional BOT daily exchange-rate adapter and mocked schema tests now exist. The official portal confirms the product, base listen path, daily operation, and Authorization header, but its downloadable OpenAPI query/response schema remains unavailable for verification. Default live requests are explicitly blocked until the contract is reviewed; mock-based tests remain available.
 - CI now discovers all `tests/test_*.py` modules.
 
 ## Next steps
