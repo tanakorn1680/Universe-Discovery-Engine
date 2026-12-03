@@ -75,8 +75,11 @@ class EntityCatalog:
         for entity in self.entities:
             for alias in entity.all_names():
                 # Longest-first ordering makes overlapping aliases deterministic.
+                # ASCII abbreviations need ASCII token boundaries (BOT must not
+                # match BOTanical or XBOT). Thai names are often concatenated
+                # without spaces, so match curated Thai phrases as substrings.
                 self._patterns.append((entity, alias, re.compile(
-                    r"(?<!\w)" + re.escape(alias) + r"(?!\w)", re.IGNORECASE
+                    re.escape(alias), re.IGNORECASE
                 )))
         self._patterns.sort(key=lambda item: (-len(item[1]), item[0].entity_id, item[1].casefold()))
 
@@ -127,6 +130,12 @@ class EntityCatalog:
                     raise ValueError(f"record item {field} must be text")
                 for entity, alias, pattern in self._patterns:
                     for match in pattern.finditer(value):
+                        if alias.isascii():
+                            left = value[match.start() - 1] if match.start() else ""
+                            right = value[match.end()] if match.end() < len(value) else ""
+                            if ((left and left.isascii() and (left.isalnum() or left == "_")) or
+                                    (right and right.isascii() and (right.isalnum() or right == "_"))):
+                                continue
                         mentions.append({
                             "entity_id": entity.entity_id,
                             "entity_type": entity.entity_type,
