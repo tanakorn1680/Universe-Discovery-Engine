@@ -54,7 +54,7 @@ class WorldBankTests(unittest.TestCase):
         self.assertEqual(first["items_seen"], 3)
         self.assertEqual(first["items_added"], 3)
         self.assertEqual(second["items_added"], 0)
-        self.assertEqual(calls[0][1], {"format": "json", "mrnev": 5, "per_page": 100})
+        self.assertEqual(calls[0][1], {"format": "json", "source": 2, "mrnev": 5, "per_page": 100})
         records = list((self.root / "store" / "records").glob("*.json"))
         self.assertEqual(len(records), 3)
         decoded = [json.loads(path.read_text()) for path in records]
