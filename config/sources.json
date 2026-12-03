@@ -1,6 +1,17 @@
 {
   "sources": [
     {
+      "source_id": "usgs-earthquakes-past-day",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.atom",
+      "publisher": "U.S. Geological Survey",
+      "domain": "earth-science-and-natural-hazards",
+      "license": "USGS-authored or produced data are generally U.S. public domain; retain attribution and verify third-party contributions where applicable.",
+      "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "documentation_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/atom.php",
+      "enabled": true,
+      "update_interval_minutes": 5
+    },
+    {
       "source_id": "bot-daily-fx-rates-legacy-rss",
       "url": "https://www.bot.or.th/App/RSS/fxrate-all.xml",
       "publisher": "Bank of Thailand",
