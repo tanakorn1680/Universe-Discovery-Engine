@@ -18,7 +18,7 @@ INDICATORS = {
 }
 
 
-def fetch_world_bank(url, params=None, timeout=20):
+def fetch_world_bank(url, params=None, timeout=45):
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname != API_HOST or parsed.username or parsed.password:
         raise ValueError("World Bank API URL must use the approved HTTPS host")
@@ -53,7 +53,7 @@ def ingest_world_bank(source: SourceSpec, store, fetcher=fetch_world_bank):
         return {"source_id": source.source_id, "items_seen": 0, "items_added": 0, "skipped": True}
     indicators = ";".join(INDICATORS)
     url = f"https://{API_HOST}/v2/country/TH/indicator/{indicators}"
-    payload = fetcher(url, {"format": "json", "mrnev": 5, "per_page": 100})
+    payload = fetcher(url, {"format": "json", "source": 2, "mrnev": 5, "per_page": 100})
     metadata, observations = payload
     if not isinstance(metadata, dict) or not isinstance(observations, list):
         raise ValueError("World Bank API returned no observation list")
