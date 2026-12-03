@@ -48,7 +48,7 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Never label correlation as causation or invent confidence/probabilities.
 
 ## Immediate implementation status
-- A local source-readiness diagnostic (`python -m world_intelligence.run --check`) reports enabled and disabled registry entries without network access. The official USGS past-day earthquake Atom feed is now configured as the first enabled source; endpoint reachability and a live end-to-end ingestion run remain unverified.
+- A local source-readiness diagnostic (`python -m world_intelligence.run --check`) reports enabled and disabled registry entries without network access. The official USGS past-day earthquake Atom feed is enabled and has passed a live GitHub Actions ingestion test: 200 records stored on the first run and zero duplicates on an identical repeat. A recurring scheduler and run-health summary are not yet implemented.
 - Feed item content is now versioned by normalized-content hash, preserving publisher corrections even when an item keeps the same external ID. A deterministic change detector compares successive versions and cites both evidence snapshots; it reports field-level differences without guessing why the source changed.
 - A first typed claim model distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
 - A first typed claim model now distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
@@ -59,7 +59,7 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - CI now discovers all `tests/test_*.py` modules.
 
 ## Next steps
-1. Run and verify one live USGS Atom ingestion, including raw snapshot provenance, normalized records, and repeat-run idempotency.
+1. Implement a conservative scheduled ingestion workflow and operational run-health summary; keep manual smoke test available for on-demand verification.
 2. Evaluate entity-linking precision on a reviewed corpus; keep catalog entries curated and avoid fuzzy matching until measured.
 3. If the user chooses to activate BOT, configure the key as a GitHub Actions secret and perform one bounded read-only request after contract verification.
 4. Verify raw snapshot provenance and normalized records.

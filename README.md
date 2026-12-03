@@ -31,7 +31,7 @@ The intended assistant checks supported sources on a schedule, processes changed
 
 ## First ingestion pilot
 
-A bounded RSS/RDF/Atom ingestion foundation now exists under `world_intelligence/`. The first enabled source is the official USGS past-day earthquake Atom feed, documented as updated every minute; the configured polling interval is five minutes. The legacy Bank of Thailand FX RSS endpoint remains disabled because a live GitHub Actions check returned HTTP 404 on 2026-12-03. BOT's replacement API still requires verification of its official request/response schema and credentials. Run `python -m world_intelligence.run --check` for a local registry check (no network), or `python -m world_intelligence.run` to attempt ingestion. See `STATUS.md` before enabling other sources.
+A bounded RSS/RDF/Atom ingestion foundation now exists under `world_intelligence/`. The first enabled source is the official USGS past-day earthquake Atom feed, documented as updated every minute; the configured polling interval is five minutes. The legacy Bank of Thailand FX RSS endpoint remains disabled because a live GitHub Actions check returned HTTP 404 on 2026-12-03. BOT's replacement API still requires verification of its official request/response schema and credentials. Run `python -m world_intelligence.run --check` for a local registry check (no network), or `python -m world_intelligence.run` to ingest. A manually triggered GitHub Actions smoke test has now fetched 200 live USGS items, stored 200 records on the first pass, and stored zero duplicates on an identical second pass. See `STATUS.md` before enabling other sources.
 
 ## Engineering standards
 - Preserve raw evidence immutably; version normalized records and transformations.
