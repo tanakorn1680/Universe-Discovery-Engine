@@ -1,49 +1,40 @@
-# Universe Discovery Engine
+# Universe Intelligence — Universe Discovery Engine
 
-ระบบค้นพบความรู้ รูปแบบ และความสัมพันธ์ใหม่จากข้อมูลหลายสาขา ตั้งสมมติฐานที่ตรวจสอบได้ ออกแบบและรันการทดลองอย่างทำซ้ำได้ แล้วเปลี่ยนข้อค้นพบที่ผ่านการตรวจสอบเป็นเครื่องมือ ข้อมูล โมเดล หรือผลงานที่ใช้งานจริง
+ระบบข่าวกรองโลกและผู้ช่วยตัดสินใจเพื่อการดำเนินชีวิต เปลี่ยนข้อมูลจากโลกจริงให้เป็นความเข้าใจ การคาดการณ์ ทางเลือก และการกระทำที่ตรวจสอบผลได้
 
-เป้าหมายหลักคือการค้นพบและสร้างสิ่งที่มีประโยชน์ ไม่ใช่ระบบค้นหาลูกค้าหรือระบบสแกนตลาด
+เป้าหมายไม่ใช่รวบรวมข่าวให้มากที่สุด แต่ช่วยให้ผู้ใช้เข้าใจความเปลี่ยนแปลง ค้นพบโอกาส มองเห็นความเสี่ยง และตัดสินใจได้ดีขึ้น ทั้งเรื่องรายได้ งาน ธุรกิจ การเงิน เทคโนโลยี สังคม สิ่งแวดล้อม วิทยาศาสตร์ และชีวิตประจำวัน
+
+## หลักการออกแบบ
+1. Evidence before opinion — แยกข้อเท็จจริง ข้อกล่าวอ้าง สมมติฐาน และการคาดการณ์
+2. Provenance by default — ข้อมูลสำคัญย้อนกลับไปยังแหล่งที่มา เวลา และวิธีแปลงได้
+3. Connect, don't merely collect — เชื่อมโยงเหตุการณ์และปัจจัยข้ามสาขา
+4. Forecasts must be testable — ระบุกรอบเวลา ความน่าจะเป็น สมมติฐาน และวัดผลย้อนหลัง
+5. Decisions are contextual — พิจารณาเป้าหมาย ทรัพยากร ข้อจำกัด และความเสี่ยง
+6. Action over noise — แจ้งเตือนเฉพาะสิ่งที่มีนัยสำคัญ
+7. Human authority — ไม่ใช้จ่ายเงิน ติดต่อบุคคล หรือทำสิ่งย้อนกลับไม่ได้โดยไม่ได้รับอนุญาต
 
 ## Architecture
-อ่าน VISION.md และ UNIVERSE_DISCOVERY_ARCHITECTURE.md สำหรับเป้าหมายและสถาปัตยกรรมหลัก
+World Observation → Evidence & Knowledge → Intelligence & Discovery → Forecasting & Simulation → Decision Intelligence → Personal Assistant → Feedback & Learning
 
-1. Ingestion — รับข้อมูลสาธารณะจากหลายสาขา โดยเก็บแหล่งที่มาและสิทธิ์การใช้งาน
-2. Evidence Store — เก็บข้อมูลดิบและข้อมูลที่แปลงแล้วอย่างตรวจสอบย้อนหลังได้
-3. Knowledge Layer — เชื่อมโยงแนวคิด วิธีการ ผลการสังเกต และหลักฐาน
-4. Discovery — ตรวจหารูปแบบ ความผิดปกติ ความขัดแย้ง และช่องว่างความรู้
-5. Hypothesis — สร้างสมมติฐานที่ทดสอบและหักล้างได้
-6. Experiment — ออกแบบการทดลอง มี baseline, controls และงบประมาณ
-7. Validation — ทำซ้ำ ทดสอบกับข้อมูลที่กันไว้ และวิเคราะห์ความไว
-8. Artifacts — ส่งมอบโค้ด ชุดข้อมูล โมเดล อัลกอริทึม หรือต้นแบบ
-9. Learning — บันทึกผลสำเร็จและความล้มเหลวเพื่อกำหนดการค้นคว้ารอบต่อไป
+รายละเอียดอยู่ใน VISION.md, UNIVERSE_DISCOVERY_ARCHITECTURE.md, PRODUCT_SPEC.md, ROADMAP.md และ STATUS.md
 
-## Existing components
+## Existing assets to preserve
+- engine.py: scientific simulation backend for Ising 2D, Potts q=3, and noisy cellular automata (PCA).
+- Event-sourced state, content-addressed artifacts, resumability, hash verification, deterministic execution, and self-tests.
+- Existing scientific state and reports.
+- practical/: optional legacy research/scanning module; not the central product.
 
-### Scientific experiment core
-engine.py เป็น backend การทดลองเชิงจำลองในโดเมน Ising 2D, Potts q=3 และ noisy cellular-automata family (PCA)
+The scientific engine remains a specialist experiment backend. It is not the world-intelligence system itself. Do not replace or rewrite it as part of this transition.
 
-คำสั่งที่รองรับ:
-- python engine.py plan
-- python engine.py work --budget-seconds 600
-- python engine.py analyze
-- python engine.py verify
-- python engine.py status
-- python engine.py selftest --quick
+## Delivery model
+The intended assistant checks supported sources on a schedule, processes changed information, and sends a concise daily brief, urgent alerts only when justified, and weekly trend reviews. Hourly checks are a monitoring cadence, not a promise of hourly messages. Source update frequency, terms, reliability, and cost determine polling.
 
-เลือกโดเมนด้วย DE_MISSION=ising|potts3|pca ตามที่ engine รองรับ
-
-### Legacy practical scanner
-โฟลเดอร์ practical/ มีตัวทดลองเดิมสำหรับสแกน GitHub Issues และ Hacker News เพื่อประเมินปัญหา/ตลาด งานนี้ถูกเก็บไว้เป็นโมดูลรอง ไม่ใช่แกนหลักของ Universe Discovery Engine
-
-Workflow practical-discovery เปลี่ยนเป็น manual-only เพื่อไม่ใช้รอบอัตโนมัติกับการสแกนตลาดที่ไม่ตรงเป้าหมาย
-
-## Current development priority
-ดู ROADMAP.md สำหรับลำดับการพัฒนา เป้าหมายถัดไปคือสร้าง evidence/knowledge/hypothesis layer ที่เชื่อมกับ scientific experiment core โดยไม่เขียนทับระบบเดิม
-
-## Engineering rules
-- Preserve provenance, content hashes, reproducibility, resumability, and event history.
-- Every hypothesis must specify evidence, alternative explanations, and a falsifiable test.
-- Every claimed discovery must be compared with a baseline and replicated where feasible.
-- Keep raw data immutable; transformations are versioned.
-- Respect dataset licenses and source terms.
-- No revenue, novelty, or scientific claim without supporting evidence.
+## Engineering standards
+- Preserve raw evidence immutably; version normalized records and transformations.
+- Record source identity, retrieval time, event/publication time, license/terms, checksum, and lineage.
+- Never turn an unverified claim into a fact.
+- Keep uncertainty, counter-evidence, and negative results.
+- Evaluate forecasts against baselines and actual outcomes.
+- Minimize personal data; do not ingest sensitive data by default.
+- Respect source terms, privacy, budgets, and access controls.
+- A milestone is complete only when a real end-to-end workflow runs and its utility is measured.

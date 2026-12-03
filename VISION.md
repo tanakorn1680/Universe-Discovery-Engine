@@ -1,54 +1,85 @@
-# Universe Discovery Engine — Vision
+# Universe Intelligence — Vision
 
 ## Mission
-สร้างระบบค้นพบความรู้ รูปแบบ ความสัมพันธ์ และวิธีแก้ปัญหาใหม่จากหลักฐานที่ตรวจสอบได้ โดยทำงานต่อเนื่อง สะสมองค์ความรู้ และเปลี่ยนข้อค้นพบเป็นผลลัพธ์ที่นำไปใช้ได้จริง
+สร้างระบบข่าวกรองโลกและผู้ช่วยตัดสินใจเพื่อการดำเนินชีวิต ซึ่งเฝ้าสังเกตข้อมูลจากหลายสาขา ทำความเข้าใจความเปลี่ยนแปลง เชื่อมโยงเหตุการณ์ ค้นหาโอกาสและความเสี่ยง คาดการณ์สถานการณ์ และช่วยเลือกแนวทางที่เหมาะสมกับเป้าหมายและข้อจำกัดของผู้ใช้
 
-เป้าหมายหลักคือ discovery and invention ไม่ใช่การสแกนหาลูกค้า การรวบรวมไอเดียธุรกิจ หรือการสร้างรายงานจำนวนมาก รายได้เป็นผลลัพธ์ที่อาจเกิดจากการนำสิ่งที่ค้นพบไปใช้ ไม่ใช่เกณฑ์กำหนดทุกการค้นคว้า
+ระบบต้องทำให้ผู้ใช้ใช้ชีวิตได้อย่างมีข้อมูลมากขึ้น ไม่ใช่รับข่าวมากขึ้น เป้าหมายคือเพิ่มคุณภาพการตัดสินใจ ลดความเสี่ยงที่หลีกเลี่ยงได้ ค้นพบโอกาสที่มีหลักฐาน และช่วยลงมือทำอย่างมีเหตุผล
 
-## Required capabilities
-1. Collect reusable evidence from multiple disciplines and public, legally accessible sources.
-2. Preserve raw inputs, provenance, licenses, timestamps, and reproducible transformations.
-3. Build connected knowledge of concepts, entities, methods, observations, and relationships.
-4. Detect patterns, anomalies, contradictions, unexplained results, and knowledge gaps across datasets and disciplines.
-5. Generate explicit, falsifiable hypotheses with supporting evidence and competing explanations.
-6. Rank hypotheses by novelty, evidence quality, testability, potential impact, and resource cost.
-7. Design controlled computational or analytical experiments, including baselines and null hypotheses.
-8. Execute experiments reproducibly in bounded, isolated environments.
-9. Validate results with holdout data, replication, sensitivity analysis, and statistical controls.
-10. Turn supported discoveries into reusable datasets, algorithms, software, models, prototypes, or technical methods.
-11. Feed verified results and failures back into the knowledge base.
+## What it is
+- A personal world-intelligence assistant.
+- A cross-domain evidence and knowledge system.
+- A continuous monitor that detects meaningful changes.
+- A forecasting and scenario-analysis system whose predictions are scored.
+- A decision-support tool that compares actions under uncertainty.
+- A learning system that measures whether reports and recommendations were useful.
+
+## What it is not
+- Not a generic news aggregator or notification firehose.
+- Not an oracle that claims to know the future.
+- Not an autonomous agent allowed to spend money, trade, contact people, or make irreversible decisions.
+- Not a substitute for professional medical, legal, or financial advice.
+- Not a system that treats correlation, popularity, or AI confidence as proof.
+
+## Core reasoning principles
+1. Systems thinking: model interactions, feedback loops, delays, dependencies, and unintended consequences.
+2. Scientific method: distinguish observations from claims and hypotheses; seek disconfirming evidence.
+3. Bayesian reasoning: update confidence as evidence changes; represent uncertainty explicitly.
+4. Causal inference: do not infer causation from correlation; identify confounders and alternatives.
+5. Decision theory: compare expected outcomes, downside risk, reversibility, and opportunity cost.
+6. Operations research: allocate limited time, money, attention, and compute efficiently.
+7. Behavioral science: account for cognitive bias, incentives, and human behavior.
+8. Network science: analyze dependencies, influence paths, and propagation of shocks.
+9. Pragmatism: evaluate knowledge by whether it improves real decisions or solves problems.
+10. Epistemic humility: state what is unknown, what would change the conclusion, and when not to act.
+
+## Domains
+The system is domain-open but should expand deliberately:
+- Personal economy, cost of living, employment, skills, and income opportunities.
+- Business, markets, supply chains, and technology adoption.
+- Science, engineering, medicine and public-health information with strict evidence and safety boundaries.
+- Government policy, law, public services, and geopolitics.
+- Environment, weather, climate, hazards, and natural resources.
+- Local events, infrastructure, transport, and community conditions.
+- Education, productivity, tools, and practical problem solving.
+
+Domains are adapters and knowledge vocabularies, not isolated intelligence silos. Cross-domain links are central.
 
 ## Core architecture
-- Ingestion: pluggable adapters for open scientific datasets, papers, technical repositories, benchmarks, and other public data.
-- Evidence store: immutable raw snapshots, normalized records, provenance, license metadata, and content hashes.
-- Knowledge layer: entities, concepts, methods, observations, and typed relationships with source references.
-- Discovery layer: cross-domain linking, anomaly detection, clustering, contradiction detection, and gap analysis.
-- Hypothesis ledger: falsifiable claims, evidence, alternatives, confidence, and test criteria.
-- Experiment planner: chooses experiments by expected information gain, impact, feasibility, and compute budget.
-- Execution and validation: reproducible jobs, controls, baselines, replication, and statistical checks.
-- Artifact and utility layer: versioned code, datasets, models, prototypes, and measured outcomes.
-- Learning loop: updates knowledge and priorities from successful and failed experiments.
+1. World Observation — source registry, scheduled polling, change detection, and event intake.
+2. Evidence & Knowledge — immutable source snapshots, normalized observations, claims, entities, events, relationships, and temporal history.
+3. Intelligence & Discovery — deduplication, trend/change detection, anomalies, contradictions, causal analysis, risks, opportunities, and knowledge gaps.
+4. Forecasting & Simulation — forecast questions, time horizons, scenarios, probabilities, baselines, and backtesting.
+5. Decision Intelligence — objectives, constraints, alternatives, expected utility, downside, reversibility, and recommended next actions.
+6. Personal Assistant — daily brief, urgent alerts, weekly review, explanations, and user feedback.
+7. Feedback & Learning — forecast scoring, recommendation outcomes, source-quality updates, and priority adjustment.
 
-## Existing scientific core
-The existing Ising, Potts, and noisy cellular-automata engine is retained as a domain-specific simulation backend. Its event-sourced state, deterministic artifacts, resumability, hash verification, and self-tests are valuable infrastructure.
+## Evidence and forecast standards
+- Preserve source, publication/event time, retrieval time, license/terms, checksum, and transformation lineage.
+- Distinguish fact, observation, claim, inference, hypothesis, forecast, recommendation, and outcome.
+- Attach evidence and counter-evidence to material conclusions.
+- Forecasts specify the question, target, horizon, resolution criteria, probability, assumptions, and timestamp.
+- Evaluate calibration and accuracy against simple baselines; retain misses and revisions.
+- Display confidence only when it has a defined basis. Do not invent numerical probabilities.
+- Report stale, incomplete, conflicting, or low-quality data explicitly.
 
-It is not, by itself, a general discovery system. It must become one experimental domain called by a broader discovery and hypothesis workflow.
+## Personalization and privacy
+Personal context is optional, explicit, minimal, and user-controlled. Store goals and constraints only when needed. Sensitive health, financial, identity, or relationship data must not be collected by default. Separate general world knowledge from user-specific context and apply access controls.
 
-## Decision principles
-- Evidence and reproducibility over novelty claims.
-- Useful discoveries over activity metrics.
-- Cross-domain discovery over one fixed topic or market.
-- Falsifiable experiments over speculative explanations.
-- Preserve negative results; do not silently discard failed hypotheses.
-- Do not label correlation as causation.
-- Respect source licenses, privacy, compute budgets, and data integrity.
-- No uncontrolled self-modifying code or unsupervised external side effects.
-- Human approval for paid resources, external communication, deployment, or irreversible actions.
+## Autonomy and safety
+The system may retrieve permitted public data, deduplicate, summarize, detect changes, and prepare analysis within bounded budgets. It must not bypass access controls, violate licenses, execute arbitrary downloaded code, place trades, spend money, contact people, publish externally, or perform irreversible actions without explicit approval.
+
+For high-impact medical, legal, financial, or safety matters, provide sources, uncertainty, conservative next steps, and recommend qualified professionals where appropriate.
 
 ## Success measures
-A system is progressing only when it produces verifiable outputs: a replicated pattern beyond baseline; a validated hypothesis with limits; a reusable dataset or pipeline; an algorithm or model that beats a defined baseline; a useful prototype with measured improvement; or a negative result that prevents future waste.
+- Source coverage and freshness for selected use cases.
+- Provenance completeness and data quality.
+- Alert precision and missed important events.
+- Forecast calibration and performance versus baseline.
+- Decision usefulness and user-confirmed outcomes.
+- Time saved, avoidable cost/risk reduced, and validated opportunities discovered.
+- Reproducibility, reliability, and operating cost.
 
-Sources scanned, records collected, workflow runs, and reports generated are operational metrics, not discovery success.
+Downloads, number of sources, generated reports, AI calls, and workflow counts are diagnostics only.
 
 ## Long-term loop
-Ingest → Connect Knowledge → Detect Gaps/Patterns → Form Hypotheses → Design Experiments → Execute → Validate/Replicate → Produce Artifacts → Measure Utility → Learn → Repeat
+Observe → Preserve → Understand → Connect → Detect → Explain → Forecast → Compare Actions → Recommend → Learn from Outcomes → Repeat.

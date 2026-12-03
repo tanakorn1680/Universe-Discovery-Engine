@@ -1,65 +1,99 @@
-# Roadmap — Universe Discovery Engine
+# Roadmap — Universe Intelligence
 
-## Current assessment (2026-12-02)
-The repository contains a substantial, reproducible simulation backend, but it does not yet contain a general cross-domain discovery loop.
+## Strategic direction
+Evolve Universe Discovery Engine into a Personal World Intelligence and Decision Support System: observe the world, preserve evidence, connect knowledge, detect meaningful changes, forecast testable outcomes, compare actions, and learn from real outcomes.
 
-### Retain
-- engine.py: Ising 2D, Potts q=3, noisy cellular-automata experiments.
-- Event-sourced state, content-addressed artifacts, resumability, hash verification, and self-tests.
-- Existing scientific outputs and state directories.
-- practical/ scanner as an optional legacy research module; do not treat its market leads as discoveries.
+The product is a useful personal intelligence assistant, not a high-volume news feed or unrestricted autonomous agent.
 
-### De-emphasize
-- GitHub issue ranking and Hacker News purchase-language scanning.
-- Market-validation queues as the main project output.
-- More regex filters, dashboards, or workflow counts without increasing discovery capability.
+## Preserve existing assets
+- Keep engine.py, Ising/Potts/PCA simulations, event sourcing, deterministic artifacts, resumability, hash verification, and self-tests.
+- Keep scientific reports and state directories.
+- Keep practical/ as optional legacy research functionality, not the central workflow.
+- Do not rewrite the scientific engine as part of this transition.
 
-## Immediate scientific target — before expanding to more domains
+## M0 — Product and architecture alignment
+- Align README, VISION, technical architecture, product specification, and roadmap.
+- Define daily brief, urgent alert, weekly review, and on-demand query contracts.
+- Set privacy, autonomy, source licensing, and resource-budget rules.
+- Define measurable end-to-end acceptance criteria.
 
-The existing reports already provide a concrete testable lead: four noisy-CA rules (7, 8, 23, 24) show transition-like behavior at larger sizes, but their scaling estimates are broad/unstable and are not evidence of a new universality class. The report itself notes that symmetric rules are expected to fall in the Ising class. Treat these as unresolved anomalies, not discoveries.
+Exit gate: core docs agree on one mission and distinguish implemented capabilities from planned capabilities.
 
-The next high-value experiment is to independently validate these four candidates against the 28 non-candidate rules and Ising/Potts controls. Use a separately implemented reference path, more independent seeds, larger-size checks, finite-size scaling diagnostics, and null/control rules. Record whether each candidate is (a) consistent with Ising, (b) a finite-size/statistical artifact, (c) a different transition, or (d) inconclusive. Do not broaden the project or announce novelty until this gate is passed.
+## M1 — Evidence foundation
+- Define versioned schemas for sources, snapshots, observations, claims, entities, events, relations, and transformations.
+- Preserve immutable raw snapshots with canonical source ID, retrieval/publication/event timestamps, license/terms, checksum, and lineage.
+- Add normalization, deduplication, freshness, and quality checks.
+- Start with a small source registry and a limited set of reliable public sources.
+- Test provenance, idempotency, deduplication, malformed data, source failure, and schema migration.
 
-## Milestones (ordered)
+Exit gate: a real public source can be ingested twice without duplicate records; every normalized item traces to its original snapshot and license metadata.
 
-### M0 — Correct direction and protect assets
-- Align README, VISION, and ROADMAP with the actual mission.
-- Preserve the scientific core and existing artifacts.
-- Stop scheduled market-scanning runs; keep the legacy workflow manually callable.
-- Establish explicit success criteria for a discovery.
+## M2 — Knowledge and intelligence
+- Build typed entities/events/claims and temporal relationships.
+- Detect event clusters, changes, trends, anomalies, contradictions, and knowledge gaps.
+- Add source corroboration and counter-evidence tracking.
+- Generate risk and opportunity candidates with transparent reasons.
+- Begin with interpretable statistical methods and simple baselines.
 
-### M1 — Evidence and knowledge foundation
-- Define a versioned, domain-neutral schema for sources, datasets, observations, methods, entities, relations, and claims.
-- Build immutable raw snapshots with source URL, retrieval time, license, checksum, and transformation lineage.
-- Add a searchable local index without copying unsupported claims into facts.
-- Test provenance, deduplication, schema migration, and integrity.
+Exit gate: demonstrate cross-source analysis on real data, with traceable evidence, deduplication, limitations, and reviewed false positives.
 
-### M2 — Hypothesis generation
-- Build detectors for anomalies, recurring structures, cross-dataset relationships, contradictions, and unexplained residuals.
-- Require each candidate hypothesis to contain a falsifiable statement, supporting evidence, alternatives, expected observations, and a proposed test.
-- Rank by novelty, evidence quality, testability, potential impact, and compute/data cost.
+## M3 — First useful bot
+- Build a daily briefing from the evidence and intelligence ledger.
+- Add source links, timestamps, data-age warnings, and concise action implications.
+- Add duplicate suppression and a user feedback path.
+- Deliver to one approved test channel.
+- Add quiet-hours and urgent-alert policy; do not send hourly noise.
 
-### M3 — Experiment orchestration
-- Define a domain-adapter interface so the existing Ising/Potts/PCA engine becomes one backend among multiple experiment types.
-- Add experiment specifications, baselines, null models, controls, deterministic seeds, resource budgets, and result schemas.
-- Support reproducible execution, resume, and artifact verification.
+Exit gate: a scheduled end-to-end report is delivered reliably over a defined pilot period and receives useful user feedback.
 
-### M4 — Validation and learning
-- Add holdout evaluation, replication, sensitivity analysis, and multiple-testing controls where applicable.
-- Record positive and negative outcomes.
-- Update hypothesis priorities based on predictive and replication performance, not unverified confidence scores.
+## M4 — Forecasting
+- Define resolvable forecast questions and explicit horizons.
+- Store forecast versions, probabilities, assumptions, evidence cutoff, and resolution criteria.
+- Establish naive and domain-specific baselines.
+- Add temporal backtesting, calibration, and proper scoring.
+- Begin with a narrow domain where enough historical data exists.
 
-### M5 — Useful outputs
-- Convert validated discoveries into reusable datasets, code, models, methods, or working prototypes.
-- Measure improvement against a baseline and document limitations.
-- Explore deployment or monetization only when a specific artifact demonstrates real utility.
+Exit gate: demonstrate forecasts evaluated against a baseline on a temporally valid holdout; publish misses and uncertainty.
+
+## M5 — Decision intelligence
+- Represent user-approved objectives, constraints, and resources.
+- Compare realistic alternatives including wait/no action.
+- Evaluate expected benefit, downside, reversibility, opportunity cost, and sensitivity to assumptions.
+- Generate practical next steps and explain trade-offs.
+- Require human approval for consequential actions.
+
+Exit gate: complete a documented decision case where the recommendation is traceable, useful, and evaluated against user feedback/outcome.
+
+## M6 — Cross-domain expansion and continuous learning
+- Add domains based on demonstrated user value and source quality.
+- Connect events and drivers across domains.
+- Track forecast quality, alert precision, source reliability, and recommendation usefulness.
+- Reprioritize monitoring based on measured value, not volume.
+- Turn validated findings into tools, models, datasets, or products when utility is demonstrated.
+
+Exit gate: multiple domains contribute to one coherent analysis without collapsing evidence quality or creating unmanageable alert noise.
+
+## Architecture principles
+- Modular monolith first; split services only when justified.
+- PostgreSQL-first; add graph/vector/queue infrastructure only when evaluated need exists.
+- Immutable raw evidence; versioned derived data.
+- One shared evidence and event ledger across domains.
+- Human approval for external side effects, payments, trades, and irreversible operations.
+- No uncontrolled self-modifying code or arbitrary external code execution.
+- Never label correlation as causation.
+- Never invent confidence or probabilities.
 
 ## Definition of done
-A milestone is not complete because files or workflows were added. It is complete only when tests pass; an end-to-end example runs on real, legally usable data; provenance and reproducibility checks pass; output includes a falsifiable claim and measurable result; and limitations/failed alternatives are recorded.
+A milestone is complete only when a real end-to-end use case runs on legally usable data, automated tests pass, provenance and repeatability are demonstrated, failure modes and resource costs are known, and output provides measurable user utility.
 
-## Execution policy
-- Do not expand market-scanning features unless explicitly reclassified as one optional data adapter.
-- Do not modify the scientific core in bulk; use small tested changes.
-- No uncontrolled self-modifying code.
-- Human approval is required for paid APIs, external messages, public deployment, or irreversible actions.
-- Prefer one complete end-to-end discovery over many disconnected subsystems.
+Operational counts such as sources scanned, records ingested, reports generated, and workflow runs are diagnostics, not success criteria.
+
+## Immediate next implementation task
+Build M1's smallest vertical slice:
+1. Source registry contract.
+2. One reliable public source connector.
+3. Immutable snapshot and provenance record.
+4. Normalized record with deduplication.
+5. Integration tests for repeated ingestion and source failure.
+
+Do not build the full folder tree, dashboard, agent swarm, or hourly alerting before this slice works.
