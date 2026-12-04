@@ -57,8 +57,8 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Current production brief combines operational source health, earthquake observations, and a national CPI summary; it is still not a multi-domain intelligence assistant or a personalized decision engine.
 
 ## Next steps
-1. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
-2. Evaluate freshness, revisions, units, missingness, and cross-source agreement before drawing economic conclusions.
+1. NSO discovery: official registry dataflows identified (`DF_02NUM1_LFS` v1.2 unemployment count, `DF_02AWE` v1.1 average wages, `DF_02EMP_POPR` v1.0 employment-to-population ratio). Exact DSD dimensions, OSHUB access contract, and dataset licence remain unverified; the legacy DWS API guide explicitly requires a registered access token. See `docs/NSO_LABOUR_DATA_READINESS.md`. Do not add or enable an NSO source until those gates pass.
+2. Verify a small live NSO response and normalize only after dimensions, frequency, units, revision flags, and reuse terms are confirmed. Then evaluate freshness, missingness, and cross-source agreement before drawing economic conclusions.
 3. Add cross-source trend/anomaly analysis with evidence citations and reviewed false-positive rates.
 4. Add useful opportunity/risk assessments only after multiple independent data sources support them; keep human approval for consequential decisions.
 5. Implement bounded backup history/retention after the single latest-object workflow has been stable.
