@@ -58,10 +58,10 @@ def fetch_tpso_json(url, method="GET", body=None, timeout=20):
 def _master_types(payload):
     if isinstance(payload, list):
         types = payload
-    elif isinstance(payload, dict) and isinstance(payload.get("type"), list):
-        types = payload["type"]
+    elif isinstance(payload, dict) and isinstance(payload.get("types"), list):
+        types = payload["types"]
     else:
-        raise ValueError("TPSO master-data response has an unexpected type collection")
+        raise ValueError("TPSO master-data response has an unexpected types collection")
     if not types or any(not isinstance(item, dict) for item in types):
         raise ValueError("TPSO master-data response contains no valid type entries")
     return types
@@ -69,14 +69,16 @@ def _master_types(payload):
 
 def _latest_period(master):
     candidates = []
-    for region in _master_types(master):
-        periods = region.get("dataAvailablePeriods")
+    _master_types(master)
+    if isinstance(master, dict) and isinstance(master.get("dataAvailablePeriods"), list):
+        period_groups = [master["dataAvailablePeriods"]]
+    else:
+        period_groups = [region.get("dataAvailablePeriods", []) for region in _master_types(master)]
+    for periods in period_groups:
         if not isinstance(periods, list):
             continue
         for period in periods:
-            if not isinstance(period, dict):
-                continue
-            if period.get("periodType") != "month":
+            if not isinstance(period, dict) or period.get("periodType") != "month":
                 continue
             year, month, base = period.get("endYear"), period.get("endPeriod"), period.get("yearBase")
             if all(isinstance(value, int) and not isinstance(value, bool) for value in (year, month, base)):
