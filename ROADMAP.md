@@ -57,10 +57,11 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Current production brief combines operational source health, earthquake observations, and a national CPI summary; it is still not a multi-domain intelligence assistant or a personalized decision engine.
 
 ## Next steps
-1. NSO discovery: official registry dataflows identified (`DF_02NUM1_LFS` v1.2 unemployment count, `DF_02AWE` v1.1 average wages, `DF_02EMP_POPR` v1.0 employment-to-population ratio). Exact DSD dimensions, OSHUB access contract, and dataset licence remain unverified; the legacy DWS API guide explicitly requires a registered access token. See `docs/NSO_LABOUR_DATA_READINESS.md`. Do not add or enable an NSO source until those gates pass.
-2. Verify a small live NSO response and normalize only after dimensions, frequency, units, revision flags, and reuse terms are confirmed. Then evaluate freshness, missingness, and cross-source agreement before drawing economic conclusions.
-3. Add cross-source trend/anomaly analysis with evidence citations and reviewed false-positive rates.
-4. Add useful opportunity/risk assessments only after multiple independent data sources support them; keep human approval for consequential decisions.
-5. Implement bounded backup history/retention after the single latest-object workflow has been stable.
+1. Pause the NSO SDMX route. Its legacy observation API requires a registered token, and the current research did not establish a verified observation endpoint. Reconsider NSO only if a directly downloadable public resource is found with clear terms and a successful unauthenticated HTTPS smoke test.
+2. Use Thailand's Government Data Catalog as a discovery index only. The catalogue's Data API requires registration/API key; prefer direct public resource URLs and verify each publisher, licence, freshness, schema, and live availability independently. Do not build a blind crawler.
+3. Identify one additional Thai livelihood/economic dataset that passes the access and reuse gates, then run a bounded live fetch and repeat-run test before writing an adapter.
+4. Add cross-source trend/anomaly analysis only after at least two independent, fresh, provenance-complete datasets are operational; cite evidence and measure false positives.
+5. Add useful opportunity/risk assessments only after multiple independent sources support them; keep human approval for consequential decisions.
+6. Implement bounded backup history/retention after the single latest-object workflow has been stable.
 
 Do not build dashboards, agent swarms, or hourly alerts before the evidence coverage and daily workflow demonstrate user value.

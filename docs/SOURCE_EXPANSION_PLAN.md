@@ -2,7 +2,7 @@
 
 ## Why this is the next milestone
 
-The remote evidence store now has a successful end-to-end continuity test. The next bottleneck is coverage: the current scheduled brief has one enabled live source (USGS earthquakes), while the World Bank and legacy BOT RSS sources are disabled. An earthquake-only brief cannot support useful conclusions about income, employment, prices, business conditions, or practical opportunities.
+The remote evidence store has a successful end-to-end continuity test. The current scheduled brief has two enabled live sources: USGS earthquakes and TPSO national CPI. This is enough to validate the ingestion and briefing pipeline, but not enough to make broad claims about Thailand's economy, jobs, income, business conditions, or practical opportunities. The next source must add genuinely independent decision value, not just another feed.
 
 Do not enable a source merely because an API endpoint exists. Each source must pass contract, access, reuse-terms, live-response, provenance, normalization, and repeat-run checks.
 
@@ -11,14 +11,14 @@ Do not enable a source merely because an API endpoint exists. Each source must p
 | Priority | Publisher / dataset | What it can contribute | Access and verification | Current decision |
 |---|---|---|---|---|
 | 1 | Trade Policy and Strategy Office (TPSO), Consumer Price Index (CPI) | Monthly inflation and price-level trends; provincial CPI can later support regional cost-of-living context | Official API contract was live-verified from GitHub Actions: MasterData advertised national type `TG`, latest period 2569-10, base year 2566; monthly POST returned 175 rows. Adapter stored 175 rows and zero duplicates on repeat in ephemeral CI. The Thai Government Data Catalog lists this Thailand headline CPI dataset as Open Data Common (G0), public, and without access restrictions. | Enabled in production source registry with TPSO attribution; daily polling and 45-day content freshness threshold. Daily workflow ingestion and Supabase backup succeeded. |
-| 2 | National Statistical Office (NSO), SDMX-JSON | Labour-force, unemployment, employment, wages and household statistics | Official NSO documentation describes REST SDMX-JSON at `dws.nso.go.th`; it requires an access token. Dataset identifiers and dimension codes must be discovered from NSO metadata, not guessed. | High value, but requires token and dataset selection. |
-| 3 | Bank of Thailand (BOT), SDDS / real-sector indicators | GDP, employment, unemployment, wages and macro context | Official BOT pages aggregate economic and financial indicators and link to the underlying publishers. The provisional FX adapter remains fail-closed until its downloadable OpenAPI contract is verified. | Use as a source map; do not bypass the FX contract guard. |
-| 4 | Open Government Data Thailand / Government Data Catalog | Discovery of official datasets across agencies, including economy, labour and regional statistics | Official portal advertises dataset APIs and machine-readable formats. The catalogue has many datasets; each resource still needs independent publisher, freshness, schema and licence checks. | Build curated discovery, not blind bulk ingestion. |
+| 2 | Thailand Government Data Catalog (DGA) — curated individual resources | Discover official datasets for labour, household costs, agriculture, transport, tourism and regional activity | Catalogue is useful for discovery and exposes machine-readable resource metadata. The official Data API requires registration and an API key; do not assume it is anonymous. Individual resource downloads may have separate public HTTPS URLs and must be tested directly. | Discovery only. Select one resource manually by value, freshness, licence and unauthenticated live availability; no crawler. |
+| 3 | National Statistical Office (NSO), SDMX-JSON | Labour-force, unemployment, employment, wages and household statistics | Legacy observation API documentation explicitly requires a registered access token. Registry dataflow/DSD identifiers and provision agreements did not establish a verified observation endpoint or full dimension/codelist contract. | Paused. Reconsider only if a direct public file or documented no-auth HTTPS endpoint is found; no further endpoint guessing. |
+| 4 | Bank of Thailand (BOT), SDDS / real-sector indicators | Financial and real-sector context | Official pages are useful as a source directory. Legacy FX RSS returned HTTP 404; provisional FX adapter remains fail-closed pending official API contract and access verification. | Discovery only; do not implement until the exact contract and access path are verified. |
 
 ## Acceptance gates for each source
 
 1. **Publisher and contract:** official publisher page and API documentation identify the endpoint, method, parameters, response schema, and update cadence.
-2. **Access:** determine whether a key, registration, quota, or approval is required. Secrets must remain in GitHub Actions Secrets.
+2. **Access:** prefer no-auth public HTTPS downloads. If a source requires registration/API keys, do not make it a dependency by default; record the requirement and compare the benefit against the setup, quota, secret-management, and maintenance burden. Secrets must remain in GitHub Actions Secrets.
 3. **Reuse terms:** record explicit licence/terms or mark the source blocked pending clarification. Attribution alone is not a licence.
 4. **Live smoke test:** make one bounded read-only request from GitHub Actions; record status, response size, retrieval time, and schema validation without logging credentials.
 5. **Evidence lineage:** save immutable raw response, SHA-256, source metadata, normalized observations, period, unit, geography, and transformation version.
@@ -37,7 +37,10 @@ Do not generate income opportunities or recommendations from a single CPI series
 
 ## Sources reviewed
 
-- NSO API documentation: https://gis.nso.go.th/?page_id=984
+- NSO API documentation (legacy SDMX-JSON access requires registration/token): https://gis.nso.go.th/?page_id=984
+- Thailand Government Data Catalog: https://data.go.th/en/dataset
+- DGA Data API registration and token information: https://opend.data.go.th/register_api/
+- DGA Data API developer manual: https://data.go.th/uploads/page_images/2025-07-08-051605.3384232025-03-07-DATAGOTH3USERMANUAL.pdf
 - BOT real-sector indicator directory: https://www.bot.or.th/en/statistics/real-sector.html
 - BOT SDDS indicators: https://www.bot.or.th/en/statistics/sdds.html
 - TPSO CPI page: https://www.tpso.go.th/economic-data/consumer-price-index

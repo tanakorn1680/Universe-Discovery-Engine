@@ -31,16 +31,18 @@
 - The official CPI reports page lists national and regional CPI series and update dates; API documentation defines the monthly request and response fields. The dataset's Open Data Common (G0) licence and public/no-restriction access status are declared in the Thai Government Data Catalog.
 
 ## Thai data-source expansion
-- `docs/SOURCE_EXPANSION_PLAN.md` records source candidates and acceptance gates.
-- NSO SDMX labour/employment data remains a candidate; it requires an access token and verified dataflow/dimension metadata.
-- BOT real-sector pages and Thailand's open-data catalogue remain source directories; individual datasets require independent checks.
+- `docs/SOURCE_EXPANSION_PLAN.md` records source candidates and strict acceptance gates.
+- NSO's SDMX route is paused: the legacy observation API requires a registered token, and the public metadata work has not established a verified observation endpoint. Do not spend further engineering time on this route unless a directly downloadable public resource is found and passes the same gates.
+- Thailand's Government Data Catalog is a discovery index, not an automatic ingestion source. Its Data API requires user registration/API key; prefer individual public HTTPS resource downloads that can be tested without credentials. Do not build a catalogue-wide crawler.
+- BOT remains a source directory only; no BOT source is enabled until the exact official endpoint, access method, terms, and live schema are verified.
 
 ## Latest verification
-- Commit `4a0f4eda9ea73cc83da9bbcc9d5fa6a6ef39fac5`: validation workflow #135 (run `47261722989`) passed; all 94 tests passed.
-- Daily workflow #9 (run `47261475379`) completed successfully after restoring 297 files, ingesting 175 TPSO CPI rows and 4 new USGS observations, passing health checks, and uploading a 480-file archive (635,584 bytes) to Supabase.
+- Commit `9a986643b5a8c3a9a7ab6d6d623dea461426d5e7`: validation workflow #142 (run `47264123403`) passed; all 94 tests passed.
+- Latest confirmed production daily workflow #9 (run `47261475379`) restored 297 files, ingested 175 TPSO CPI rows and 4 new USGS observations, passed health checks, and uploaded a 480-file archive (635,584 bytes) to Supabase.
 - TPSO live adapter smoke run #11 (run `47261734184`) passed; 175 rows ingested, zero duplicates on repeat, and national CPI summary rendered with evidence lineage.
 
 ## Next engineering steps
-1. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
-2. Add cross-source trend/anomaly analysis only after at least two independent, fresh, provenance-complete datasets exist.
-3. Later add bounded historical backup retention and test recovery from a previous version.
+1. Find one additional Thai economic or livelihood dataset published as a directly downloadable public HTTPS resource, with explicit reuse terms and a useful update cadence. Reject sources that require undocumented endpoints, private credentials, or repeated manual exports.
+2. Run a bounded live fetch and repeat-run test before implementing a dedicated adapter; do not add generic catalog crawling.
+3. After a second independent, fresh, provenance-complete dataset is operational, add narrowly scoped cross-source trend/anomaly analysis and review false positives.
+4. Later add bounded historical backup retention and test recovery from a previous version.
