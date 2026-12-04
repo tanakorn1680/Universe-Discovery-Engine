@@ -67,7 +67,7 @@ class RevenueLedger:
         event_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
         envelope = {"event_id": event_id, **payload}
         path = self.root / (event_id + ".json")
-        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
         try:
             descriptor = path.open("xb")
         except FileExistsError:
