@@ -27,7 +27,7 @@ The guide explicitly states that an access token is required and must be obtaine
 
 Guide: https://gis.nso.go.th/?page_id=984
 
-NSO also identifies `https://oshub.nso.go.th/` as an SDMX API automation service and maintains a separate SDMX registry. Its exact public REST base path, authentication requirements, dataflow query syntax, response media type, and current availability have not yet been verified for this project. Do not assume the legacy `dws.nso.go.th` token rules apply to OSHUB, or that OSHUB is anonymously accessible.
+NSO also identifies `https://oshub.nso.go.th/` as an SDMX API automation service. The metadata registry itself exposes a documented SDMX REST web-service entry URL at `https://sdmx.nso.go.th/FusionMetadataRegistry/sdmx/v2/`; its web interface offers structure type, agency, data structure, SDMX version, and response-type selection. The registry UI also exposes a dataflow detail view with dimensions, measures, dataset/series/observation attributes, and a View Dataflow action. This establishes a supported metadata-discovery route, but does not establish the OSHUB observation-data endpoint or its authentication. OSHUB's public root could not be retrieved in this research pass. Do not assume the legacy `dws.nso.go.th` token rules apply to OSHUB, or that OSHUB is anonymously accessible. The next technical investigation should retrieve the `DF_02NUM1_LFS` and `DF_02AWE` structure definitions from the registry, then identify the matching registered data provider and observation-service contract before any request is attempted.
 
 ## Licence and freshness findings
 
@@ -55,6 +55,7 @@ Unemployment rate, number of unemployed people, employment-to-population ratio, 
 
 - NSO, SDMX-JSON API usage guide: https://gis.nso.go.th/?page_id=984
 - TNSO Metadata Registry, dataflow catalogue: https://sdmx.nso.go.th/FusionMetadataRegistry/data/overview.html
-- TNSO Metadata Registry, SDMX web-service/schema interface: https://sdmx.nso.go.th/FusionMetadataRegistry/webservice/schema.html
+- TNSO Metadata Registry, SDMX web-service/schema interface and REST entry URL: https://sdmx.nso.go.th/FusionMetadataRegistry/webservice/schema.html
+- TNSO Metadata Registry, dataflow detail interface: https://sdmx.nso.go.th/FusionMetadataRegistry/data/overview.html
 - NSO strategy document describing OSHUB SDMX automation services: https://www.nso.go.th/nsoweb/storage/ssmp_details_file/2026/20260713162856_41505.pdf
 - Government Data Catalog, NSO average monthly wages dataset and resource metadata: https://data.go.th/en/dataset/0706_02_0019
