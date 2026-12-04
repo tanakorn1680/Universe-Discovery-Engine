@@ -40,6 +40,13 @@ class SupabaseBackupTests(unittest.TestCase):
             SupabaseStorage("http://project.supabase.co", "key", "bucket")
         with self.assertRaises(ValueError):
             SupabaseStorage("https://user:pass@project.supabase.co", "key", "bucket")
+        for url in (
+            "https://project.supabase.co/storage/v1",
+            "https://project.supabase.co?redirect=1",
+            "https://project.supabase.co#fragment",
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                SupabaseStorage(url, "key", "bucket")
 
     def test_upload_uses_private_authenticated_upsert(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -62,8 +69,34 @@ class SupabaseBackupTests(unittest.TestCase):
         self.assertEqual(self.calls[-1][0].get_method(), "GET")
 
     def test_object_path_traversal_is_rejected(self):
-        with self.assertRaises(ValueError):
-            self.client._url("../escape.zip")
+        for path in ("../escape.zip", "folder//file.zip", "folder/./file.zip"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.client._url(path)
+
+    def test_download_returns_not_found_for_missing_remote_object(self):
+        import urllib.error
+
+        def missing(request, timeout=30):
+            raise urllib.error.HTTPError(request.full_url, 404, "missing", {}, None)
+
+        client = SupabaseStorage(
+            "https://project.supabase.co", "secret-test-key", "private-backups", missing
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result = client.download(Path(tmp) / "missing.zip")
+        self.assertTrue(result["not_found"])
+        self.assertFalse(result["downloaded"])
+
+    def test_download_rejects_oversized_remote_archive(self):
+        def oversized(request, timeout=30):
+            return FakeResponse(b"x" * (100 * 1024 * 1024 + 1))
+
+        client = SupabaseStorage(
+            "https://project.supabase.co", "secret-test-key", "private-backups", oversized
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                client.download(Path(tmp) / "oversized.zip")
 
     def test_credentials_are_detected_without_printing_them(self):
         with patch.dict(os.environ, {

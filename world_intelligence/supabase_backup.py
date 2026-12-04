@@ -15,6 +15,12 @@ from pathlib import Path
 MAX_BACKUP_BYTES = 100 * 1024 * 1024
 
 
+class _DenyRedirects(urllib.request.HTTPRedirectHandler):
+    """Never forward authenticated Storage requests to another URL."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def configured():
     return all(os.environ.get(name) for name in (
         "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_BACKUP_BUCKET"
@@ -26,10 +32,16 @@ class SupabaseStorage:
         self.base_url = (base_url or os.environ.get("SUPABASE_URL", "")).rstrip("/")
         self.service_key = service_key or os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
         self.bucket = bucket or os.environ.get("SUPABASE_BACKUP_BUCKET", "")
-        self.opener = opener or urllib.request.urlopen
+        self.opener = opener or urllib.request.build_opener(_DenyRedirects()).open
         parsed = urllib.parse.urlsplit(self.base_url)
-        if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
-            raise ValueError("Supabase URL must be a credential-free HTTPS URL")
+        if (parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password
+                or parsed.path not in ("", "/") or parsed.query or parsed.fragment):
+            raise ValueError("Supabase URL must be a credential-free HTTPS origin without path, query, or fragment")
+        try:
+            if parsed.port is not None and not 1 <= parsed.port <= 65535:
+                raise ValueError("invalid Supabase URL port")
+        except ValueError:
+            raise ValueError("invalid Supabase URL port") from None
         if not self.service_key or not self.bucket:
             raise ValueError("Supabase service key and backup bucket are required")
         if "/" in self.bucket or self.bucket in (".", ".."):
