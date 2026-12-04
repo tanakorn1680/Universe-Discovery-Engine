@@ -50,6 +50,16 @@ class StoreHealthTests(unittest.TestCase):
         self.assertEqual(report["sources"][0]["status"], "stale")
         self.assertFalse(report["operational"])
 
+    def test_explicit_data_freshness_threshold_overrides_poll_interval(self):
+        monthly = SourceSpec(**{**self.source.to_dict(), "update_interval_minutes": 1440, "stale_after_minutes": 64800})
+        self._write_registry(monthly)
+        store = EvidenceStore(self.store_path)
+        metadata = store.save_snapshot(monthly, b"monthly data")
+        retrieved = datetime.fromisoformat(metadata["retrieved_at"])
+        report = inspect_store(self.registry_path, self.store_path, now=retrieved + timedelta(days=20))
+        self.assertEqual(report["sources"][0]["status"], "healthy")
+        self.assertEqual(report["sources"][0]["stale_threshold_minutes"], 64800)
+
     def test_corrupted_raw_snapshot_is_integrity_error(self):
         store = EvidenceStore(self.store_path)
         metadata = store.save_snapshot(self.source, b"<feed/>")

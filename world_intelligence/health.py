@@ -45,7 +45,8 @@ def inspect_store(registry_path, store_path, now=None, stale_after_intervals=3):
         elif latest is None:
             status = "never_ingested"
         else:
-            threshold = timedelta(minutes=source.update_interval_minutes * stale_after_intervals)
+            threshold_minutes = source.stale_after_minutes or source.update_interval_minutes * stale_after_intervals
+            threshold = timedelta(minutes=threshold_minutes)
             age = now.astimezone(timezone.utc) - latest[0]
             status = "stale" if age > threshold else "healthy"
         results.append({
@@ -57,7 +58,7 @@ def inspect_store(registry_path, store_path, now=None, stale_after_intervals=3):
             "latest_snapshot_sha256": latest[1] if latest else None,
             "age_minutes": round((now.astimezone(timezone.utc) - latest[0]).total_seconds() / 60, 2) if latest else None,
             "integrity_errors": errors,
-            "stale_threshold_minutes": source.update_interval_minutes * stale_after_intervals,
+            "stale_threshold_minutes": source.stale_after_minutes or source.update_interval_minutes * stale_after_intervals,
         })
     counts = {}
     for result in results:
