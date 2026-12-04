@@ -53,7 +53,11 @@ jobs:
               "type": "",
               "commodities": [],
           }
-          response = fetch_tpso_json(MONTH_URL, method="POST", body=request)
+          try:
+              response = fetch_tpso_json(MONTH_URL, method="POST", body=request)
+          except RuntimeError as exc:
+              print(json.dumps({"request_body": request, "api_error": str(exc)}, ensure_ascii=False, indent=2))
+              raise
           rows = _response_rows(response)
           if not rows:
               raise SystemExit("TPSO API returned no rows for its latest advertised monthly period")

@@ -41,7 +41,13 @@ def fetch_tpso_json(url, method="GET", body=None, timeout=20):
         with urlopen(request, timeout=timeout) as response:
             payload = response.read(MAX_RESPONSE_BYTES + 1)
     except HTTPError as exc:
-        raise RuntimeError(f"TPSO API request failed with HTTP {exc.code}") from None
+        try:
+            detail = exc.read(2048).decode("utf-8", errors="replace")
+            detail = " ".join(detail.split())[:500]
+        except Exception:
+            detail = ""
+        suffix = f": {detail}" if detail else ""
+        raise RuntimeError(f"TPSO API request failed with HTTP {exc.code}{suffix}") from None
     except (URLError, TimeoutError) as exc:
         raise RuntimeError(f"TPSO API transport failed: {type(exc).__name__}") from None
     if len(payload) > MAX_RESPONSE_BYTES:
