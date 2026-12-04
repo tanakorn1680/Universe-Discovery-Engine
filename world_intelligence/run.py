@@ -20,6 +20,7 @@ def inspect_sources(registry_path):
             "status": "ready" if source.enabled else "disabled",
             "url": source.url,
             "update_interval_minutes": source.update_interval_minutes,
+            "stale_after_minutes": source.stale_after_minutes,
         })
     ready_count = sum(item["status"] == "ready" for item in entries)
     return {
