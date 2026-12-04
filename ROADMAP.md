@@ -54,7 +54,7 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - USGS earthquake feed and TPSO national monthly CPI are enabled production sources. TPSO's dataset is listed as Open Data Common (G0) and public in Thailand's Government Data Catalog; attribution is retained.
 - TPSO CPI adapter passed live ingestion for October 2569 (base year 2566, national type TG, 175 rows), with zero duplicates on repeat. The daily workflow restored prior evidence, ingested the new source, passed health checks, rendered a CPI summary, and persisted the 480-file evidence archive to Supabase.
 - World Bank is staged but disabled after live timeouts; legacy BOT RSS is retired; BOT FX remains blocked pending official OpenAPI verification.
-- Current production brief is an operational evidence/earthquake digest, not yet a multi-domain intelligence assistant.
+- Current production brief combines operational source health, earthquake observations, and a national CPI summary; it is still not a multi-domain intelligence assistant or a personalized decision engine.
 
 ## Next steps
 1. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
