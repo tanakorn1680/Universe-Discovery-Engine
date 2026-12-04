@@ -26,7 +26,8 @@
 - The official TPSO API was reached from GitHub Actions. Live MasterData returned national type code `TG`, latest available period October 2569, and base year 2566. The official monthly endpoint rejected an empty `type` field with HTTP 400; using the documented catalogue's national code `TG` resolved the request and returned 175 rows with documented fields.
 - Live API contract smoke run #9 (GitHub Actions run `47261070167`, commit `8cffb5d`) succeeded for the real GET MasterData + POST monthly CPI request. It verified 175 rows for 2569-10, base year 2566. That run was a probe only; it did not persist the payload.
 - The Thai Government Data Catalog lists the TPSO Thailand headline CPI dataset as Open Data Common (G0), public, and without access restrictions. G0 guidance permits reuse, copying, distribution, and adaptation; retain attribution to TPSO and the source URL. See `https://data.go.th/en/dataset/tpso_data_61` and `https://gdhelppage.gdcatalog.go.th/p00_03_new7.html`.
-- TPSO national CPI is enabled in `config/sources.json`, polled daily, and has a 45-day content freshness threshold because the underlying dataset updates monthly. Daily workflow run #9 (run `47261475379`) restored 297 files, ingested 175 October 2569 observations (base year 2566), passed source-health checks, generated the brief, and uploaded a 480-file archive to Supabase (635,584 bytes). The separate live adapter smoke run #10 (run `47261164655`) confirmed 175 first-run records and zero duplicates on repeat in ephemeral CI.
+- TPSO national CPI is enabled in `config/sources.json`, polled daily, and has a 45-day content freshness threshold because the underlying dataset updates monthly. Daily workflow run #9 (run `47261475379`) restored 297 files, ingested 175 October 2569 observations (base year 2566), passed source-health checks, generated the brief, and uploaded a 480-file archive to Supabase (635,584 bytes).
+- Live adapter smoke run #11 (run `47261734184`) also verified the brief's national all-items CPI summary: October 2569 index 103.9, month-on-month change 0.94%, year-on-year change 3.9%, all linked to the raw snapshot SHA-256. Repeat ingestion stored zero duplicates.
 - The official CPI reports page lists national and regional CPI series and update dates; API documentation defines the monthly request and response fields. The dataset's Open Data Common (G0) licence and public/no-restriction access status are declared in the Thai Government Data Catalog.
 
 ## Thai data-source expansion
@@ -35,9 +36,9 @@
 - BOT real-sector pages and Thailand's open-data catalogue remain source directories; individual datasets require independent checks.
 
 ## Latest verification
-- Commit `280a417e8776dec50a3f66f851beb09ce4cf25c1`: validation workflow #133 (run `47261450634`) passed; all 94 tests passed.
+- Commit `4a0f4eda9ea73cc83da9bbcc9d5fa6a6ef39fac5`: validation workflow #135 (run `47261722989`) passed; all 94 tests passed.
 - Daily workflow #9 (run `47261475379`) completed successfully after restoring 297 files, ingesting 175 TPSO CPI rows and 4 new USGS observations, passing health checks, and uploading a 480-file archive (635,584 bytes) to Supabase.
-- TPSO live adapter smoke run #10 (run `47261164655`) passed; 175 rows ingested in ephemeral CI, repeated run added zero duplicates, same raw snapshot hash.
+- TPSO live adapter smoke run #11 (run `47261734184`) passed; 175 rows ingested, zero duplicates on repeat, and national CPI summary rendered with evidence lineage.
 
 ## Next engineering steps
 1. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
