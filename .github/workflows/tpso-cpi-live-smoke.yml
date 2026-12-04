@@ -1,0 +1,51 @@
+name: tpso-cpi-live-smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tpso-cpi-contract-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe official TPSO monthly CPI API contract
+        run: |
+          python - <<'PY'
+          import json
+          from world_intelligence.tpso_cpi import MASTER_URL, MONTH_URL, _latest_period, _response_rows, fetch_tpso_json
+
+          master = fetch_tpso_json(MASTER_URL, method="GET")
+          year, month, year_base = _latest_period(master)
+          request = {
+              "yearBase": year_base,
+              "year": year,
+              "month": month,
+              "type": "",
+              "commodities": [],
+          }
+          response = fetch_tpso_json(MONTH_URL, method="POST", body=request)
+          rows = _response_rows(response)
+          if not rows:
+              raise SystemExit("TPSO API returned no rows for its latest advertised monthly period")
+          for row in rows:
+              if row.get("year") != year or row.get("month") != month or row.get("yearBase") != year_base:
+                  raise SystemExit("TPSO API response period differs from the request")
+              if "commodityCode" not in row or "index" not in row:
+                  raise SystemExit("TPSO API response is missing documented CPI fields")
+          print(json.dumps({
+              "live_api": "reachable",
+              "period": f"{year:04d}-{month:02d}",
+              "year_base": year_base,
+              "rows": len(rows),
+              "sample_fields": sorted(rows[0].keys()),
+              "raw_payload_persisted": False,
+              "source_activation": "blocked pending reuse-terms review",
+          }, ensure_ascii=False, indent=2))
+          PY
