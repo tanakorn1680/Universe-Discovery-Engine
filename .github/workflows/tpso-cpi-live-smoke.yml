@@ -20,6 +20,7 @@ jobs:
           python - <<'PY'
           import json
           import tempfile
+          from world_intelligence.briefing import summarize_thailand_cpi
           from world_intelligence.models import SourceSpec
           from world_intelligence.store import EvidenceStore
           from world_intelligence.tpso_cpi import MONTH_URL, ingest_tpso_cpi
@@ -43,6 +44,9 @@ jobs:
                   raise SystemExit("TPSO first ingestion did not store all returned rows")
               if second["items_added"] != 0 or first["snapshot_sha256"] != second["snapshot_sha256"]:
                   raise SystemExit("TPSO repeated ingestion was not idempotent")
+              cpi = summarize_thailand_cpi(temporary)
+              if not cpi or cpi["period"] != first["period"]:
+                  raise SystemExit("TPSO national all-items CPI was not available to the daily briefing")
               print(json.dumps({
                   "live_api": "reachable",
                   "period": first["period"],
@@ -51,6 +55,13 @@ jobs:
                   "rows_added_first_run": first["items_added"],
                   "rows_added_second_run": second["items_added"],
                   "snapshot_sha256": first["snapshot_sha256"],
+                  "daily_brief_cpi": {
+                      "period": cpi["period"],
+                      "index": cpi["cpi_index"],
+                      "month_change": cpi["change_month"],
+                      "year_change": cpi["change_year"],
+                      "evidence_sha256": cpi["evidence_sha256"],
+                  },
                   "storage": "ephemeral CI test directory only",
                   "production_source_enabled": False,
                   "activation_blocker": "reuse terms require confirmation",
