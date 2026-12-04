@@ -33,7 +33,7 @@ class TpsoCpiTests(unittest.TestCase):
             ],
         }
         self.rows = [{
-            "type": "TG", "typeName": "Thailand", "commodityCode": "0",
+            "type": "TG", "typeName": "Thailand", "commodityCode": "00000",
             "commodityNameTH": "All items", "month": 9, "year": 2569,
             "yearBase": 2566, "index": 108.4, "change": 0.2,
             "changeYear": 0.8, "changeAVG": 0.5, "level": 0,
