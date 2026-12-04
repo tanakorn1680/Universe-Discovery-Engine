@@ -17,6 +17,7 @@ MASTER_URL = f"https://{API_HOST}/OpenApi/Cpig/Month/MasterData"
 MONTH_URL = f"https://{API_HOST}/OpenApi/Cpig/Month"
 MAX_RESPONSE_BYTES = 5 *  1024 * 1024
 USER_AGENT = "UniverseIntelligenceBot/0.5 (read-only public-data client)"
+NATIONAL_TYPE_CODE = "TG"
 
 
 def fetch_tpso_json(url, method="GET", body=None, timeout=20):
@@ -113,11 +114,14 @@ def ingest_tpso_cpi(source: SourceSpec, store, fetcher=fetch_tpso_json):
         return {"source_id": source.source_id, "items_seen": 0, "items_added": 0, "skipped": True}
     master = fetcher(MASTER_URL, method="GET")
     year, month, year_base = _latest_period(master)
+    available_types = {str(item.get("code")) for item in _master_types(master)}
+    if NATIONAL_TYPE_CODE not in available_types:
+        raise ValueError("TPSO master data does not advertise the configured national CPI type")
     request_body = {
         "yearBase": year_base,
         "year": year,
         "month": month,
-        "type": "",
+        "type": NATIONAL_TYPE_CODE,
         "commodities": [],
     }
     payload = fetcher(MONTH_URL, method="POST", body=request_body)
@@ -146,7 +150,7 @@ def ingest_tpso_cpi(source: SourceSpec, store, fetcher=fetch_tpso_json):
                 raise ValueError(f"TPSO CPI {field} must be numeric or null")
         item = {
             "country": "Thailand",
-            "region_code": str(row.get("type") or ""),
+            "region_code": str(row.get("type") or NATIONAL_TYPE_CODE),
             "region": row.get("typeName") or "Thailand",
             "commodity_code": str(row["commodityCode"]),
             "commodity": row.get("commodityNameTH") or "",

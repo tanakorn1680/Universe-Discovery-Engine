@@ -46,16 +46,14 @@ jobs:
                   summary = {"root_type": type(master).__name__}
               print(json.dumps(summary, ensure_ascii=False, indent=2)[:6000])
               raise
-          print(json.dumps({
-              "available_types": master.get("types", []),
-              "latest_period": {"year": year, "month": month, "yearBase": year_base},
-          }, ensure_ascii=False, indent=2))
-          raise SystemExit("Inspect published TPSO type codes before selecting national scope")
+          available_types = {str(item.get("code")) for item in master.get("types", [])}
+          if "TG" not in available_types:
+              raise SystemExit("TPSO master data does not advertise the national type code TG")
           request = {
               "yearBase": year_base,
               "year": year,
               "month": month,
-              "type": "",
+              "type": "TG",
               "commodities": [],
           }
           try:

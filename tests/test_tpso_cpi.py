@@ -25,7 +25,7 @@ class TpsoCpiTests(unittest.TestCase):
             update_interval_minutes=1440,
         )
         self.master = {
-            "types": [{"code": "TT", "name": "Thailand"}],
+            "types": [{"code": "TG", "name": "Thailand"}],
             "commodities": [{"code": "00000", "name": "All items", "level": 1}],
             "dataAvailablePeriods": [
                 {"periodType": "month", "yearBase": 2566, "startPeriod": 1, "startYear": 2519,
@@ -33,7 +33,7 @@ class TpsoCpiTests(unittest.TestCase):
             ],
         }
         self.rows = [{
-            "type": "", "typeName": "Thailand", "commodityCode": "0",
+            "type": "TG", "typeName": "Thailand", "commodityCode": "0",
             "commodityNameTH": "All items", "month": 9, "year": 2569,
             "yearBase": 2566, "index": 108.4, "change": 0.2,
             "changeYear": 0.8, "changeAVG": 0.5, "level": 0,
@@ -57,7 +57,7 @@ class TpsoCpiTests(unittest.TestCase):
         self.assertEqual(first["items_added"], 1)
         self.assertEqual(second["items_added"], 0)
         self.assertEqual(calls[1][2], {
-            "yearBase": 2566, "year": 2569, "month": 9, "type": "", "commodities": []
+            "yearBase": 2566, "year": 2569, "month": 9, "type": "TG", "commodities": []
         })
         record = json.loads(next((self.root / "store" / "records").glob("*.json")).read_text())
         self.assertEqual(record["item"]["cpi_index"], 108.4)
