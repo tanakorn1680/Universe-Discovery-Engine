@@ -15,7 +15,7 @@
 
 ## Evidence, ingestion, and briefing
 - Immutable raw snapshots, provenance metadata, versioned normalized feed records, claims, entity mentions, signal candidates, change detection, source health checks, deterministic briefing, and integrity-checked backup/restore are implemented.
-- USGS past-day earthquake Atom feed is the only source enabled in the production source registry. A live repeat run confirmed idempotent ingestion and a later run added three new observations.
+- USGS past-day earthquake Atom feed and TPSO national monthly CPI are enabled production sources. USGS live repeat runs confirmed idempotent ingestion; TPSO's first production run added 175 observations for October 2569.
 - The current daily brief is still narrow and must not be represented as broad world intelligence or a source of financial opportunities.
 - World Bank Thailand annual macro adapter is staged but disabled because live requests timed out from GitHub Actions.
 - Legacy BOT RSS remains disabled after HTTP 404. The provisional BOT FX adapter remains fail-closed pending verification against the official OpenAPI contract; no BOT key or live request is configured.
@@ -25,8 +25,9 @@
 - Added `world_intelligence/tpso_cpi.py`, a bounded HTTPS-only read-only adapter with strict host/method checks, response size limit, dynamic latest-period discovery from MasterData, national type-code validation, documented field checks, immutable raw response snapshot, normalized observations, and content-versioned idempotent records.
 - The official TPSO API was reached from GitHub Actions. Live MasterData returned national type code `TG`, latest available period October 2569, and base year 2566. The official monthly endpoint rejected an empty `type` field with HTTP 400; using the documented catalogue's national code `TG` resolved the request and returned 175 rows with documented fields.
 - Live API contract smoke run #9 (GitHub Actions run `47261070167`, commit `8cffb5d`) succeeded for the real GET MasterData + POST monthly CPI request. It verified 175 rows for 2569-10, base year 2566. That run was a probe only; it did not persist the payload.
-- TPSO source is registered but disabled in `config/sources.json`. Public API access and returned schema are verified; reuse/licensing terms have not yet been sufficiently confirmed. Live adapter smoke run #10 (GitHub Actions run `47261164655`, commit `2f599bf`) stored 175 observations in an ephemeral CI directory on the first run and added zero on the repeated run; the raw snapshot hash matched. No TPSO data was persisted to the production Supabase store. Do not enable production ingestion until reuse terms are confirmed.
-- The official CPI reports page lists national and regional CPI series and update dates; API documentation defines the monthly request and response fields. This confirms provider contract details, not permission for unrestricted redistribution.
+- The Thai Government Data Catalog lists the TPSO Thailand headline CPI dataset as Open Data Common (G0), public, and without access restrictions. G0 guidance permits reuse, copying, distribution, and adaptation; retain attribution to TPSO and the source URL. See `https://data.go.th/en/dataset/tpso_data_61` and `https://gdhelppage.gdcatalog.go.th/p00_03_new7.html`.
+- TPSO national CPI is enabled in `config/sources.json`, polled daily, and has a 45-day content freshness threshold because the underlying dataset updates monthly. Daily workflow run #9 (run `47261475379`) restored 297 files, ingested 175 October 2569 observations (base year 2566), passed source-health checks, generated the brief, and uploaded a 480-file archive to Supabase (635,584 bytes). The separate live adapter smoke run #10 (run `47261164655`) confirmed 175 first-run records and zero duplicates on repeat in ephemeral CI.
+- The official CPI reports page lists national and regional CPI series and update dates; API documentation defines the monthly request and response fields. The dataset's Open Data Common (G0) licence and public/no-restriction access status are declared in the Thai Government Data Catalog.
 
 ## Thai data-source expansion
 - `docs/SOURCE_EXPANSION_PLAN.md` records source candidates and acceptance gates.
@@ -34,13 +35,11 @@
 - BOT real-sector pages and Thailand's open-data catalogue remain source directories; individual datasets require independent checks.
 
 ## Latest verification
-- Commit `2f599bf1c1920628236b8fa24dfe3548d017a99d`: validation workflow #126 (run `47261148216`) passed; all 91 tests passed.
+- Commit `280a417e8776dec50a3f66f851beb09ce4cf25c1`: validation workflow #133 (run `47261450634`) passed; all 94 tests passed.
+- Daily workflow #9 (run `47261475379`) completed successfully after restoring 297 files, ingesting 175 TPSO CPI rows and 4 new USGS observations, passing health checks, and uploading a 480-file archive (635,584 bytes) to Supabase.
 - TPSO live adapter smoke run #10 (run `47261164655`) passed; 175 rows ingested in ephemeral CI, repeated run added zero duplicates, same raw snapshot hash.
-- Earlier Supabase restore/upload end-to-end test passed in daily workflow run #8 (run `47260370085`).
 
 ## Next engineering steps
-1. Complete the live TPSO adapter repeat-run test in ephemeral CI storage; keep production source disabled.
-2. Confirm TPSO data reuse terms with the agency or a clear licence before enabling scheduled persistence.
-3. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
-4. Add cross-source trend/anomaly analysis only after at least two independent, fresh, provenance-complete datasets exist.
-5. Later add bounded historical backup retention and test recovery from a previous version.
+1. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
+2. Add cross-source trend/anomaly analysis only after at least two independent, fresh, provenance-complete datasets exist.
+3. Later add bounded historical backup retention and test recovery from a previous version.
