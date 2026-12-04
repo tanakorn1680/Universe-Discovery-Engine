@@ -30,8 +30,8 @@ jobs:
               url=MONTH_URL,
               publisher="Trade Policy and Strategy Office, Ministry of Commerce",
               domain="thai-cost-of-living-and-prices",
-              license="Official public statistics; reuse terms have not yet been confirmed; internal evaluation only pending review.",
-              terms_url="https://www.tpso.go.th/en/economic-data/consumer-price-index",
+              license="Open Data Common (G0) as declared by the Thai Government Data Catalog; attribute TPSO and retain source URL.",
+              terms_url="https://data.go.th/en/dataset/tpso_data_61",
               documentation_url="https://index.tpso.go.th/document/cpig/post-month",
               enabled=True,
               update_interval_minutes=1440,
@@ -63,7 +63,7 @@ jobs:
                       "evidence_sha256": cpi["evidence_sha256"],
                   },
                   "storage": "ephemeral CI test directory only",
-                  "production_source_enabled": False,
-                  "activation_blocker": "reuse terms require confirmation",
+                  "production_source_enabled": True,
+                  "activation_basis": "Open Data Common (G0) declared by the Thai Government Data Catalog",
               }, ensure_ascii=False, indent=2))
           PY
