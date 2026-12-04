@@ -56,6 +56,14 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - World Bank is staged but disabled after live timeouts; legacy BOT RSS is retired; BOT FX remains blocked pending official OpenAPI verification.
 - Current production brief combines operational source health, earthquake observations, and a national CPI summary; it is still not a multi-domain intelligence assistant or a personalized decision engine.
 
+## Revenue Engine — parallel, zero-budget track
+- R0 measurement foundation implemented: content-addressed event ledger, integer satang, idempotent writes, campaign summaries, and explicit separation of activity from confirmed income.
+- R1 next: evidence-linked opportunity and affiliate-offer registry with eligibility, terms, payout conditions, expiry, and human-review state.
+- R2: evidence-based content drafts with clear affiliate disclosure and freshness/quality checks; no auto-publication.
+- R3: one free, policy-compliant distribution channel and privacy-minimal attribution after the channel is selected and verified.
+- R4: display ads and direct sponsorship only after legitimate traffic and audience fit are demonstrated.
+- Full design and gates: `docs/REVENUE_ENGINE.md`.
+
 ## Next steps
 1. Pause the NSO SDMX route. Its legacy observation API requires a registered token, and the current research did not establish a verified observation endpoint. Reconsider NSO only if a directly downloadable public resource is found with clear terms and a successful unauthenticated HTTPS smoke test.
 2. Use Thailand's Government Data Catalog as a discovery index only. The catalogue's Data API requires registration/API key; prefer direct public resource URLs and verify each publisher, licence, freshness, schema, and live availability independently. Do not build a blind crawler.

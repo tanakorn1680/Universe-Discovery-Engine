@@ -36,6 +36,12 @@
 - Thailand's Government Data Catalog is a discovery index, not an automatic ingestion source. Its Data API requires user registration/API key; prefer individual public HTTPS resource downloads that can be tested without credentials. Do not build a catalogue-wide crawler.
 - BOT remains a source directory only; no BOT source is enabled until the exact official endpoint, access method, terms, and live schema are verified.
 
+## Revenue Engine — zero-budget track
+- Added `world_intelligence/revenue.py`: append-only, content-addressed revenue events with integer satang accounting, idempotent recording, campaign-level summaries, and net confirmed revenue after refunds and costs.
+- Added unit tests for event validation, duplicate replay, campaign isolation, conversion metrics, and confirmed net revenue.
+- Added `docs/REVENUE_ENGINE.md` describing an affiliate-first workflow, free-tier constraints, approval gates, privacy, disclosure, and staged expansion.
+- This is measurement infrastructure only. No affiliate program is connected, no content is auto-published, no audience/traffic is established, and no income is claimed.
+
 ## Latest verification
 - Commit `9a986643b5a8c3a9a7ab6d6d623dea461426d5e7`: validation workflow #142 (run `47264123403`) passed; all 94 tests passed.
 - Latest confirmed production daily workflow #9 (run `47261475379`) restored 297 files, ingested 175 TPSO CPI rows and 4 new USGS observations, passed health checks, and uploaded a 480-file archive (635,584 bytes) to Supabase.
