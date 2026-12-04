@@ -27,6 +27,21 @@ def configured():
     ))
 
 
+def _safe_http_error(exc):
+    """Return bounded server diagnostics without exposing request credentials."""
+    try:
+        raw = exc.read(4096).decode("utf-8", errors="replace")
+        try:
+            parsed = json.loads(raw)
+            detail = parsed.get("message") or parsed.get("error_description") or parsed.get("error") or raw
+        except (ValueError, AttributeError):
+            detail = raw
+        detail = " ".join(str(detail).split())[:300]
+        return f"HTTP {exc.code}" + (f": {detail}" if detail else "")
+    except Exception:
+        return f"HTTP {exc.code}"
+
+
 class SupabaseStorage:
     def __init__(self, base_url=None, service_key=None, bucket=None, opener=None):
         self.base_url = (base_url or os.environ.get("SUPABASE_URL", "")).rstrip("/")
@@ -88,7 +103,7 @@ class SupabaseStorage:
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 return {"downloaded": False, "not_found": True, "object_path": object_path}
-            raise RuntimeError(f"Supabase Storage download failed with HTTP {exc.code}") from None
+            raise RuntimeError(f"Supabase Storage download failed ({_safe_http_error(exc)})") from None
         if not payload or len(payload) > MAX_BACKUP_BYTES:
             raise ValueError("remote backup is empty or exceeds 100 MiB")
         destination = Path(archive_path)
