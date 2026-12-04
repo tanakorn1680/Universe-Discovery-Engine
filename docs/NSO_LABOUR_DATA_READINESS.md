@@ -10,9 +10,9 @@ The Thailand National Statistical Office (NSO) publishes an SDMX metadata regist
 - `TNSO:DF_02NUM1_LFS:1.2` — Number of unemployment dataflow.
 - `TNSO:DF_02AWE:1.1` — Average Wages dataflow.
 - `TNSO:DF_02EMP_POPR:1.0` — Employment-to-population ratio dataflow.
-- `TNSO:DF_02KILM:1.0` — Key Indicators Labour Market dataflow.
+- `TNSO:DF_02KILM:1.0` — Key Indicators Labour Market dataflow.\n- `TNSO:DF_02EMP2_LFS:1.1` — Number of employed persons by work status.\n- `TNSO:DF_02EMP1_LFS:1.1` — Employees' work hours per week.\n- `TNSO:DF_02PIE:1.0` — Proportion of informal employment to total employment.\n- `TNSO:DF_02MIN_WAGE:1.1` — Minimum wage rate.
 
-The first pilot should prefer the labour-force-survey unemployment count (`DF_02NUM1_LFS`) and average wages (`DF_02AWE`) only if the definitions, reference period, population coverage, and units can be verified from the data structure and metadata. The registry page inspected lists the unemployment-count dataflow; it did not establish a separate `DF_02RATE1_LFS` identifier, so do not use that unverified identifier. Avoid mixing survey-based unemployment with administrative job-placement counts as if they measured the same thing.
+The first pilot should prefer the labour-force-survey unemployment count (`DF_02NUM1_LFS`) as the initial labour-market indicator, then assess employment by work status (`DF_02EMP2_LFS`) and weekly work hours (`DF_02EMP1_LFS`) as complementary measures. Informal employment share (`DF_02PIE`) and minimum wage (`DF_02MIN_WAGE`) are additional candidates. Average wages (`DF_02AWE`) should be included only if the definitions, reference period, population coverage, units, and observation freshness can be verified from the data structure and metadata. The registry catalogue confirms that these dataflow identifiers exist, but catalogue presence alone does not prove that observations are current, accessible, licensed for reuse, or suitable for production. The registry catalogue confirms the current listed version of `DF_02NUM1_LFS` as 1.2 and also lists the complementary dataflows above. It did not establish a separate `DF_02RATE1_LFS` identifier, so do not use that unverified identifier. Avoid mixing survey-based unemployment with administrative job-placement counts as if they measured the same thing.
 
 Registry: https://sdmx.nso.go.th/FusionMetadataRegistry/data/overview.html
 Structure registry: https://sdmx.nso.go.th/FusionMetadataRegistry/webservice/schema.html
@@ -40,7 +40,7 @@ The unemployment SDMX dataflow's dataset-specific reuse licence was not verified
 ## Implementation gates
 
 1. Obtain/verify an authorized access method (API token if using the legacy DWS endpoint, or a documented OSHUB access contract).
-2. Retrieve the dataflow and DSD metadata for `DF_02NUM1_LFS` and `DF_02AWE`; record exact dimension order, codelists, frequency, units, reference period, and observation status flags.
+2. Retrieve the dataflow and DSD metadata for `DF_02NUM1_LFS` first; then assess `DF_02EMP2_LFS`, `DF_02EMP1_LFS`, `DF_02PIE`, `DF_02MIN_WAGE`, and `DF_02AWE`. Record exact dimension order, codelists, frequency, units, reference period, and observation status flags for each candidate before requesting observations.
 3. Find a current wage resource: the catalogued NSO wage dataset is CC BY with no access restriction, but its actual published observations end in 2019, so do not treat it as current.
 4. Verify the unemployment series' official reuse licence and attribution requirements.
 5. Make one bounded live request for a small, known period; save the raw response and verify its structure before writing a normalizer.
