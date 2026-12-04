@@ -45,6 +45,9 @@ def run_once(registry_path, store_path, fetcher=None):
             if source.source_id == "world-bank-thailand-macro-indicators":
                 from .world_bank import ingest_world_bank
                 result = ingest_world_bank(source, store, **kwargs)
+            elif source.source_id == "tpso-thailand-monthly-cpi":
+                from .tpso_cpi import ingest_tpso_cpi
+                result = ingest_tpso_cpi(source, store, **kwargs)
             else:
                 result = ingest_rss(source, store, **kwargs)
             results.append({"status": "ok", **result})

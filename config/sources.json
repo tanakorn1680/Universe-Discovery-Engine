@@ -23,6 +23,17 @@
       "update_interval_minutes": 1440
     },
     {
+      "source_id": "tpso-thailand-monthly-cpi",
+      "url": "https://index-api.tpso.go.th/OpenApi/Cpig/Month",
+      "publisher": "Trade Policy and Strategy Office, Ministry of Commerce",
+      "domain": "thai-cost-of-living-and-prices",
+      "license": "Official public statistics; reuse terms have not yet been confirmed; internal evaluation only pending review.",
+      "terms_url": "https://www.tpso.go.th/en/economic-data/consumer-price-index",
+      "documentation_url": "https://index.tpso.go.th/document/cpig/post-month",
+      "enabled": false,
+      "update_interval_minutes": 1440
+    },
+    {
       "source_id": "bot-daily-fx-rates-legacy-rss",
       "url": "https://www.bot.or.th/App/RSS/fxrate-all.xml",
       "publisher": "Bank of Thailand",
