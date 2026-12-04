@@ -101,9 +101,13 @@ class SupabaseStorage:
             with self.opener(request, timeout=30) as response:
                 payload = response.read(MAX_BACKUP_BYTES + 1)
         except urllib.error.HTTPError as exc:
-            if exc.code == 404:
+            diagnostic = _safe_http_error(exc)
+            # Supabase Storage may report a missing object as HTTP 400 rather
+            # than 404. Only treat the explicit Object not found response as
+            # an empty first-run store; preserve all other errors.
+            if exc.code == 404 or (exc.code == 400 and "object not found" in diagnostic.lower()):
                 return {"downloaded": False, "not_found": True, "object_path": object_path}
-            raise RuntimeError(f"Supabase Storage download failed ({_safe_http_error(exc)})") from None
+            raise RuntimeError(f"Supabase Storage download failed ({diagnostic})") from None
         if not payload or len(payload) > MAX_BACKUP_BYTES:
             raise ValueError("remote backup is empty or exceeds 100 MiB")
         destination = Path(archive_path)

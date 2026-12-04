@@ -87,6 +87,22 @@ class SupabaseBackupTests(unittest.TestCase):
         self.assertTrue(result["not_found"])
         self.assertFalse(result["downloaded"])
 
+    def test_download_returns_not_found_for_supabase_400_object_not_found(self):
+        import io
+        import urllib.error
+
+        def missing(request, timeout=30):
+            body = io.BytesIO(b'{"statusCode":"404","error":"Not Found","message":"Object not found"}')
+            raise urllib.error.HTTPError(request.full_url, 400, "bad request", {}, body)
+
+        client = SupabaseStorage(
+            "https://project.supabase.co", "secret-test-key", "private-backups", missing
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result = client.download(Path(tmp) / "missing.zip")
+        self.assertTrue(result["not_found"])
+        self.assertFalse(result["downloaded"])
+
     def test_download_rejects_oversized_remote_archive(self):
         def oversized(request, timeout=30):
             return FakeResponse(b"x" * (100 * 1024 * 1024 + 1))
