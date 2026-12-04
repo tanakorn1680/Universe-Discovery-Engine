@@ -52,7 +52,7 @@ class TpsoCpiTests(unittest.TestCase):
         first = ingest_tpso_cpi(self.source, store, fetcher=fetcher)
         second = ingest_tpso_cpi(self.source, store, fetcher=fetcher)
         self.assertEqual(first["period"], "2569-09")
-        self.assertEqual(first["year_base"], 2562)
+        self.assertEqual(first["year_base"], 2566)
         self.assertEqual(first["items_seen"], 1)
         self.assertEqual(first["items_added"], 1)
         self.assertEqual(second["items_added"], 0)
