@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-from world_intelligence.briefing import build_daily_brief, render_markdown, summarize_thailand_macro
+from world_intelligence.briefing import build_daily_brief, render_markdown, summarize_thailand_macro, summarize_thailand_cpi
 from world_intelligence.models import SourceSpec
 from world_intelligence.store import EvidenceStore
 
@@ -104,6 +104,35 @@ class DailyBriefTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["year"], "2024")
         self.assertEqual(result[0]["value"], 0.4)
+
+    def test_cpi_summary_selects_latest_national_all_items_observation(self):
+        records = self.store_path / "records"
+        records.mkdir(parents=True)
+        def record(name, year, month, value, evidence):
+            payload = {
+                "record_type": "indicator_observation",
+                "source_id": "tpso-thailand-monthly-cpi",
+                "created_at": f"{year:04d}-{month:02d}-02T00:00:00+00:00",
+                "raw_snapshot_sha256": evidence * 64,
+                "item": {
+                    "region_code": "TG", "commodity_code": "00000",
+                    "commodity": "รวมทุกรายการ", "year": year, "month": month,
+                    "year_base": 2566, "cpi_index": value,
+                    "change": 0.2, "change_year": 0.8, "change_average": 0.5,
+                    "source_url": "https://index-api.tpso.go.th/OpenApi/Cpig/Month",
+                },
+            }
+            (records / name).write_text(json.dumps(payload, ensure_ascii=False))
+        record("old.json", 2569, 9, 108.1, "a")
+        record("new.json", 2569, 10, 108.4, "b")
+        record("regional.json", 2569, 11, 109.0, "c")
+        regional = json.loads((records / "regional.json").read_text())
+        regional["item"]["region_code"] = "CC"
+        (records / "regional.json").write_text(json.dumps(regional, ensure_ascii=False))
+        result = summarize_thailand_cpi(self.store_path)
+        self.assertEqual(result["period"], "2569-10")
+        self.assertEqual(result["cpi_index"], 108.4)
+        self.assertEqual(result["evidence_sha256"], "b" * 64)
 
     def test_rejects_naive_report_time(self):
         with self.assertRaises(ValueError):

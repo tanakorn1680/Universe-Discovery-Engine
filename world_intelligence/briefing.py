@@ -39,6 +39,48 @@ def summarize_thailand_macro(store_path):
     return [latest[key] for key in sorted(latest)]
 
 
+def summarize_thailand_cpi(store_path):
+    records_dir = Path(store_path) / "records"
+    latest = None
+    if not records_dir.exists():
+        return None
+    for path in records_dir.glob("*.json"):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record.get("record_type") != "indicator_observation" or record.get("source_id") != "tpso-thailand-monthly-cpi":
+                continue
+            item = record.get("item") or {}
+            if item.get("region_code") != "TG" or item.get("commodity_code") != "00000":
+                continue
+            year, month = item.get("year"), item.get("month")
+            value = item.get("cpi_index")
+            if not isinstance(year, int) or not isinstance(month, int) or not 1 <= month <= 12:
+                continue
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                continue
+            candidate = {
+                "period": f"{year:04d}-{month:02d}",
+                "year": year,
+                "month": month,
+                "year_base": item.get("year_base"),
+                "cpi_index": value,
+                "change_month": item.get("change"),
+                "change_year": item.get("change_year"),
+                "change_average": item.get("change_average"),
+                "commodity": item.get("commodity") or "รวมทุกรายการ",
+                "source_url": item.get("source_url"),
+                "evidence_sha256": record.get("raw_snapshot_sha256"),
+                "record_created_at": record.get("created_at", ""),
+            }
+            if latest is None or (year, month, candidate["record_created_at"]) > (
+                latest["year"], latest["month"], latest["record_created_at"]
+            ):
+                latest = candidate
+        except (OSError, json.JSONDecodeError):
+            continue
+    return latest
+
+
 def build_daily_brief(registry_path, store_path, now=None, earthquake_limit=5):
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -69,6 +111,7 @@ def build_daily_brief(registry_path, store_path, now=None, earthquake_limit=5):
         "recent_source_revisions": recent_changes,
         "earthquakes": earthquake_summary,
         "thailand_macro_indicators": summarize_thailand_macro(store_path),
+        "thailand_cpi": summarize_thailand_cpi(store_path),
         "interpretation_policy": (
             "This is a deterministic digest of stored source observations, not an AI-generated "
             "assessment of global significance, causality, forecast, or personal risk."
@@ -108,6 +151,22 @@ def render_markdown(brief):
             )
     else:
         lines.append("- No source-item revisions detected in stored records.")
+
+    cpi = brief.get("thailand_cpi")
+    lines.extend(["", "## Thailand consumer prices (TPSO)", ""])
+    if cpi:
+        lines.append(
+            f"- **National CPI — {cpi['commodity']}**: index {cpi['cpi_index']} "
+            f"(base year {cpi['year_base']}, period {cpi['period']})."
+        )
+        lines.append(
+            f"- Change: month-on-month {cpi['change_month']}%; "
+            f"year-on-year {cpi['change_year']}%; average {cpi['change_average']}%."
+        )
+        lines.append(f"- Evidence: {cpi['evidence_sha256']}; source: {cpi['source_url']}")
+        lines.append("This is a national aggregate CPI series, not a personal cost-of-living estimate.")
+    else:
+        lines.append("- No national TPSO CPI aggregate observation is stored.")
 
     macro = brief["thailand_macro_indicators"]
     lines.extend(["", "## Thailand macroeconomic indicators (World Bank)", ""])
