@@ -46,6 +46,11 @@ jobs:
                   summary = {"root_type": type(master).__name__}
               print(json.dumps(summary, ensure_ascii=False, indent=2)[:6000])
               raise
+          print(json.dumps({
+              "available_types": master.get("types", []),
+              "latest_period": {"year": year, "month": month, "yearBase": year_base},
+          }, ensure_ascii=False, indent=2))
+          raise SystemExit("Inspect published TPSO type codes before selecting national scope")
           request = {
               "yearBase": year_base,
               "year": year,
