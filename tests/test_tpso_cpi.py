@@ -84,6 +84,14 @@ class TpsoCpiTests(unittest.TestCase):
             ingest_tpso_cpi(self.source, EvidenceStore(self.root / "store"),
                             fetcher=lambda *_args, **_kwargs: next(calls))
 
+    def test_rejects_non_national_rows(self):
+        rows = json.loads(json.dumps(self.rows))
+        rows[0]["type"] = "CC"
+        calls = iter([self.master, rows])
+        with self.assertRaises(ValueError):
+            ingest_tpso_cpi(self.source, EvidenceStore(self.root / "store"),
+                            fetcher=lambda *_args, **_kwargs: next(calls))
+
     def test_transport_rejects_unapproved_host_and_method(self):
         with self.assertRaises(ValueError):
             fetch_tpso_json("https://example.org/OpenApi/Cpig/Month")

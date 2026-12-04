@@ -5,7 +5,6 @@ provider responses intact as raw evidence and rejects unknown response shapes.
 """
 import hashlib
 import json
-import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -142,6 +141,8 @@ def ingest_tpso_cpi(source: SourceSpec, store, fetcher=fetch_tpso_json):
             raise ValueError("TPSO CPI row is missing required documented fields")
         if row["year"] != year or row["month"] != month or row["yearBase"] != year_base:
             raise ValueError("TPSO CPI row period does not match the requested period")
+        if str(row.get("type") or "") != NATIONAL_TYPE_CODE:
+            raise ValueError("TPSO CPI row is outside the configured national type")
         if not isinstance(row["commodityCode"], (str, int)):
             raise ValueError("TPSO CPI commodity code must be text or integer")
         for field in ("index", "change", "changeYear", "changeAVG"):
