@@ -25,7 +25,7 @@ Build typed claims/entities/events and temporal relationships; detect changes, t
 Exit gate: demonstrate cross-source analysis on real data with traceable evidence and reviewed false positives.
 
 ### M3 — First useful assistant
-Build a concise daily brief with source links, timestamps, data-age warnings, and practical implications. Add duplicate suppression, feedback, quiet hours, and one approved delivery channel.
+Build a concise daily brief with source links, timestamps, data-age warnings, practical implications, duplicate suppression, feedback, quiet hours, and one approved delivery channel.
 
 Exit gate: reliable scheduled end-to-end delivery over a pilot period with useful feedback.
 
@@ -47,22 +47,19 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - No uncontrolled self-modifying code or arbitrary external code execution.
 - Never label correlation as causation or invent confidence/probabilities.
 
-## Immediate implementation status
-- A local source-readiness diagnostic (`python -m world_intelligence.run --check`) reports enabled and disabled registry entries without network access. The official USGS past-day earthquake Atom feed has passed a live GitHub Actions ingestion test: 200 records stored on the first run and zero duplicates on an identical repeat. A deterministic earthquake summary now reports magnitude bands and evidence-linked recent events; it does not estimate local hazard. A portable, integrity-checked evidence-store backup/restore primitive now exists, but no remote storage destination or recurring scheduler is configured. Use the new source-health diagnostics to monitor freshness and evidence integrity. Configure durable remote storage and test cross-run restore before scheduling automated ingestion.
-- Feed item content is now versioned by normalized-content hash, preserving publisher corrections even when an item keeps the same external ID. A deterministic change detector compares successive versions and cites both evidence snapshots; it reports field-level differences without guessing why the source changed.
-- A first typed claim model distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
-- A first typed claim model now distinguishes observed, reported, inferred, hypothesis, and forecast statements. Claims must cite immutable evidence snapshot hashes; forecasts require a horizon and explicit resolution criteria. Content-addressed claim persistence is idempotent. Automated extraction and cross-source reasoning are not yet implemented.
-- Conservative entity linking now matches curated aliases in stored feed titles/descriptions and rejects ambiguous aliases. An explicit offline command (`python -m world_intelligence.linking`) persists deterministic mentions with raw-evidence hashes and transformation/version lineage; repeated runs are idempotent. It identifies textual mentions only—not causation or semantic relationships. The catalog remains empty by default, and linking is intentionally separate from ingestion.
-- A bounded RSS/RDF/Atom ingestion foundation exists. The official USGS past-day earthquake Atom feed is configured at a five-minute polling interval. The old BOT RSS endpoint returned HTTP 404 and remains retired.
-- Generic BOT JSON transport exists with secret-only Authorization, strict host allowlist, size/time bounds, and redirect denial.
-- A provisional BOT daily exchange-rate adapter and mocked schema tests now exist. The official portal confirms the product, base listen path, daily operation, and Authorization header, but its downloadable OpenAPI query/response schema remains unavailable for verification. Default live requests are explicitly blocked until the contract is reviewed; mock-based tests remain available.
-- CI now discovers all `tests/test_*.py` modules.
+## Current implementation status
+- Evidence ingestion, provenance, versioned observations, claims, entity mentions, change detection, source health, deterministic briefings, and integrity-checked portable backup/restore are implemented.
+- Private Supabase Storage persistence is configured and has passed a real cross-run restore test. See `STATUS.md` for run IDs and exact counts.
+- The daily GitHub Actions workflow is scheduled for 22:00 Thailand time and can also be manually dispatched.
+- USGS earthquake feed is the only enabled live source. World Bank is staged but disabled after live timeouts; legacy BOT RSS is retired; BOT FX remains blocked pending official OpenAPI verification.
+- Current output is an operational evidence/earthquake digest, not yet a multi-domain intelligence assistant.
 
 ## Next steps
-1. Implement a conservative scheduled ingestion workflow and operational run-health summary; keep manual smoke test available for on-demand verification.
-2. Evaluate entity-linking precision on a reviewed corpus; keep catalog entries curated and avoid fuzzy matching until measured.
-3. If the user chooses to activate BOT, configure the key as a GitHub Actions secret and perform one bounded read-only request after contract verification.
-4. Verify raw snapshot provenance and normalized records.
-5. A human-reviewed opportunity/risk candidate schema and transparent review-priority triage now exist, but no automatic candidate generation or recommendation is enabled. The first second-domain source is now World Bank annual macro data for Thailand (GDP growth, CPI inflation, unemployment); the adapter is staged but disabled because live API requests timed out from GitHub Actions; resolve connectivity and verify data quality before activation. Expand the briefing only when additional verified sources provide useful coverage; prioritize durable storage and scheduled ingestion before promising a daily delivery.
+1. Implement a bounded TPSO CPI adapter using its official documented API contract; verify live schema, access requirements, current base year, and reuse terms before enabling it.
+2. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; then add a second independent Thai economic dataset.
+3. Evaluate data freshness, revisions, units, missingness, and cross-source agreement before drawing economic conclusions.
+4. Add cross-source trend/anomaly analysis with evidence citations and reviewed false-positive rates.
+5. Add useful opportunity/risk assessments only after multiple independent data sources support them; keep human approval for consequential decisions.
+6. Implement bounded backup history/retention after the single latest-object workflow has been stable.
 
-Do not build dashboards, agent swarms, or hourly alerts before the first real-source workflow works.
+Do not build dashboards, agent swarms, or hourly alerts before the evidence coverage and daily workflow demonstrate user value.
