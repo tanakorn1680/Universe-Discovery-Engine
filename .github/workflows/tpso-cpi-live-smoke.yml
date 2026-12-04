@@ -25,11 +25,26 @@ jobs:
           try:
               year, month, year_base = _latest_period(master)
           except ValueError:
-              print(json.dumps({
-                  "master_root_type": type(master).__name__,
-                  "master_root_keys": sorted(master.keys()) if isinstance(master, dict) else None,
-                  "master_sample": master if isinstance(master, (dict, list)) else str(type(master)),
-              }, ensure_ascii=False, indent=2)[:12000])
+              if isinstance(master, dict):
+                  summary = {
+                      "root_type": "object",
+                      "root_keys": sorted(master.keys()),
+                      "top_level_types": {key: type(value).__name__ for key, value in master.items()},
+                      "list_lengths": {key: len(value) for key, value in master.items() if isinstance(value, list)},
+                      "sample": {key: value[:1] if isinstance(value, list) else value
+                                 for key, value in master.items()},
+                  }
+              elif isinstance(master, list):
+                  summary = {
+                      "root_type": "array",
+                      "length": len(master),
+                      "first_item_type": type(master[0]).__name__ if master else None,
+                      "first_item_keys": sorted(master[0].keys()) if master and isinstance(master[0], dict) else None,
+                      "first_item": master[0] if master else None,
+                  }
+              else:
+                  summary = {"root_type": type(master).__name__}
+              print(json.dumps(summary, ensure_ascii=False, indent=2)[:6000])
               raise
           request = {
               "yearBase": year_base,
