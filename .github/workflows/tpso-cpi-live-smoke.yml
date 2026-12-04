@@ -15,67 +15,44 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe official TPSO monthly CPI API contract
+      - name: Ingest the latest official TPSO national CPI period twice
         run: |
           python - <<'PY'
           import json
-          from world_intelligence.tpso_cpi import MASTER_URL, MONTH_URL, _latest_period, _response_rows, fetch_tpso_json
+          import tempfile
+          from world_intelligence.models import SourceSpec
+          from world_intelligence.store import EvidenceStore
+          from world_intelligence.tpso_cpi import MONTH_URL, ingest_tpso_cpi
 
-          master = fetch_tpso_json(MASTER_URL, method="GET")
-          try:
-              year, month, year_base = _latest_period(master)
-          except ValueError:
-              if isinstance(master, dict):
-                  summary = {
-                      "root_type": "object",
-                      "root_keys": sorted(master.keys()),
-                      "top_level_types": {key: type(value).__name__ for key, value in master.items()},
-                      "list_lengths": {key: len(value) for key, value in master.items() if isinstance(value, list)},
-                      "sample": {key: value[:1] if isinstance(value, list) else value
-                                 for key, value in master.items()},
-                  }
-              elif isinstance(master, list):
-                  summary = {
-                      "root_type": "array",
-                      "length": len(master),
-                      "first_item_type": type(master[0]).__name__ if master else None,
-                      "first_item_keys": sorted(master[0].keys()) if master and isinstance(master[0], dict) else None,
-                      "first_item": master[0] if master else None,
-                  }
-              else:
-                  summary = {"root_type": type(master).__name__}
-              print(json.dumps(summary, ensure_ascii=False, indent=2)[:6000])
-              raise
-          available_types = {str(item.get("code")) for item in master.get("types", [])}
-          if "TG" not in available_types:
-              raise SystemExit("TPSO master data does not advertise the national type code TG")
-          request = {
-              "yearBase": year_base,
-              "year": year,
-              "month": month,
-              "type": "TG",
-              "commodities": [],
-          }
-          try:
-              response = fetch_tpso_json(MONTH_URL, method="POST", body=request)
-          except RuntimeError as exc:
-              print(json.dumps({"request_body": request, "api_error": str(exc)}, ensure_ascii=False, indent=2))
-              raise
-          rows = _response_rows(response)
-          if not rows:
-              raise SystemExit("TPSO API returned no rows for its latest advertised monthly period")
-          for row in rows:
-              if row.get("year") != year or row.get("month") != month or row.get("yearBase") != year_base:
-                  raise SystemExit("TPSO API response period differs from the request")
-              if "commodityCode" not in row or "index" not in row:
-                  raise SystemExit("TPSO API response is missing documented CPI fields")
-          print(json.dumps({
-              "live_api": "reachable",
-              "period": f"{year:04d}-{month:02d}",
-              "year_base": year_base,
-              "rows": len(rows),
-              "sample_fields": sorted(rows[0].keys()),
-              "raw_payload_persisted": False,
-              "source_activation": "blocked pending reuse-terms review",
-          }, ensure_ascii=False, indent=2))
+          source = SourceSpec(
+              source_id="tpso-thailand-monthly-cpi",
+              url=MONTH_URL,
+              publisher="Trade Policy and Strategy Office, Ministry of Commerce",
+              domain="thai-cost-of-living-and-prices",
+              license="Official public statistics; reuse terms have not yet been confirmed; internal evaluation only pending review.",
+              terms_url="https://www.tpso.go.th/en/economic-data/consumer-price-index",
+              documentation_url="https://index.tpso.go.th/document/cpig/post-month",
+              enabled=True,
+              update_interval_minutes=1440,
+          )
+          with tempfile.TemporaryDirectory(prefix="tpso-cpi-smoke-") as temporary:
+              store = EvidenceStore(temporary)
+              first = ingest_tpso_cpi(source, store)
+              second = ingest_tpso_cpi(source, store)
+              if first["items_seen"] < 1 or first["items_added"] != first["items_seen"]:
+                  raise SystemExit("TPSO first ingestion did not store all returned rows")
+              if second["items_added"] != 0 or first["snapshot_sha256"] != second["snapshot_sha256"]:
+                  raise SystemExit("TPSO repeated ingestion was not idempotent")
+              print(json.dumps({
+                  "live_api": "reachable",
+                  "period": first["period"],
+                  "year_base": first["year_base"],
+                  "rows_seen": first["items_seen"],
+                  "rows_added_first_run": first["items_added"],
+                  "rows_added_second_run": second["items_added"],
+                  "snapshot_sha256": first["snapshot_sha256"],
+                  "storage": "ephemeral CI test directory only",
+                  "production_source_enabled": False,
+                  "activation_blocker": "reuse terms require confirmation",
+              }, ensure_ascii=False, indent=2))
           PY
