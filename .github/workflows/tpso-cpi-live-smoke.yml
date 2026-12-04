@@ -22,7 +22,15 @@ jobs:
           from world_intelligence.tpso_cpi import MASTER_URL, MONTH_URL, _latest_period, _response_rows, fetch_tpso_json
 
           master = fetch_tpso_json(MASTER_URL, method="GET")
-          year, month, year_base = _latest_period(master)
+          try:
+              year, month, year_base = _latest_period(master)
+          except ValueError:
+              print(json.dumps({
+                  "master_root_type": type(master).__name__,
+                  "master_root_keys": sorted(master.keys()) if isinstance(master, dict) else None,
+                  "master_sample": master if isinstance(master, (dict, list)) else str(type(master)),
+              }, ensure_ascii=False, indent=2)[:12000])
+              raise
           request = {
               "yearBase": year_base,
               "year": year,
