@@ -25,7 +25,7 @@
 - Added `world_intelligence/tpso_cpi.py`, a bounded HTTPS-only read-only adapter with strict host/method checks, response size limit, dynamic latest-period discovery from MasterData, national type-code validation, documented field checks, immutable raw response snapshot, normalized observations, and content-versioned idempotent records.
 - The official TPSO API was reached from GitHub Actions. Live MasterData returned national type code `TG`, latest available period October 2569, and base year 2566. The official monthly endpoint rejected an empty `type` field with HTTP 400; using the documented catalogue's national code `TG` resolved the request and returned 175 rows with documented fields.
 - Live API contract smoke run #9 (GitHub Actions run `47261070167`, commit `8cffb5d`) succeeded for the real GET MasterData + POST monthly CPI request. It verified 175 rows for 2569-10, base year 2566. That run was a probe only; it did not persist the payload.
-- TPSO source is registered but disabled in `config/sources.json`. Public API access and returned schema are verified; reuse/licensing terms have not yet been sufficiently confirmed. The live ingestion workflow is being upgraded to test the adapter's raw snapshot and repeat-run idempotency in an ephemeral CI directory only. Do not enable production ingestion until reuse terms are confirmed.
+- TPSO source is registered but disabled in `config/sources.json`. Public API access and returned schema are verified; reuse/licensing terms have not yet been sufficiently confirmed. Live adapter smoke run #10 (GitHub Actions run `47261164655`, commit `2f599bf`) stored 175 observations in an ephemeral CI directory on the first run and added zero on the repeated run; the raw snapshot hash matched. No TPSO data was persisted to the production Supabase store. Do not enable production ingestion until reuse terms are confirmed.
 - The official CPI reports page lists national and regional CPI series and update dates; API documentation defines the monthly request and response fields. This confirms provider contract details, not permission for unrestricted redistribution.
 
 ## Thai data-source expansion
@@ -34,8 +34,8 @@
 - BOT real-sector pages and Thailand's open-data catalogue remain source directories; individual datasets require independent checks.
 
 ## Latest verification
-- Commit `8cffb5d5a8287460ee04fe1f3f07ba7a9d0cb035`: validation workflow #125 (run `47261057591`) passed; all 91 tests passed.
-- TPSO live API contract probe run #9 (run `47261070167`) passed; 175 rows returned for 2569-10, base year 2566.
+- Commit `2f599bf1c1920628236b8fa24dfe3548d017a99d`: validation workflow #126 (run `47261148216`) passed; all 91 tests passed.
+- TPSO live adapter smoke run #10 (run `47261164655`) passed; 175 rows ingested in ephemeral CI, repeated run added zero duplicates, same raw snapshot hash.
 - Earlier Supabase restore/upload end-to-end test passed in daily workflow run #8 (run `47260370085`).
 
 ## Next engineering steps
