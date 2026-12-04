@@ -34,7 +34,7 @@ class OpportunityRegistryTests(unittest.TestCase):
         first = self.registry.save(sample())
         self.assertTrue(first["created"])
         self.assertFalse(self.registry.save(sample())["created"])
-        second = self.registry.transition(first["record_id"], "qualified")
+        second = self.registry.transition(first["record_id"], "qualified", eligibility="eligible", reviewed_by="human")
         self.assertTrue(second["created"])
         self.assertNotEqual(first["record_id"], second["record_id"])
         self.assertTrue((self.registry.root / (first["record_id"] + ".json")).exists())
