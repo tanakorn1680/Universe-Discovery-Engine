@@ -8,12 +8,11 @@ Status: discovery complete; ingestion blocked pending access and licence verific
 The Thailand National Statistical Office (NSO) publishes an SDMX metadata registry. Its current dataflow catalogue includes:
 
 - `TNSO:DF_02NUM1_LFS:1.2` — Number of unemployment dataflow.
-- `TNSO:DF_02RATE1_LFS:1.3` — Unemployment rate data structure is listed in the registry; verify the corresponding dataflow and current version before use.
 - `TNSO:DF_02AWE:1.1` — Average Wages dataflow.
 - `TNSO:DF_02EMP_POPR:1.0` — Employment-to-population ratio dataflow.
 - `TNSO:DF_02KILM:1.0` — Key Indicators Labour Market dataflow.
 
-The first pilot should prefer the unemployment count/rate plus average wages only if the definitions, reference period, population coverage, and units can be verified from the data structure and metadata. Avoid mixing survey-based unemployment with administrative job-placement counts as if they measured the same thing.
+The first pilot should prefer the labour-force-survey unemployment count (`DF_02NUM1_LFS`) and average wages (`DF_02AWE`) only if the definitions, reference period, population coverage, and units can be verified from the data structure and metadata. The registry page inspected lists the unemployment-count dataflow; it did not establish a separate `DF_02RATE1_LFS` identifier, so do not use that unverified identifier. Avoid mixing survey-based unemployment with administrative job-placement counts as if they measured the same thing.
 
 Registry: https://sdmx.nso.go.th/FusionMetadataRegistry/data/overview.html
 Structure registry: https://sdmx.nso.go.th/FusionMetadataRegistry/webservice/schema.html
@@ -30,18 +29,23 @@ Guide: https://gis.nso.go.th/?page_id=984
 
 NSO also identifies `https://oshub.nso.go.th/` as an SDMX API automation service and maintains a separate SDMX registry. Its exact public REST base path, authentication requirements, dataflow query syntax, response media type, and current availability have not yet been verified for this project. Do not assume the legacy `dws.nso.go.th` token rules apply to OSHUB, or that OSHUB is anonymously accessible.
 
-## Licence and usage gate
+## Licence and freshness findings
 
-No dataset-specific licence/terms statement was verified in this research pass. Do not enable ingestion or redistribute normalized observations until the selected dataset's reuse terms and attribution requirements are confirmed from official NSO/Government Data Catalog metadata.
+The Government Data Catalog entry for NSO's Average Monthly Wages dataset declares a Creative Commons Attribution licence and no access restriction. However, the resource metadata says the published statistical series currently covers only 2561–2562 (2018–2019), with resource update date 2021-06-30. The catalogue page itself was maintained later, but that does not mean the underlying observations are current. This dataset is legally more straightforward but too stale to serve as a current labour-market signal without a newer source.
+
+Catalogue: https://data.go.th/en/dataset/0706_02_0019
+
+The unemployment SDMX dataflow's dataset-specific reuse licence was not verified. Do not enable ingestion or redistribute normalized observations until the selected series' reuse terms and attribution requirements are confirmed from official NSO/Government Data Catalog metadata.
 
 ## Implementation gates
 
 1. Obtain/verify an authorized access method (API token if using the legacy DWS endpoint, or a documented OSHUB access contract).
-2. Retrieve the dataflow and DSD metadata for the selected unemployment and wage series; record exact dimension order, codelists, frequency, units, reference period, and observation status flags.
-3. Verify the official reuse licence and attribution requirements.
-4. Make one bounded live request for a small, known period; save the raw response and verify its structure before writing a normalizer.
-5. Add strict host allowlisting, HTTPS-only transport, response-size/time limits, schema validation, immutable raw evidence, content-versioned observations, and idempotency tests.
-6. Keep the source disabled until live smoke tests pass twice and the daily brief can render a correctly labelled indicator with provenance and freshness caveats.
+2. Retrieve the dataflow and DSD metadata for `DF_02NUM1_LFS` and `DF_02AWE`; record exact dimension order, codelists, frequency, units, reference period, and observation status flags.
+3. Find a current wage resource: the catalogued NSO wage dataset is CC BY with no access restriction, but its actual published observations end in 2019, so do not treat it as current.
+4. Verify the unemployment series' official reuse licence and attribution requirements.
+5. Make one bounded live request for a small, known period; save the raw response and verify its structure before writing a normalizer.
+6. Add strict host allowlisting, HTTPS-only transport, response-size/time limits, schema validation, immutable raw evidence, content-versioned observations, and idempotency tests.
+7. Keep the source disabled until live smoke tests pass twice and the daily brief can render a correctly labelled indicator with provenance and freshness caveats.
 
 ## Interpretation constraints
 
@@ -53,3 +57,4 @@ Unemployment rate, number of unemployed people, employment-to-population ratio, 
 - TNSO Metadata Registry, dataflow catalogue: https://sdmx.nso.go.th/FusionMetadataRegistry/data/overview.html
 - TNSO Metadata Registry, SDMX web-service/schema interface: https://sdmx.nso.go.th/FusionMetadataRegistry/webservice/schema.html
 - NSO strategy document describing OSHUB SDMX automation services: https://www.nso.go.th/nsoweb/storage/ssmp_details_file/2026/20260713162856_41505.pdf
+- Government Data Catalog, NSO average monthly wages dataset and resource metadata: https://data.go.th/en/dataset/0706_02_0019
