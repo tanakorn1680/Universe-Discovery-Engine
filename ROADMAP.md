@@ -51,17 +51,16 @@ Expand only when source quality and user value justify it. Track forecast qualit
 - Evidence ingestion, provenance, versioned observations, claims, entity mentions, change detection, source health, deterministic briefings, and integrity-checked portable backup/restore are implemented.
 - Private Supabase Storage persistence is configured and has passed a real cross-run restore test.
 - The daily GitHub Actions workflow is scheduled for 22:00 Thailand time and can also be manually dispatched.
-- USGS earthquake feed is the only enabled production source.
-- TPSO CPI adapter is implemented and the live API contract has been verified for October 2569 (base year 2566, national type TG, 175 response rows). A live adapter smoke test stored 175 observations in ephemeral CI and confirmed zero duplicates on repeat. The source remains disabled pending confirmation of data reuse terms.
+- USGS earthquake feed and TPSO national monthly CPI are enabled production sources. TPSO's dataset is listed as Open Data Common (G0) and public in Thailand's Government Data Catalog; attribution is retained.
+- TPSO CPI adapter passed live ingestion for October 2569 (base year 2566, national type TG, 175 rows), with zero duplicates on repeat. The daily workflow restored prior evidence, ingested the new source, passed health checks, rendered a CPI summary, and persisted the 480-file evidence archive to Supabase.
 - World Bank is staged but disabled after live timeouts; legacy BOT RSS is retired; BOT FX remains blocked pending official OpenAPI verification.
 - Current production brief is an operational evidence/earthquake digest, not yet a multi-domain intelligence assistant.
 
 ## Next steps
-1. Confirm TPSO data reuse terms; then consider enabling monthly CPI ingestion.
-2. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
-3. Evaluate freshness, revisions, units, missingness, and cross-source agreement before drawing economic conclusions.
-4. Add cross-source trend/anomaly analysis with evidence citations and reviewed false-positive rates.
-5. Add useful opportunity/risk assessments only after multiple independent data sources support them; keep human approval for consequential decisions.
-6. Implement bounded backup history/retention after the single latest-object workflow has been stable.
+1. Verify NSO SDMX labour/employment dataflow identifiers, dimensions, and access-token requirements; add a second independent Thai economic dataset.
+2. Evaluate freshness, revisions, units, missingness, and cross-source agreement before drawing economic conclusions.
+3. Add cross-source trend/anomaly analysis with evidence citations and reviewed false-positive rates.
+4. Add useful opportunity/risk assessments only after multiple independent data sources support them; keep human approval for consequential decisions.
+5. Implement bounded backup history/retention after the single latest-object workflow has been stable.
 
 Do not build dashboards, agent swarms, or hourly alerts before the evidence coverage and daily workflow demonstrate user value.
