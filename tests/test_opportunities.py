@@ -43,7 +43,7 @@ class OpportunityRegistryTests(unittest.TestCase):
         first = self.registry.save(sample())
         with self.assertRaises(ValueError):
             self.registry.transition(first["record_id"], "qualified")
-        qualified = self.registry.transition(first["record_id"], "qualified")
+        qualified = self.registry.transition(first["record_id"], "qualified", eligibility="eligible", reviewed_by="human")
         with self.assertRaises(ValueError):
             self.registry.transition(qualified["record_id"], "approved", eligibility="unknown",
                                      reviewed_by="human")

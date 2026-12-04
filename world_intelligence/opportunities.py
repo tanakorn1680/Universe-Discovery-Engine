@@ -65,9 +65,9 @@ class AffiliateOpportunity:
                 raise ValueError("expires_at must be ISO-8601") from None
             if parsed.tzinfo is None:
                 raise ValueError("expires_at must include a timezone")
-        if self.state in {"approved", "published"} and (
+        if self.state in {"qualified", "approved", "published"} and (
                 self.eligibility != "eligible" or not self.reviewed_by.strip()):
-            raise ValueError("approval/publication requires verified eligibility and human reviewer")
+            raise ValueError("qualification/approval/publication requires verified eligibility and human reviewer")
         return self
 
     def to_dict(self):
