@@ -92,7 +92,7 @@ class OpportunityRegistry:
         record_id = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
         envelope = {"record_id": record_id, **payload}
         path = self.root / (record_id + ".json")
-        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+        encoded = (json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
         try:
             descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         except FileExistsError:
