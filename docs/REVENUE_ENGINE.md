@@ -1,68 +1,57 @@
 # Revenue Engine — zero-budget plan
 
 ## Objective
-Build a low-maintenance, measurable revenue stream around genuinely useful content and tools. Do not optimize for impressions, publish thin AI-generated pages, or promise passive income. Revenue is not considered real until a partner confirms the commission/payment.
+Build a low-maintenance, measurable revenue stream around genuinely useful content and tools. Do not optimize for impressions, publish thin AI-generated pages, or promise passive income. Revenue is not real until a partner confirms the commission/payment.
 
 ## Initial model
-**Affiliate-first, content-led, zero paid acquisition.** Universe Intelligence researches recurring user problems and useful opportunities; a human reviews the evidence and offer terms; the system prepares a useful comparison, guide, calculator, or briefing; distribution begins only on channels whose rules permit it. Use clear affiliate disclosures and track only aggregate campaign metrics.
-
-Why this first: no advertiser sales pipeline is required, no inventory or paid ad spend is needed, and a small number of useful pages can be tested before building a marketplace. This does not guarantee traffic, approval, conversions, or income. Affiliate availability and rules vary by merchant and country.
+**Affiliate-first, content-led, zero paid acquisition.** Research recurring problems, verify demand and affiliate terms, prepare useful original assets, then distribute only on channels whose rules permit it. Human approval is required before applications, link activation, or publication.
 
 ## Revenue loop
-1. **Discover:** find a repeated, specific problem with evidence of demand.
-2. **Qualify:** verify that a legitimate affiliate program exists, Thai audience eligibility, commission rules, attribution window, payout threshold, prohibited traffic, and disclosure requirements.
-3. **Unit economics:** estimate effort and potential value using clearly labelled assumptions; do not treat estimates as revenue forecasts.
-4. **Create:** draft a genuinely useful asset that stands alone without a purchase. Cite sources, disclose limitations, avoid copied product descriptions, and label affiliate links.
-5. **Review:** human approval is mandatory before account registration, link activation, publication, or any paid action.
-6. **Distribute:** use free, policy-compliant channels. No unsolicited DMs, spam, fake reviews, cookie stuffing, deceptive redirects, or automated account activity that violates platform rules.
-7. **Measure:** record clicks, conversions, confirmed commissions, refunds, and costs. Optimize for net confirmed revenue and usefulness, not raw clicks.
-8. **Prune:** pause offers/assets that are stale, non-compliant, costly, or fail to demonstrate value.
+1. Discover a repeated, specific audience problem with evidence.
+2. Qualify a real program: Thai eligibility, current terms, commission, attribution window, payout threshold, prohibited traffic, expiry, and disclosure.
+3. Estimate effort and unit economics; label assumptions, never forecasts.
+4. Create a useful guide/comparison/tool that stands alone without a purchase.
+5. Human review and approval.
+6. Distribute through permitted free channels; no unsolicited DMs, spam, fake reviews, cookie stuffing, or deceptive redirects.
+7. Measure clicks, conversions, confirmed commission, refunds, costs, and net revenue.
+8. Pause stale, non-compliant, or unhelpful assets.
 
 ## Build sequence
-
 ### R0 — Measurement foundation (implemented)
-- Local append-only, content-addressed event ledger.
-- Integer satang for exact THB accounting.
-- Separate clicks and conversions from confirmed commission, refunds, and costs.
-- Idempotent event recording and campaign-level summaries.
-- No personal identifiers or payment-card data stored.
+- Local append-only content-addressed ledger; integer satang.
+- Clicks/conversions separate from confirmed commission/refund/cost.
+- Idempotent recording; no personal identifiers or payment-card data.
 
-### R1 — Opportunity and offer registry (next)
-- Store evidence-linked audience problem, intended audience, asset type, source evidence, affiliate program, eligibility, terms URL, payout conditions, expiry, and review state.
-- State machine: discovered → qualified → approved → published → paused/retired.
-- Never auto-approve merchants, claims, links, or content.
+### R1 — Opportunity and offer registry (implemented)
+- Evidence-linked audience problem, audience, asset type, program URLs, eligibility, terms, payout, expiry, state, and reviewer.
+- Append-only snapshots with validated transitions: discovered → qualified → approved → published → paused/retired.
+- Approval/publication require explicitly eligible terms and a named human reviewer. Registry does not scrape, verify, or endorse programs automatically.
 
-### R2 — Content production workflow
-- Generate drafts from verified evidence and original analysis.
-- Required disclosure and source citations.
-- Duplicate/thin-content and stale-link checks.
-- Human approval before publishing.
+### R2 — Content production workflow (next)
+- Draft from verified evidence and original analysis.
+- Required disclosure, citations, stale-link and duplicate/thin-content checks.
+- Human approval before publication.
 
 ### R3 — Distribution and attribution
-- Start with one free owned channel (e.g. static site or existing site) after confirming hosting and platform constraints.
-- Privacy-minimal click redirect and aggregate metrics; no cross-site tracking or sensitive profiling.
-- Add affiliate integrations only after a real program is approved.
+- Start with one free owned channel after confirming hosting and platform constraints.
+- Privacy-minimal click metrics; no cross-site tracking or sensitive profiling.
+- Add real affiliate integrations only after program approval.
 
 ### R4 — Monetization expansion
-- Add display ads only when a website has sufficient legitimate traffic and meets network policies.
-- Add direct sponsorship only after audience fit and measurable reach exist.
-- Add self-service advertiser marketplace only if sponsor demand justifies the operational and compliance burden.
+- Display ads only after legitimate traffic and network-policy eligibility.
+- Direct sponsorship only after audience fit and measurable reach.
+- Marketplace only if sponsor demand justifies the operational burden.
 
-## Zero-cost operating constraints
-- Use the existing GitHub Actions schedule and Supabase backup already configured; do not add paid services or new infrastructure by default.
-- Prefer static content and existing repository workflows; verify free-tier limits before depending on them.
+## Zero-cost constraints
+- Reuse existing GitHub Actions and configured Supabase backup; no new paid service by default.
 - No paid ads, paid APIs, premium LLM calls, or automatic purchases.
-- If a free tier changes or a service requires payment, fail closed and report it; do not incur charges.
+- If a free tier changes or requires payment, fail closed and report it.
 
-## Safety, trust, and compliance
-- Clear disclosure such as “ลิงก์แนะนำ/อาจได้รับค่าคอมมิชชัน”.
-- Follow Thai consumer-protection and PDPA requirements and the affiliate partner's terms; obtain qualified advice for legal/tax obligations when needed.
-- Do not make unsupported health, financial, or performance claims.
-- No fake reviews, fabricated scarcity, misleading rankings, hidden sponsorship, or copying protected content.
-- Do not collect names, emails, phone numbers, or other identifiers for basic click analytics.
-- Human approval for account creation, affiliate applications, publication, payments, and any external side effect.
+## Trust and compliance
+- Clear Thai disclosure: “ลิงก์แนะนำ/อาจได้รับค่าคอมมิชชัน”.
+- Follow Thai consumer-protection, PDPA, and partner terms; obtain qualified advice for legal/tax duties when needed.
+- No unsupported health, financial, or performance claims; no fake reviews, fabricated scarcity, hidden sponsorship, or copied protected content.
+- Human approval for applications, publication, payments, and external side effects.
 
 ## Success gates
-- First milestone is one eligible program, one approved useful asset, and a permitted distribution channel—not an automated marketplace.
-- Measure qualified visits, click-through rate, confirmed conversion rate, confirmed commission, refunds, costs, net revenue, freshness, and user feedback.
-- Do not scale until at least one asset shows repeatable legitimate value. A zero-revenue result is a valid experiment outcome.
+First milestone: one eligible program, one approved useful asset, and one permitted distribution channel. Track qualified visits, click-through, confirmed conversion, commission, refunds, costs, net revenue, freshness, and user feedback. Zero revenue is a valid experiment result.
