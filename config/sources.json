@@ -27,11 +27,12 @@
       "url": "https://index-api.tpso.go.th/OpenApi/Cpig/Month",
       "publisher": "Trade Policy and Strategy Office, Ministry of Commerce",
       "domain": "thai-cost-of-living-and-prices",
-      "license": "Official public statistics; reuse terms have not yet been confirmed; internal evaluation only pending review.",
-      "terms_url": "https://www.tpso.go.th/en/economic-data/consumer-price-index",
+      "license": "Open Data Common (G0) as declared for TPSO's Thailand headline CPI dataset in the Thai Government Data Catalog; attribute the Trade Policy and Strategy Office and retain the source URL.",
+      "terms_url": "https://data.go.th/en/dataset/tpso_data_61",
       "documentation_url": "https://index.tpso.go.th/document/cpig/post-month",
-      "enabled": false,
-      "update_interval_minutes": 1440
+      "enabled": true,
+      "update_interval_minutes": 1440,
+      "stale_after_minutes": 64800
     },
     {
       "source_id": "bot-daily-fx-rates-legacy-rss",
